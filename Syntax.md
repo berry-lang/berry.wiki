@@ -106,7 +106,7 @@ end
 |  5   |           `+` `-`           | Add, Subtract            | Left       |
 |  6   | `<` `<=` `==` `!=` `>` `>=` | Relational Operator      | Left       |
 |  7   |            `&&`             | Logical and              | Left       |
-|  8   |            `||`             | Logical or               | Left       |
+|  8   |           `\|\|`            | Logical or               | Left       |
 |  9   |             `=`             | Assignment               | Right      |
 
 # Syntax
