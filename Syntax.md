@@ -2,7 +2,7 @@ Berry的语法类似Lua，为了减少体积，我们特意使用简短的关键
 
 Berry源文件通常是扩展名为".be"的纯文本文件，目前Berry还不支持REPL。
 
-# Syntax
+# Basic Concepts
 
 ## 注释
 
@@ -96,4 +96,62 @@ end
 ```
 
 ## 运算符
+
+| PREC |          OPERATOR           | DESCRIPTION              | ASSOCIATES |
+| :--: | :-------------------------: | ------------------------ | ---------- |
+|  1   |            `()`             | Brackets                 | -          |
+|  2   |        `()` `[]` `.`        | Call, Index, Field       | Left       |
+|  3   |           `-` `!`           | Negate, Not              | Right      |
+|  4   |         `*` `/` `%`         | Multiply, Divide, Modulo | Left       |
+|  5   |           `+` `-`           | Add, Subtract            | Left       |
+|  6   | `<` `<=` `==` `!=` `>` `>=` | Relational Operator      | Left       |
+|  7   |            `&&`             | Logical and              | Left       |
+|  8   |            `||`             | Logical or               | Left       |
+|  9   |             `=`             | Assignment               | Right      |
+
+# Syntax
+
+## Type and Values
+
+### 类型
+
+Berry支持的**类型**有：nil, integer, real, bool, string, closure, native function, class, instance, list和map几种。
+
+**字面量**（literal）用于表达源代码中的固定值。字面量可能为整数、浮点数、boolean、string和boolean等类型。例如数字`3`就是一个整型字面量。
+
+#### nil
+
+nil表示该对象的值为一个空值。
+
+#### Integer
+
+整数类型是一个有符号整形量，其具体长度依赖实现。通常在32位环境下，整形为32位的有符号数。
+
+#### Real
+
+浮点类型的实现也根据实现来决定，通常会使用C语言的`double`类型来实现浮点，但是在某些时候为了省内存会使用`float`实现。
+
+#### Boolean
+
+Boolean取值为`true`或`false`，它通常在逻辑运算时使用。
+
+#### String
+
+字符串类型用于表示一串字符。Berry中可以使用一对单引号或者双引号引用一段字符来表示字符串，这两种字符串没有任何区别。
+
+#### Closure
+
+Berry的函数通常表现为一个闭包，闭包是在运行时生成的对象。简单而言，你可以像在C语言中使用函数那样使用闭包。
+
+#### Native Function
+
+原生函数即使用C语言实现的函数，实际上在实现上它依然是一种闭包。对于Berry代码和用户而言，Berry Closure和Native Function并无区别。
+
+#### Class
+
+#### Instance
+
+#### List
+
+#### Map
 
