@@ -1,5 +1,5 @@
 # TODO
 
-* [ ] REPL multi-line support.
-* [ ] Runtime debug information.
+* [x] REPL multi-line support.
+* [x] Runtime debug information.
 * [ ] API stack protection.
