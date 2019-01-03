@@ -2,4 +2,5 @@
 
 * [x] REPL multi-line support.
 * [x] Runtime debug information.
-* [ ] API stack protection.
+* [x] API stack protection.
+* [ ] File System support.
