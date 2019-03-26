@@ -8,4 +8,5 @@
 * [x] Destructor support.
 * [x] Module support (use `import xxx` to import a module).
 * [ ] Conditional Expression Support.
-* [ ] Anonymous Function.
+* [x] Anonymous Function.
+* [ ] Bitwise operation
