@@ -9,4 +9,4 @@
 * [x] Module support (use `import xxx` to import a module).
 * [ ] Conditional Expression Support.
 * [x] Anonymous Function.
-* [ ] Bitwise operation
+* [x] Bitwise operation
