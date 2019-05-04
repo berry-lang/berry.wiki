@@ -9,4 +9,6 @@
 * [x] Module support (use `import xxx` to import a module).
 * [ ] Conditional Expression Support.
 * [x] Anonymous Function.
-* [x] Bitwise operation
+* [x] Bitwise operation.
+* [x] Compound Assignment Statement.
+* [ ] Built-in scope.
