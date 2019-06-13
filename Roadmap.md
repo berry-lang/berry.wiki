@@ -12,4 +12,4 @@
 * [x] Bitwise operation.
 * [x] Compound Assignment Statement.
 * [x] Built-in scope.
-* [ ] Variable parameter function.
+* [ ] Variable arguments function.
