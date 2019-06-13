@@ -4,11 +4,12 @@
 * [x] Runtime debug information.
 * [x] API stack protection.
 * [x] File operation support.
-* [ ] Fixed (ROM based) hash table.
+* [x] Fixed (ROM based) hash table.
 * [x] Destructor support.
 * [x] Module support (use `import xxx` to import a module).
 * [ ] Conditional Expression Support.
 * [x] Anonymous Function.
 * [x] Bitwise operation.
 * [x] Compound Assignment Statement.
-* [ ] Built-in scope.
+* [x] Built-in scope.
+* [ ] Variable parameter function.
