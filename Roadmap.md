@@ -22,7 +22,7 @@
 
 * [x] Portable file system interface.
 * [x] Precompiled constant object support.
-* [ ] Complete precompiled constant module.
+* [x] Complete precompiled constant module.
 * [ ] More complete documentation (Chinese).
 * [ ] Porting guide.
 
