@@ -1,4 +1,6 @@
-# TODO
+# Roadmap
+
+## TODO
 
 * [x] REPL multi-line support.
 * [x] Runtime debug information.
@@ -13,3 +15,15 @@
 * [x] Compound Assignment Statement.
 * [x] Built-in scope.
 * [ ] Variable arguments function.
+
+## Release version
+
+### V0.1.0
+
+* [x] Portable file system interface.
+* [x] Precompiled constant object support.
+* [ ] Complete precompiled constant module.
+* [ ] More complete documentation (Chinese).
+* [ ] Porting guide.
+
+
