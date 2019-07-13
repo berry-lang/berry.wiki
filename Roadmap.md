@@ -15,6 +15,8 @@
 * [x] Compound Assignment Statement.
 * [x] Built-in scope.
 * [ ] Variable arguments function.
+* [ ] Native function: `classof(obj)`.
+* [ ] Native function: `copy(obj)`.
 
 ## Release version
 
