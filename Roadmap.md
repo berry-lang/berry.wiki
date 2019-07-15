@@ -17,6 +17,7 @@
 * [ ] Variable arguments function.
 * [x] Native function: `classof(obj)`.
 * [ ] Native function: `copy(obj)`.
+* [ ] Auto release call stack.
 
 ## Release version
 
