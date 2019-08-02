@@ -18,6 +18,7 @@
 * [x] Native function: `classof(obj)`.
 * [ ] Native function: `copy(obj)`.
 * [ ] Auto release call stack.
+* [ ] Regular expression.
 
 ## Release version
 
