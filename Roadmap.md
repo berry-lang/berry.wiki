@@ -9,7 +9,7 @@
 * [x] Fixed (ROM based) hash table.
 * [x] Destructor support.
 * [x] Module support (use `import xxx` to import a module).
-* [ ] Conditional Expression Support.
+* [x] Conditional Expression Support.
 * [x] Anonymous Function.
 * [x] Bitwise operation.
 * [x] Compound Assignment Statement.
@@ -21,6 +21,7 @@
 * [ ] Regular expression.
 * [x] Stack usage optimized GC.
 * [ ] Simplify stack overflow error messages.
+* [x] Lambda expression.
 
 ## Release version
 
