@@ -22,6 +22,8 @@
 * [x] Stack usage optimized GC.
 * [ ] Simplify stack overflow error messages.
 * [x] Lambda expression.
+* [x] Exceptional Handling.
+* [x] Bytecode file support.
 
 ## Release version
 
