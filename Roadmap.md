@@ -24,6 +24,10 @@
 * [x] Lambda expression.
 * [x] Exceptional Handling.
 * [x] Bytecode file support.
+* [ ] Connection operator (redefine the range operator `..`)
+   * [ ] String connection, e.g., `'string' .. expr`
+   * [ ] List connection, e.g., `[] .. expr`
+   * [ ] List serialization method (for high performance string connection)
 
 ## Release version
 
