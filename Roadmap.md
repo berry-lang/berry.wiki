@@ -28,6 +28,7 @@
    * [ ] String connection, e.g., `'string' .. expr`
    * [ ] List connection, e.g., `[] .. expr`
    * [ ] List serialization method (for high performance string connection)
+* [ ] Script Module support.
 
 ## Release version
 
