@@ -8,11 +8,11 @@
 * [x] File operation support.
 * [x] Fixed (ROM based) hash table.
 * [x] Destructor support.
-* [x] Module support (use `import xxx` to import a module).
-* [x] Conditional Expression Support.
-* [x] Anonymous Function.
+* [x] Native module support (use `import xxx` to import a module).
+* [x] Conditional expression support.
+* [x] Anonymous function.
 * [x] Bitwise operation.
-* [x] Compound Assignment Statement.
+* [x] Compound assignment statement.
 * [x] Built-in scope.
 * [ ] Variable arguments function.
 * [x] Native function: `classof(obj)`.
@@ -22,13 +22,17 @@
 * [x] Stack usage optimized GC.
 * [ ] Simplify stack overflow error messages.
 * [x] Lambda expression.
-* [x] Exceptional Handling.
+* [x] Exceptional handling.
 * [x] Bytecode file support.
-* [ ] Connection operator (redefine the range operator `..`)
-   * [ ] String connection, e.g., `'string' .. expr`
-   * [ ] List connection, e.g., `[] .. expr`
-   * [ ] List serialization method (for high performance string connection)
-* [ ] Script Module support.
+* [x] Optimized iterator and `for` statement.
+* [ ] Connection operator (redefine the range operator `..`).
+   * [ ] String connection, e.g., `'string' .. expr`.
+   * [ ] List connection, e.g., `[] .. expr`.
+   * [ ] List serialization method (for high performance string connection).
+* [ ] Complete module support.
+   * [ ] Script file module export / import.
+   * [ ] Bytecode file module build / import.
+   * [ ] Shared native module (like *.so, *.dll) load.
 
 ## Release version
 
