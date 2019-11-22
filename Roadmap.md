@@ -30,9 +30,9 @@
    * [ ] List connection, e.g., `[] .. expr`.
    * [ ] List serialization method (for high performance string connection).
 * [ ] Complete module support.
-   * [ ] Script file module export / import.
+   * [x] Script file module export / import.
    * [ ] Bytecode file module build / import.
-   * [ ] Shared native module (like *.so, *.dll) load.
+   * [x] Shared native module (like *.so, *.dll) load.
 
 ## Release version
 
