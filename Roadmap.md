@@ -26,8 +26,8 @@
 * [x] Bytecode file support.
 * [x] Optimized iterator and `for` statement.
 * [ ] Connection operator (redefine the range operator `..`).
-   * [ ] String connection, e.g., `'string' .. expr`.
-   * [ ] List connection, e.g., `[] .. expr`.
+   * [x] String connection, e.g., `'string' .. expr`.
+   * [x] List connection, e.g., `[] .. expr`.
    * [ ] List serialization method (for high performance string connection).
 * [ ] Complete module support.
    * [x] Script file module export / import.
