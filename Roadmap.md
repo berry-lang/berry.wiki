@@ -39,14 +39,18 @@
 
 ## Release version
 
+### V0.2.0
+
+* [ ] Complete Chinese documentation.
+* [ ] Exceptional handling.
+* [ ] Complete module support.
+
 ### V0.1.0
 
 * [x] Portable file system interface.
 * [x] Precompiled constant object support.
 * [x] Complete precompiled constant module.
-* [ ] More complete documentation (Chinese).
-* [ ] Porting guide.
-
-### V0.2.0
+* [ ] ~~More complete documentation (Chinese).~~
+* [ ] ~~Porting guide.~~
 
 
