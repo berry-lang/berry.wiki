@@ -33,6 +33,9 @@
    * [x] Script file module export / import.
    * [ ] Bytecode file module build / import.
    * [x] Shared native module (like *.so, *.dll) load.
+* [ ] Universal Equality Check API (like `==` operator but use in C).
+   * [ ] Complete map key matching.
+   * [ ] Complete exception value matching.
 
 ## Release version
 
