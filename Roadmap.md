@@ -36,6 +36,7 @@
 * [ ] Universal Equality Check API (like `==` operator but use in C).
    * [ ] Complete map key matching.
    * [ ] Complete exception value matching.
+* [ ] Debugger support.
 
 ## Release version
 
