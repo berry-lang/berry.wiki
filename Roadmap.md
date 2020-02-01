@@ -20,15 +20,15 @@
 * [ ] Auto release call stack.
 * [ ] Regular expression.
 * [x] Stack usage optimized GC.
-* [ ] Simplify stack overflow error messages.
+* [x] Simplify stack overflow error messages.
 * [x] Lambda expression.
 * [x] Exceptional handling.
 * [x] Bytecode file support.
 * [x] Optimized iterator and `for` statement.
-* [ ] Connection operator (redefine the range operator `..`).
+* [x] Connection operator (redefine the range operator `..`).
    * [x] String connection, e.g., `'string' .. expr`.
    * [x] List connection, e.g., `[] .. expr`.
-   * [ ] List serialization method (for high performance string connection).
+   * [x] List serialization method (for high performance string connection).
 * [ ] Complete module support.
    * [x] Script file module export / import.
    * [ ] Bytecode file module build / import.
@@ -43,7 +43,7 @@
 ### V0.2.0
 
 * [ ] Complete Chinese documentation.
-* [ ] Exceptional handling.
+* [x] Exceptional handling.
 * [ ] Complete module support.
 
 ### V0.1.0
