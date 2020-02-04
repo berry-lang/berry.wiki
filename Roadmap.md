@@ -29,9 +29,9 @@
    * [x] String connection, e.g., `'string' .. expr`.
    * [x] List connection, e.g., `[] .. expr`.
    * [x] List serialization method (for high performance string connection).
-* [ ] Complete module support.
+* [x] Complete module support.
    * [x] Script file module export / import.
-   * [ ] Bytecode file module build / import.
+   * [x] Bytecode file module build / import.
    * [x] Shared native module (like *.so, *.dll) load.
 * [ ] Universal Equality Check API (like `==` operator but use in C).
    * [ ] Complete map key matching.
@@ -44,7 +44,7 @@
 
 * [ ] Complete Chinese documentation.
 * [x] Exceptional handling.
-* [ ] Complete module support.
+* [x] Complete module support.
 
 ### V0.1.0
 
