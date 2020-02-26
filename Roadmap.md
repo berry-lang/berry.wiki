@@ -16,7 +16,7 @@
 * [x] Built-in scope.
 * [ ] Variable arguments function.
 * [x] Native function: `classof(obj)`.
-* [ ] Native function: `copy(obj)`.
+* [ ] ~~Native function: `copy(obj)`~~.
 * [ ] Auto release call stack.
 * [ ] Regular expression.
 * [x] Stack usage optimized GC.
@@ -33,9 +33,9 @@
    * [x] Script file module export / import.
    * [x] Bytecode file module build / import.
    * [x] Shared native module (like *.so, *.dll) load.
-* [ ] Universal Equality Check API (like `==` operator but use in C).
-   * [ ] Complete map key matching.
-   * [ ] Complete exception value matching.
+* [x] Universal Equality Check API (like `==` operator but use in C).
+   * [x] Complete map key matching.
+   * [x] Complete exception value matching.
 * [ ] Debugger support.
 
 ## Release version
@@ -51,7 +51,7 @@
 * [x] Portable file system interface.
 * [x] Precompiled constant object support.
 * [x] Complete precompiled constant module.
-* [ ] ~~More complete documentation (Chinese).~~
-* [ ] ~~Porting guide.~~
+* [ ] ~~More complete documentation (Chinese)~~.
+* [ ] ~~Porting guide~~.
 
 
