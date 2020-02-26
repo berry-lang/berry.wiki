@@ -19,7 +19,7 @@
 * [ ] ~~Native function: `copy(obj)`~~.
 * [ ] Auto release call stack.
 * [ ] Regular expression.
-* [x] Stack usage optimized GC.
+* [x] Stack usage optimized GC (no recursion).
 * [x] Simplify stack overflow error messages.
 * [x] Lambda expression.
 * [x] Exceptional handling.
