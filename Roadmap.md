@@ -37,6 +37,8 @@
    * [x] Complete map key matching.
    * [x] Complete exception value matching.
 * [ ] Debugger support.
+* [ ] Complete class and object mechanism.
+* [ ] Support error message for *map_build* tool.
 
 ## Release version
 
