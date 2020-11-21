@@ -39,6 +39,7 @@
 * [ ] Debugger support.
 * [ ] Complete class and object mechanism.
 * [ ] Support error message for *map_build* tool.
+* [ ] Overloaded call `()` operator.
 
 ## Release version
 
