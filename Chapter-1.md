@@ -69,3 +69,30 @@ Therefore, the simplest “Hello World” program under REPL is to directly ente
 **More usage of REPL**
 
 You can also use the interactive mode of the Berry interpreter as a scientific calculator. However, some mathematical functions cannot be used directly. Instead, use the `import math` statement to import the mathematical library, and then use the functions in the mathematical library. “math.” as a prefix, for example sin function should be written as `math.sin`:
+
+```
+> import math
+> math.pi
+3.14159
+> math.sin(math.pi / 2)
+1
+> math.sqrt(2)
+1.41421
+```
+
+### 1.2.3 Script file
+
+Berry’s script file is a file that stores Berry code, and the script file can be executed by an interpreter. Usually, the script file is a text file with the extension ”.be”. The command to execute the script using the interpreter is:
+
+```
+   berry script_file
+```
+
+`script_file` is the file name of the script file. Using this command will run the interpreter to execute the Berry code in the `script_file` script file, and the interpreter will exit after execution. If you want the interpreter to enter the REPL mode after executing the script file, you can add
+the -i parameter to the command to call the interpreter:
+
+```
+   berry -i script_file
+```
+
+This command will first execute the code in the `script_file` file and then enter the REPL mode.
