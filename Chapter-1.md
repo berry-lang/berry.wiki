@@ -40,3 +40,28 @@ Start the interpreter directly (enter berry in the terminal or command window wi
 ```
 
 The first two lines of the interface display the version, compilation time, compiler and operating system of the Berry interpreter. The symbol “>” in the third line is called the prompt, and the cursor is displayed behind the prompt. When using the REPL mode, after inputting the source code, pressing the “Enter” key will immediately execute the code and output the result. Press the Ctrl+Ckey combination to exit the REPL. In the case of using the Readline library, use the Ctrl+D key combination to exit the REPL when the input is empty. Since there is no need to edit script files, REPL mode can be used for quick development or idea verification.
+
+**Hello World Program**
+
+Take the classic “Hello World” program as an example. Enter print('Hello World') in the REPL and execute it. The results are as follows:
+
+```
+Berry 0.0.4 (build in Feb 1 2019, 13:14:04) [GCC 8.1.0] on Windows (default)
+> print('Hello World')
+Hello World
+>
+```
+
+The interpreter output the text “Hello World”. This line of code realizes the output of the string 'Hello World' by calling the print function. In REPL, if the return value of the expression is not nil, the return value will be displayed. For example, entering the expression 1 + 2 will display the calculation result 3:
+>1+2 3
+
+Therefore, the simplest “Hello World” program under REPL is to directly enter the string 'Hello World' and run:
+
+```
+   =>'Hello World'
+   Hello World
+```
+
+**More usage of REPL**
+
+You can also use the interactive mode of the Berry interpreter as a scientific calculator. However, some mathematical functions cannot be used directly. Instead, use the import math statement to import the mathematical library, and then use the functions in the mathematical library. “math.” as a prefix, for example sin function should be written as `math.sin`:
