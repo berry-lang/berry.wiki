@@ -96,3 +96,31 @@ the -i parameter to the command to call the interpreter:
 ```
 
 This command will first execute the code in the `script_file` file and then enter the REPL mode.
+
+## 1.3 Words
+
+Before introducing Berry’s syntax, let’s take a look at a simple code (you can run this code in REPL mode):
+
+```python
+1 def func(x) # a function example
+2 return x + 1.5
+3 end
+4 print('func(10) =', func(10))
+```
+
+This code defines a function func and calls it later. Before understanding how this code works, we first introduce the syntax elements of the Berry language.
+
+In the above code, the specific classification of grammatical elements is: `def`, `return` and `end` are keywords of Berry language; and “# a function example” in the first line is called a comment; `print` , `func` and `x` are some identifiers, they are usually used to represent a variable; `1.5` and `10` these numbers are called numerical literals, they are equivalent to the numbers used in daily life; 'func(10) =' It is a string literal, they are used in places where you need to represent text; + is an addition operator, here the addition operator can be used to add the variable x and the value 1.5.
+
+The above classification is actually done from the perspective of a lexical analyzer. Lexical analysis is the first step in Berry source code analysis. In order to write the correct source code, we start with the most basic lexical introduction.
+
+### 1.3.1 Comment
+
+Comments are some text that does not generate any code. They are used to make comments in the source code and be read by people, while the compiler will not interpret their content. Berry supports single-line comments and cross-line block comments. Single-line comments start with the character “#’ until the end of the newline character. The quick note starts with the text “#-” and ends with the text “-#”. The following is an example of using annotations:
+
+```
+   # This is a line comment
+   #- This is a
+      block comment
+   -#
+```
