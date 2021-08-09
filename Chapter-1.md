@@ -23,3 +23,5 @@ cd berry
 make
 ```
 
+Now you should be able to find the executable file of the interpreter in the berry directory (in Windows systems, the file name of the interpreter program is “berry.exe”, while in Linux and macOS systems the file name is “berry”), you can run the executable file directly 3 To start the interpreter.
+
