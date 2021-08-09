@@ -29,7 +29,7 @@ In Linux or macOS, you can use the command sudo make install to install the inte
 
 ### 1.2.2 REPL environment
 
-REPL (Read Eval Print Loop) is generally translated as an interactive interpreter, and this article has also become the interactive mode of the interpreter. This mode consists of four elements: Read, read the source code input by the user from the input device; evaluate, compile and execute the source code input by the user; print, output the result of the evaluation process; cycle, cycle the above operations.
+REPL (Read Eval Print Loop) is generally translated as an interactive interpreter, and this article has also become the interactive mode of the interpreter. This mode consists of four elements: **Read**, read the source code input by the user from the input device; **evaluate**, **compile** and **execute** the source code input by the user; **print**, output the result of the evaluation process; cycle, cycle the above operations.
 
 Start the interpreter directly (enter berry in the terminal or command window without parame- ters, or double-click berry.exe in Windows) to enter the REPL mode, and you will see the following interface:
 
