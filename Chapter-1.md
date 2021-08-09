@@ -156,3 +156,25 @@ A string is a piece of text, and its literal writing is to use a pair of ' or " 
 ```
 
 String literals provide some escape sequences to represent characters that cannot be input di- rectly. The escape sequence starts with the character '\', and then follows a specific sequence of characters to achieve escape. The escape sequences specified by Berry are
+
+```
+Escape character TODO
+       \a
+       \f
+       \r
+       \v
+       \'
+       \?
+significance
+Ring the bell
+Form feed \n
+Carriage return
+Vertical tab
+apostrophe \" question mark \0
+Table 1.1: Escape character sequence
+Escape character
+significance
+Backspace
+Horizontal tab Backslash Double quotes Null character
+```
+
