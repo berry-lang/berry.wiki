@@ -178,3 +178,25 @@ Backspace
 Horizontal tab Backslash Double quotes Null character
 ```
 
+Escape sequences can be used in strings, for example
+
+```python
+print('escape character LF\n\tnew line')
+```
+
+The result of the operation is
+
+```
+   escape character LF
+           new line
+```
+
+You can also use generalized escape sequences, in the form of \x followed by 2 hexadecimal digits, or \ 3 octal digits, using this escape sequence can represent any character. Here are some examples of using the ASCII character set:
+
+```
+'\115' #-'M' -#'\x34' #- '4' -#'\064' #- '4' -#
+```
+
+**Nil literal value**
+
+Nil represents a null value, and its literal value is represented by the keyword `Nil`.
