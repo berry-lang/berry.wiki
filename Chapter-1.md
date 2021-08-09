@@ -12,7 +12,9 @@ Readers can go to the project’s GitHub page https://github.com/skiars/berry to
 
 First, you must install software such as GCC, git, and make. If you do not use version control, you can download the source code directly on GitHub without installing git. Readers can use search engines to retrieve information about these software. Readers using Linux and macOS systems should also install the GNU Readline library1. Use git command 2 Clone the interpreter source code from the remote warehouse to the local:
 
-   git clone https://github.com/skiars/berry.git
+```
+git clone https://github.com/skiars/berry.git
+```
 
 Enter the berry directory and use the make command to compile the interpreter:
 
