@@ -124,3 +124,35 @@ Comments are some text that does not generate any code. They are used to make co
       block comment
    -#
 ```
+
+### 1.3.2 literal value
+
+The literal value is a fixed value written directly in the source code during programming. Berry’s literals are integers, real numbers, booleans, strings, and nil. For example, the value 34 is an integer denomination.
+
+**Numerical Literal Value**
+
+Numerical literals include **Integer** (integer) literals and **Real number** (real) literals.
+
+```
+40 # Integer literal
+0x80 # Hexadecimal literal (integer)
+3.14 # Real literal
+1.1e-6 # Real literal
+```
+
+Numeric literals are written similarly to everyday writing. Berry supports hexadecimal integer denominations. Hexadecimal literals start with the prefix 0x or 0X, followed by a hexadecimal number.
+
+**Boolean literal value**
+
+Boolean values (boolean) are used to represent true and false in the logic state. You can use the keywords `true` and `false` to represent Boolean literals.
+
+**String literal**
+
+A string is a piece of text, and its literal writing is to use a pair of ' or " to surround the string text:
+
+```
+   'this is a string'
+   "this is a string"
+```
+
+String literals provide some escape sequences to represent characters that cannot be input di- rectly. The escape sequence starts with the character '\', and then follows a specific sequence of characters to achieve escape. The escape sequences specified by Berry are
