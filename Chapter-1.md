@@ -53,7 +53,11 @@ Hello World
 ```
 
 The interpreter output the text “Hello World”. This line of code realizes the output of the string 'Hello World' by calling the print function. In REPL, if the return value of the expression is not nil, the return value will be displayed. For example, entering the expression 1 + 2 will display the calculation result 3:
->1+2 3
+
+```
+>1+2
+ 3
+```
 
 Therefore, the simplest “Hello World” program under REPL is to directly enter the string 'Hello World' and run:
 
