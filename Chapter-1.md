@@ -259,14 +259,14 @@ achieve escape. The escape sequences specified by Berry are
 
 <div id="tab::escape_character">
 
-| **Escape character** | **significance** | **Escape character** | **significance** |     |     |
-|:--------------------:|:-----------------|:--------------------:|:-----------------|:---:|:----|
-|         `\a`         | Ring the bell    |         `\b`         | Backspace        |     |     |
-|         `\f`         | Form feed `\n`   |       Newline        |                  |     |     |
-|         `\r`         | Carriage return  |         `\t`         | Horizontal tab   |     |     |
-|         `\v`         | Vertical tab     |         `\\`         | Backslash        |     |     |
-|         `\’`         | apostrophe       |         `\"`         | Double quotes    |     |     |
-|         `\?`         | question mark    |         `\0`         | Null character   |     |     |
+| **Escape character** | **significance** | **Escape character** | **significance** |
+|:--------------------:|:-----------------|:--------------------:|:-----------------|
+|         `\a`         | Ring the bell    |         `\b`         | Backspace        |
+|         `\f`         | Form feed.       |         `\n`         | Newline          |
+|         `\r`         | Carriage return  |         `\t`         | Horizontal tab   |
+|         `\v`         | Vertical tab     |         `\\`         | Backslash        |
+|         `\’`         | apostrophe       |         `\"`         | Double quotes    |
+|         `\?`         | question mark    |         `\0`         | Null character   |
 
 Escape character sequence
 
