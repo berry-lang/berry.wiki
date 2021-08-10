@@ -656,7 +656,7 @@ value. Lambda expressions are suitable for implementing functions with
 very simple functions. For example, the lambda expression for judging
 the size of two numbers is:
 
-``` berry
+``` python
 / a b -> a <b
 ```
 
@@ -669,7 +669,7 @@ Like general functions, lambda expressions can form closures. Lambda
 expressions are called in the same way as ordinary functions. If you use
 the immediate calling method similar to anonymous functions:
 
-``` berry
+``` python
 lambda = / a b -> a <b
 result = lambda(1, 2) # normal calling
 result = (/ a b -> a <b)(1, 2) # direct calling
