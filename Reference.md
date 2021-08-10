@@ -2,7 +2,9 @@
 
 V0.1.3
 
-Guan Wenliang August 5, 2020
+Guan Wenliang
+
+August 5, 2020
 
 # Preface
 
