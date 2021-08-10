@@ -198,7 +198,7 @@ the character “`#`’ until the end of the newline character. The quick
 note starts with the text “`#-`” and ends with the text “`-#`”. The
 following is an example of using annotations:
 
-``` berry
+``` python
 # This is a line comment
 #- This is a
    block comment
@@ -209,7 +209,7 @@ Similar to C language, quick comments do not support nesting. The
 following code will terminate the analysis of comments at the first
 “`-#`” text:
 
-``` berry
+``` python
 #- Some comments -# ... -#
 ```
 
@@ -225,7 +225,7 @@ denomination.
 Numerical literals include **Integer** (integer) literals and **Real
 number** (real) literals.
 
-``` berry
+``` python
 40 # Integer literal
 0x80 # Hexadecimal literal (integer)
 3.14 # Real literal
@@ -247,7 +247,7 @@ Boolean literals.
 A string is a piece of text, and its literal writing is to use a pair of
 `’` or `"` to surround the string text:
 
-``` berry
+``` python
 'this is a string'
 "this is a string"
 ```
@@ -274,7 +274,7 @@ Escape character sequence
 
 Escape sequences can be used in strings, for example
 
-``` berry
+``` python
 print('escape character LF\n\tnew line')
 ```
 
@@ -307,7 +307,7 @@ underscores, letters or numbers. Similar to most languages, Berry is
 case-sensitive, so identifiers `A` and identifiers `a` will be resolved
 into two identifiers.
 
-``` berry
+``` python
 a
 TestVariable
 Test_Var
@@ -322,8 +322,8 @@ Berry reserves the following tokens as language keywords:
 
 ``` berry
 if elif else while for def
-    end class break continue return true
-    false nil var do import as
+end class break continue return true
+false nil var do import as static
 ```
 
 The specific usage of keywords will be introduced in the relevant
