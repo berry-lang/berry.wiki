@@ -7,7 +7,7 @@ standard, and the core code does not rely on third-party libraries, so
 it has strong versatility. Take the Ubuntu system as an example, execute
 the following command in the terminal to install the Berry interpreter:
 
-```
+``` sh
 apt install git gcc g++ make libreadline-dev
 git clone https://github.com/skiars/berry.git
 cd berry
