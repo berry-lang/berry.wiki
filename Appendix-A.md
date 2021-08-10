@@ -9,7 +9,6 @@ understanding of the grammar.
 The EBNF definition of Berry language grammar is as follows:
 
 ``` ebnf
-
 (* program define *)
 program = block;
 (* block define *)
@@ -94,6 +93,11 @@ module in the Berry standard library. The usage of EBNF still complies
 with the above conventions:
 
 ``` ebnf
+json = value;
+value = object | array |
+        string | number | 'true' | 'false' | 'null';
+object = '{' [ string ':' value ] { ',' string ':' value } '}';
+array = '[' [json] { ',' json } ']';
 ```
 
 Non-terminal symbols `string` and `number` can also be defined using
