@@ -242,7 +242,7 @@ Boolean values (boolean) are used to represent true and false in the
 logic state. You can use the keywords `true` and `false` to represent
 Boolean literals.
 
-#### string literal
+#### String literal
 
 A string is a piece of text, and its literal writing is to use a pair of
 `’` or `"` to surround the string text:
