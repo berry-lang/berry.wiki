@@ -268,7 +268,7 @@ achieve escape. The escape sequences specified by Berry are
 |         `\’`         | apostrophe       |         `\"`         | Double quotes    |
 |         `\?`         | question mark    |         `\0`         | Null character   |
 
-Escape character sequence
+<p align="center">Escape character sequence</p>
 
 </div>
 
