@@ -69,7 +69,7 @@ identifier. These terminators can be defined using regular expressions:
 
 -   `INTEGER`: `0x[a-fA-F0-9]+|\d+`.
 
--   `REAR`: `(\d+\.?|\.\d)\d*([eE][+-]?\d+)?`.
+-   `REAL`: `(\d+\.?|\.\d)\d*([eE][+-]?\d+)?`.
 
 -   `STRING`: `"(\\.|[^"])*"|’(\\.|[^’])*’`.
 
