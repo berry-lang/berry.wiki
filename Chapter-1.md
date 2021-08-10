@@ -85,7 +85,7 @@ Take the classic “Hello World” program as an example. Enter
 `print(’Hello World’)` in the REPL and execute it. The results are as
 follows:
 
-``` berry
+``` python
 Berry 0.0.4 (build in Feb 1 2019, 13:14:04)
 [GCC 8.1.0] on Windows (default)
 > print('Hello World')
@@ -99,7 +99,7 @@ function. In REPL, if the return value of the expression is not `nil`,
 the return value will be displayed. For example, entering the expression
 `1 + 2` will display the calculation result `3`:
 
-``` berry
+``` python
 > 1 + 2
 3
 ```
@@ -107,8 +107,8 @@ the return value will be displayed. For example, entering the expression
 Therefore, the simplest “Hello World” program under REPL is to directly
 enter the string `’Hello World’` and run:
 
-``` berry
-=>'Hello World'
+``` python
+> 'Hello World'
 Hello World
 ```
 
@@ -121,7 +121,7 @@ mathematical library, and then use the functions in the mathematical
 library. “`math.`” as a prefix, for example `sin` function should be
 written as `math.sin`:
 
-``` berry
+``` python
 > import math
 > math.pi
 3.14159
@@ -162,7 +162,7 @@ then enter the REPL mode.
 Before introducing Berry’s syntax, let’s take a look at a simple code
 (you can run this code in REPL mode):
 
-``` berry
+``` python
 def func(x) # a function example
     return x + 1.5
 end
