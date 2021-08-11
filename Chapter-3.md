@@ -103,7 +103,7 @@ addition operator is left-associative.
 |                   14                   |     `\|\|`     | Logical OR                                |       left        |
 |                   15                   |    `? :`     | Conditional operator                      |       right       |
 |                   16                   |              |                                           |                   |
-|           `&= |= ^= <<= >>=`           |  Assignment  | right                                     |                   |
+|           `&= \|= ^= <<= >>=`           |  Assignment  | right                                     |                   |
 
 Operator list
 
