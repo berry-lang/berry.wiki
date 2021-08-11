@@ -1,4 +1,4 @@
-# Function
+# 5. Function
 
 **function** is a "subroutine" that can be called by external code. As a
 part of the program, the function itself is also a piece of code. A
@@ -10,7 +10,7 @@ to calling functions, you can also pass functions as values, for
 example, bind functions to variables, use functions as return values,
 and so on.
 
-## Basic Information
+## 5.1 Basic Information
 
 The use of functions includes two parts: function definition and call.
 The function definition statement uses the `def` keyword as the
@@ -23,7 +23,7 @@ parameters passed to the function are written in parentheses, and
 multiple parameters are separated by commas. The result of the calling
 expression is the return value of the function.
 
-### Function Definition
+### 5.1.1 Function Definition
 
 #### Named Function
 
