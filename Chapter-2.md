@@ -1,4 +1,4 @@
-#2.  Types and Variables
+# 2. Types and Variables
 
 **Types of** is an attribute of data, which defines the meaning of the
 data and the operations that can be performed on the data. Types can be
