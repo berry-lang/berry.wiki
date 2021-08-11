@@ -190,6 +190,10 @@ relational operators allow the use of the following combinations of
 operands:
 
 > **integer** relop **integer**
+> **real** relop **real**
+> **integer** relop **real**
+> **real** relop **integer**
+> **string** relop **string**
 
 In relational operations, the equal sign `==` and inequality sign `!=`
 satisfy the commutative law. If the left and right operands are of the
