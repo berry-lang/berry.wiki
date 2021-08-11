@@ -100,7 +100,7 @@ addition operator is left-associative.
 |                   11                   | `< <= > >=`  | Greater than, greater than or equal to    |   left   
 |                   12                   |   `== !=`    | Equal to, not equal to                    |       left        |
 |                   13                   |     `&&`     | Logical AND                               |       left        |
-|                   14                   |     `||`     | Logical OR                                |       left        |
+|                   14                   |     `\|\|`     | Logical OR                                |       left        |
 |                   15                   |    `? :`     | Conditional operator                      |       right       |
 |                   16                   |              |                                           |                   |
 |           `&= |= ^= <<= >>=`           |  Assignment  | right                                     |                   |
