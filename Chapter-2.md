@@ -306,23 +306,20 @@ variable name cannot meet the requirement, because the identifier `i`
 already exists in the outer scope. In this case, the variable can be
 defined by the `var` keyword:
 
-<div class="algorithm">
+``` ebnf
+`var `variable
+`var `variable = expression
+```
 
-`var `**v****a****r****i****a****b****l****e**  
-`var `**v****a****r****i****a****b****l****e**` = `**e****x****p****r****e****s****s****i****o****n**
-
-</div>
-
-  
 There are two ways of using `var` to define a variable: The first is to
-follow the variable name **v****a****r****i****a****b****l****e** after
+follow the variable name **variable** after
 the keyword `var`, in this case the variable will be initialized to
 `nil`, and the other is written in The variable is initialized at the
 same time as the variable is defined. In this case, an initial value
-expression **e****x****p****r****e****s****s****i****o****n** is
+expression **expression** is
 required. Using `var` to define a variable has two possible results: if
 the current scope does not define the variable of
-**v****a****r****i****a****b****l****e**, define and initialize the
+**variable**, define and initialize the
 variable, otherwise it is equivalent to reinitialize the variable.
 Therefore, the variable defined with `var` will shield the variable with
 the same name in the outer scope.
@@ -350,7 +347,7 @@ When using the `var` keyword to define a variable, you can also use a
 list of multiple variable names, separated by commas. You can also
 initialize one or more variables when defining variables:
 
-``` berry
+``` python
 var a = 0, b, c ='test'
 ```
 
