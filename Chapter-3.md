@@ -189,8 +189,7 @@ allow the left and right operands to have different types. Other
 relational operators allow the use of the following combinations of
 operands:
 
-> **integer** relop **integer**
->
+> **integer** relop **integer**<br>
 > **real** relop **real**
 
 > **integer** relop **real**
