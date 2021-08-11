@@ -386,18 +386,18 @@ lists all the compound assignment operators
 
 <div id="tab::compound_assign">
 
-| **Operator** | **Description**           |     |     |
-|:------------:|:--------------------------|:---:|:----|
-|     `+=`     | Addition assignment       |     |     |
-|     `-=`     | Subtraction assignment    |     |     |
-|     `*=`     | Multiplication assignment |     |     |
-|     `/=`     | Preliminary assignment    |     |     |
-|     `%=`     | Remainder assignment      |     |     |
-|     `&=`     | Bitwise AND assignment    |     |     |
-|     `|=`     | Bitwise OR assignment     |     |     |
-|     `^=`     | Bitwise XOR assignment    |     |     |
-|    `<<=`     | Left shift assignment     |     |     |
-|    `>>=`     | Right shift assignment    |     |     |
+| **Operator** | **Description**           |
+|:------------:|:--------------------------|
+|     `+=`     | Addition assignment       |
+|     `-=`     | Subtraction assignment    |
+|     `*=`     | Multiplication assignment |
+|     `/=`     | Preliminary assignment    |
+|     `%=`     | Remainder assignment      |
+|     `&=`     | Bitwise AND assignment    |
+|     `/|=`    | Bitwise OR assignment     |
+|     `^=`     | Bitwise XOR assignment    |
+|    `<<=`     | Left shift assignment     |
+|    `>>=`     | Right shift assignment    |
 
 Bit operator
 
