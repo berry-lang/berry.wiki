@@ -185,8 +185,10 @@ The literal initialization method of the List container is to use a list
 of objects surrounded by square brackets, and multiple objects are
 separated by commas, for example:
 
-``` berry
-[] ['string'] [0, 1, 2,'list']
+``` python
+[]
+['string']
+[0, 1, 2,'list']
 ```
 
 Operation: `insert`, `push`, `item`, `setitem`.
@@ -214,8 +216,10 @@ in curly braces to enclose a list of key-value pairs, separated by
 colons between keys and values, and separated by commas between
 key-value pairs. E.g:
 
-``` berry
-{} {'str':'hello'} {'str':'hello','int': 45, 78: nil}
+``` python
+{}
+{'str':'hello'}
+{'str':'hello','int': 45, 78: nil}
 ```
 
 #### Range
@@ -276,14 +280,15 @@ and the variable name is an identifier (see section
 **e****x****p****r****e****s****s****i****o****n** is the expression to
 initialize the variable.
 
-``` berry
-a = 1 b ='str'
+``` python
+a = 1
+b ='str'
 ```
 
 However, this method of defining variables has some limitations. Take
 the following code as an example:
 
-``` berry
+``` python
 i = 0
 do
     i = 1
