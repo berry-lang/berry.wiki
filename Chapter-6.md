@@ -41,7 +41,7 @@ completed, so the class is a read-only object [1].
 Berry’s class does not support access restrictions, and all properties
 of the class are visible to the outside. In native classes, you can use
 some tricks to make properties invisible to Berry code (usually let the
-member name start with ""). You can use some conventions to restrict
+member name start with dot "."). You can use some conventions to restrict
 access to the members of the class, such as the convention that the
 attributes starting with an underscore are private attributes. This
 convention does not have any use at the grammatical level, but is
