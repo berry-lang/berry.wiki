@@ -394,7 +394,7 @@ lists all the compound assignment operators
 |     `/=`     | Preliminary assignment    |
 |     `%=`     | Remainder assignment      |
 |     `&=`     | Bitwise AND assignment    |
-|     `/|=`    | Bitwise OR assignment     |
+|     `\|=`    | Bitwise OR assignment     |
 |     `^=`     | Bitwise XOR assignment    |
 |    `<<=`     | Left shift assignment     |
 |    `>>=`     | Right shift assignment    |
