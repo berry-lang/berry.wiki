@@ -571,8 +571,8 @@ result = [1, 2] .. 3 # the result is [1, 2, 3]
 ```
 
 This process will directly modify the left operand, which is very
-similar to the `push` method of `list`. The join operation of list can
-be executed in chain:
+similar to the `push` method of `list` (except for strings which are immutable objects).
+The join operation of list can be executed in chain:
 
 ``` berry
 result = [1, 2] .. 3 .. 4 # the result is [1, 2, 3, 4]
