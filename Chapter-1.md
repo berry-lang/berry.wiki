@@ -1,6 +1,6 @@
 # Basic Information
 
-## Introduction
+## 1.1 Introduction
 
 Berry is an ultra-lightweight dynamic type embedded scripting language.
 The language mainly supports procedural programming, as well as
@@ -9,7 +9,7 @@ design goal of Berry is to be able to run on embedded devices with very
 small memory, so the language is very streamlined. Nevertheless, Berry
 is still a feature-rich scripting language.
 
-## Start using
+## 1.2 Start using
 
 ### Get Interpreter
 
@@ -157,7 +157,7 @@ berry -i script_file
 This command will first execute the code in the `script_file` file and
 then enter the REPL mode.
 
-## Words
+## 1.3 Words
 
 Before introducing Berry’s syntax, let’s take a look at a simple code
 (you can run this code in REPL mode):
