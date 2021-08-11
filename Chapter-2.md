@@ -224,10 +224,11 @@ The Range container represents an integer range, which is usually used
 to iterate in an integer range. This type has a `__lower__` member and
 `__upper__` member, which represent the lower and upper bounds of the
 range, respectively. The literal value of Range is a pair of integers
-connected using the .. operator:
+connected using the `..` operator:
 
 ``` berry
-0 .. 10 -5 .. 5
+0 .. 10
+-5 .. 5
 ```
 
 When the Range class is used for iteration, the elements of the
@@ -240,7 +241,11 @@ bound, including boundary values. For example, the iteration result of
 ```
 
 Therefore, it should be noted that for a range of *x* .. (*x*+*n*), the
-number of iterations is *n* + 1.
+number of iterations is *n* + 1. A common construct to iterate through elements of a list by item is:
+
+``` python
+for i: 0..size(l)-1
+```
 
 ## 2.2 Variables
 
