@@ -280,7 +280,7 @@ operations, which move numbers on a binary basis.
 |:------------:|:---------------------|:--------------:|
 |     `~`      | Bit flip             |    `~expr`     |
 |     `&`      | Bitwise and          | `expr & expr`  |
-|     `|`      | Bitwise or           | `expr | expr`  |
+|     `\|`      | Bitwise or           | `expr \| expr`  |
 |     `^`      | Bitwise exclusive or | `expr ^ expr`  |
 |     `<<`     | Shift left           | `expr << expr` |
 |     `>>`     | Shift right          | `expr >> expr` |
