@@ -94,8 +94,8 @@ addition operator is left-associative.
 |                   5                    |    `+ -`     | Addition, subtraction                     |       left        |
 |                   6                    |   `<< >>`    | Move left, move right                     |       left        |
 |                   7                    |     `&`      | Bitwise AND                               |       left        |
-|                   8                    |     `\^`      | Bitwise XOR                               |       left        |
-|                   9                    |     `|`      | Bitwise OR                                |       left        |
+|                   8                    |     `^`      | Bitwise XOR                               |       left        |
+|                   9                    |     `\|`      | Bitwise OR                                |       left        |
 |                   10                   |     `..`     | Concatenation operator                    |       left        |
 |                   11                   | `< <= > >=`  |                                           |                   |
 | greater than, greater than or equal to |     left     |                                           |                   |
