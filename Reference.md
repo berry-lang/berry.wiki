@@ -8,7 +8,7 @@ August 5, 2020
 
 # Contents
 
-* [Chapter 1 — Basic Information](Chapter_1.md)
+* [Chapter 1 — Basic Information](Chapter-1.md)
 
 # Preface
 
