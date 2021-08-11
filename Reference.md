@@ -9,6 +9,10 @@ August 5, 2020
 # Contents
 
 * [Chapter 1 — Basic Information](Chapter-1)
+* [Chapter 2 — Types and Variables](Chapter-2)
+* [Chapter 3 — Expression](Chapter-3)
+* [Chapter 4 — Statement](Chapter-4)
+* [Chapter 5 — Function](Chapter-5)
 
 # Preface
 
