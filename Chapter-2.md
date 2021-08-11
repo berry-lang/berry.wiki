@@ -1,4 +1,4 @@
-# Types and Variables
+#2.  Types and Variables
 
 **Types of** is an attribute of data, which defines the meaning of the
 data and the operations that can be performed on the data. Types can be
@@ -9,9 +9,9 @@ Types based on class definitions are called **Class type**, some of the
 built-in types are class types, and user-defined types are also class
 types.
 
-## Built-in type
+## 2.1 Built-in type
 
-### Simple Type
+### 2.1.1 Simple Type
 
 #### Nil
 
@@ -159,7 +159,7 @@ In the internal implementation, the instance will contain a reference to
 the class, and the instance itself only stores member variables and not
 methods.
 
-### Class Type
+### 2.1.2 Class Type
 
 Some of the built-in types are class types, they are `list`, `map` and
 `range`. Unlike custom types, built-in class types can be constructed
@@ -242,7 +242,7 @@ bound, including boundary values. For example, the iteration result of
 Therefore, it should be noted that for a range of *x* .. (*x*+*n*), the
 number of iterations is *n* + 1.
 
-## variables
+## 2.2 Variables
 
 A variable is a storage space with a name, and the data or information
 stored in the storage space is called the value of the variable.
@@ -253,7 +253,7 @@ be accessed or changed at any time during the running of the program.
 Berry is a dynamically typed language, so the type of variable value is
 determined at runtime, and the variable can store any type of value.
 
-### define variables
+### 2.2.1 define variables
 
 The first way to define a variable is to use an assignment statement to
 assign a value to a new variable name:
@@ -320,7 +320,7 @@ the same name in the outer scope.
 Now we change the previous example to use the `var` keyword to define
 variables:
 
-``` berry
+``` python
 i = 0
 do
     var i = 1
@@ -344,7 +344,7 @@ initialize one or more variables when defining variables:
 var a = 0, b, c ='test'
 ```
 
-### Scope and Life Cycle
+### 2.2.2 Scope and Life Cycle
 
 As mentioned earlier, variable names can be bound to multiple variable
 entities (storage spaces), and variable names are bound to only one
@@ -361,7 +361,7 @@ is a scope. A variable is only available inside the block, and names in
 different blocks may bind different variable entities. The following
 example demonstrates the scope of variables:
 
-``` berry
+``` python
 var i = 0
 do
     var j ='str'
@@ -423,7 +423,7 @@ Global variables are allocated in **Global table** (global table).
 Objects in the global table will not be recycled once they are created,
 and the table can be accessed anywhere in the program.
 
-### Type of variable
+### 2.2.3 Type of variable
 
 Berry determines the type of the variable at runtime. In other words,
 the variable can store any type of value. Therefore Berry is a **Dynamic
