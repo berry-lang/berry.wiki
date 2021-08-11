@@ -190,10 +190,9 @@ relational operators allow the use of the following combinations of
 operands:
 
 > **integer** relop **integer**<br>
-> **real** relop **real**
-
-> **integer** relop **real**
-> **real** relop **integer**
+> **real** relop **real**<br>
+> **integer** relop **real**<br>
+> **real** relop **integer**<br>
 > **string** relop **string**
 
 In relational operations, the equal sign `==` and inequality sign `!=`
