@@ -1,4 +1,4 @@
-# Statement
+# 4. Statement
 
 Berry is an imperative programming language. This paradigm assumes that
 programs are executed step by step. Normally, Berry statements are
@@ -19,9 +19,9 @@ automatically without using a semicolon. You can use semicolons to tell
 the interpreter how to parse the code for the code that will be
 ambiguous. However, it is better not to write ambiguous code.
 
-## Simple sentence
+## 4.1 Simple sentence
 
-### Expression statement
+### 4.1.1 Expression statement
 
 Expression statements are mainly statements composed of assignment
 expressions or function call expressions. Other expressions can also
