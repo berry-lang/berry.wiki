@@ -88,14 +88,13 @@ addition operator is left-associative.
 |              **priority**              | **Operator** | **Description**                           | **Associativity** |
 |:--------------------------------------:|:------------:|:------------------------------------------|:-----------------:|
 |                   1                    |     `()`     | Grouping symbol                           |        \-         |
-|                   2                    |  `() [] .`   |                                           |                   |
-|            field operation             |     left     |                                           |                   |
+|                   2                    |  `() [] .`   | Field operation                           |     left              |
 |                   3                    |   `- ! ~`    | Negative sign, logical negation, bit flip |       left        |
 |                   4                    |   `* / %`    | Multiplication, division, and remainder   |       left        |
 |                   5                    |    `+ -`     | Addition, subtraction                     |       left        |
 |                   6                    |   `<< >>`    | Move left, move right                     |       left        |
 |                   7                    |     `&`      | Bitwise AND                               |       left        |
-|                   8                    |     `^`      | Bitwise XOR                               |       left        |
+|                   8                    |     `\^`      | Bitwise XOR                               |       left        |
 |                   9                    |     `|`      | Bitwise OR                                |       left        |
 |                   10                   |     `..`     | Concatenation operator                    |       left        |
 |                   11                   | `< <= > >=`  |                                           |                   |
