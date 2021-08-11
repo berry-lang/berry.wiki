@@ -80,7 +80,7 @@ various types to Boolean types are:
 
 -   Other: Convert to `true`.
 
-#### string
+#### String
 
 A string is a sequence of characters. In terms of storage, Berry divides
 strings into long strings and short strings. There is only one instance
@@ -98,7 +98,7 @@ example, the string `’abc’` is actually the ASCII code of the characters
 `’a’`, `’b’` and `’c’`. Therefore, if there are wide characters in the
 string (the character length is greater than 1 byte), the number of
 characters in the string cannot be directly counted. In fact, using the
-`length()` function can only get the number of bytes in the string. In
+`size()` function can only get the number of bytes in the string. In
 addition, in order to facilitate interaction with the C language,
 Berry’s string always ends with `’\0’` characters. This feature is
 transparent to the Berry program.
