@@ -1,6 +1,6 @@
-# Expression
+# 3. Expression
 
-## Basics
+## 3.1 Basics
 
 An expression (Statement) is composed of one to more operands and
 operators, and a result can be obtained by evaluating the expression.
@@ -31,7 +31,7 @@ expression may affect the value of the expression. The precedence and
 associativity of operators guarantee the uniqueness of the expression
 evaluation order. For example, a combined expression:
 
-``` berry
+``` python
 1 + 10/2 * 3
 ```
 
@@ -59,7 +59,7 @@ Another situation is that operators can be overloaded when using custom
 classes. In essence, you can interpret this operator arbitrarily, and it
 is up to you to decide what type of its operand should be.
 
-### Priority and associativity
+### 3.1.1 Priority and associativity
 
 In a compound expression composed of multiple operators, the precedence
 and associativity of the operators determine the order of evaluation of
@@ -119,9 +119,9 @@ expression in parentheses is calculated first. In other words, for the
 entire expression, the expression in parentheses is equivalent to an
 operand, regardless of the composition of the expression in parentheses.
 
-## operator
+## 3.2 Operator
 
-### Arithmetic Operators
+### 3.2.1 Arithmetic Operators
 
 Arithmetic operators are used to implement arithmetic operations. These
 operators are similar to the mathematical symbols we usually use. The
@@ -162,7 +162,7 @@ All arithmetic operators can be overloaded in the class. The overloaded
 operators are not necessarily limited to their original functional
 design, but are determined by the programmer.
 
-### relational operators
+### 3.2.2 Relational operators
 
 Relational operators are used to compare the magnitude of the operands.
 The six relational operators supported by Berry are given in Table
