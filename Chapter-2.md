@@ -268,16 +268,18 @@ The first way to define a variable is to use an assignment statement to
 assign a value to a new variable name:
 
 <div class="algorithm">
+
 ``` ebnf
 ’var’ = expression
 ```
+
 </div>
 
   
-**v****a****r****i****a****b****l****e** is the name of the variable,
+**variable** is the name of the variable,
 and the variable name is an identifier (see section
 <a href="#section::identifier" data-reference-type="ref" data-reference="section::identifier">[section::identifier]</a>).
-**e****x****p****r****e****s****s****i****o****n** is the expression to
+**expression** is the expression to
 initialize the variable.
 
 ``` python
