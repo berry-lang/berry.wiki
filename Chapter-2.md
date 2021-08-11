@@ -307,8 +307,8 @@ already exists in the outer scope. In this case, the variable can be
 defined by the `var` keyword:
 
 ``` ebnf
-`var `variable
-`var `variable = expression
+’var’ variable
+’var’ variable = expression
 ```
 
 There are two ways of using `var` to define a variable: The first is to
