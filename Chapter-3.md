@@ -229,7 +229,7 @@ and logical NOT. As shown in Table
 | **Operator** | **Description**  |  **Example**   |
 |:------------:|:----------------:|:--------------:|
 |     `&&`     |   Logical AND    | `expr && expr` |
-|     `||`     |    Logical OR    | `expr || expr` |
+|     `\|\|`     |    Logical OR    | `expr \|\| expr` |
 |     `!`      | Logical negation |    `!expr`     |
 
 Logical Operators
