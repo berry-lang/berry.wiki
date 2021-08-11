@@ -128,9 +128,7 @@ The sentence has the form
 
 <div class="algorithm">
 
-`do`  
-**b****l****o****c****k**  
-`end`
+`do`  **block** `end`
 
 </div>
 
