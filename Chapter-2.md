@@ -268,9 +268,9 @@ The first way to define a variable is to use an assignment statement to
 assign a value to a new variable name:
 
 <div class="algorithm">
-
-**v****a****r****i****a****b****l****e**` = `**e****x****p****r****e****s****s****i****o****n**
-
+``` ebnf
+’var’ = expression
+```
 </div>
 
   
