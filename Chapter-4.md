@@ -681,8 +681,7 @@ lists all standard exceptions.
 |      **Outliers**       | **Description**                | **Parameter Description**      |
 |:-----------------------:|:-------------------------------|:-------------------------------|
 |     `assert_failed`     | Assertion failed               | Specific exception information |
-|      `index_error`      |                                |                                |
-| (usually out of bounds) | Specific exception information |                                |
+|      `index_error`      | (usually out of bounds)        | Specific exception information |
 |       `io_error`        | IO Malfunction                 | Specific exception information |
 |       `key_error`       | Key error                      | Specific exception information |
 |     `runtime_error`     | VM runtime exception           | Specific exception information |
