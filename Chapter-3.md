@@ -188,12 +188,8 @@ Relational operators `==` and `!=` can use any type of operand, and
 allow the left and right operands to have different types. Other
 relational operators allow the use of the following combinations of
 operands:
-$$\\begin{gathered}
-    \\bm{integer} \\quad relop \\quad \\bm{integer} \\\\
-    \\bm{real} \\quad relop \\quad \\bm{real} \\ \\
-    \\bm{integer} \\quad relop \\quad \\bm{real} \\\\
-    \\bm{real} \\quad relop \\quad \\bm{integer} \\\\
-    \\bm{string} \\quad relop \\quad \\bm{string}\\end{gathered}$$
+
+  **integer** relop **integer**
 
 In relational operations, the equal sign `==` and inequality sign `!=`
 satisfy the commutative law. If the left and right operands are of the
