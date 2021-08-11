@@ -307,7 +307,7 @@ underscores, letters or numbers. Similar to most languages, Berry is
 case-sensitive, so identifiers `A` and identifiers `a` will be resolved
 into two identifiers.
 
-``` python
+``` berry
 a
 TestVariable
 Test_Var
