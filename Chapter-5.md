@@ -81,9 +81,11 @@ definition expression has the form:
 
 <div class="algorithm">
 
-`def` `(` **a****r****g****u****m****e****n****t****s** `)`  
-**b****l****o****c****k**  
-`end`
+``` ebnf
+´def’ ´(´ arguments ´)´
+  block
+´end’
+```
 
 </div>
 
