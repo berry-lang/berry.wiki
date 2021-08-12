@@ -334,8 +334,10 @@ ways to write sentences:
 
 <div class="algorithm">
 
-`return`  
-`return `**e****x****p****r****e****s****s****i****o****n**
+```
+´return’
+´return’ expression
+```
 
 </div>
 
@@ -343,7 +345,7 @@ ways to write sentences:
 The first way of writing is to write only the `return` keyword and not
 the expression to be returned. In this case, the default `nil` value is
 returned. The second way of writing is to follow the expression
-**e****x****p****r****e****s****s****i****o****n** after the `return`
+**expression** after the `return`
 keyword, and the value of the expression will be used as the return
 value of the function. When the program executes to the `return`
 statement, the currently running function will end execution and return
