@@ -39,7 +39,7 @@ of parentheses. We call the parameter when the function is defined as
 <div class="algorithm">
 
 ``` ebnf
-´def’ name ´(´ arguments ´)´
+’def’ name ´(´ arguments ´)´
   block
 ´end’
 ```
