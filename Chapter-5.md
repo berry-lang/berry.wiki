@@ -38,17 +38,18 @@ of parentheses. We call the parameter when the function is defined as
 
 <div class="algorithm">
 
-`def` **n****a****m****e** `(`
-**a****r****g****u****m****e****n****t****s** `)`  
-**b****l****o****c****k**  
-`end`
+``` ebnf
+´def’ name ´(´ arguments ´)´
+  block
+´end’
+```
 
 </div>
 
   
-The function name **n****a****m****e** is an identifier;
-**a****r****g****u****m****e****n****t****s** is the formal parameter
-list; **b****l****o****c****k** is the function body. If the function
+The function name **name** is an identifier;
+**argumentss** is the formal parameter
+list; **block** is the function body. If the function
 body is an empty statement, the function is called an "empty function".
 The function return value statement is contained in the function body.
 If there is no return statement in **b****l****o****c****k**, the
