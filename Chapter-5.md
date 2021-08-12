@@ -655,14 +655,14 @@ $$\\begin{gathered}
     \\texttt{/}\\ args\\ \\texttt{->}\\ expr\\end{gathered}$$
 **a****r****g****s** is the parameter list, the number of parameters can
 be zero or more, and multiple parameters are separated by commas or
-spaces (cannot be mixed at the same time); **e****x****p****r** is the
+spaces (cannot be mixed at the same time); **expr** is the
 return expression, the lambda expression will return the expression
 value. Lambda expressions are suitable for implementing functions with
 very simple functions. For example, the lambda expression for judging
 the size of two numbers is:
 
 ``` python
-/ a b -> a <b
+/ a b -> a < b
 ```
 
 This is easier than writing a function of the same function. In some
@@ -675,9 +675,9 @@ expressions are called in the same way as ordinary functions. If you use
 the immediate calling method similar to anonymous functions:
 
 ``` python
-lambda = / a b -> a <b
+lambda = / a b -> a < b
 result = lambda(1, 2) # normal calling
-result = (/ a b -> a <b)(1, 2) # direct calling
+result = (/ a b -> a < b)(1, 2) # direct calling
 ```
 
 Since the function call operator has a higher priority, a pair of
