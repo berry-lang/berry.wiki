@@ -99,6 +99,10 @@ the use instance (`object` in the example) both represent the same
 object, and they are both instance references. Use `self` to access the
 members or attributes of the instance in the method.
 
+### Synthetic methods
+
+TODO from #99
+
 ### Class Variables `static`
 
 TODO
