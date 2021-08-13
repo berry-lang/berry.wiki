@@ -1103,7 +1103,7 @@ The String module provides string processing functions.
 
 TODO
 
-### OS Module
+### Module `os`
 
 The OS module provides system-related functions, such as file and
 path-related functions. These functions are platform-related. Currently,
@@ -1113,6 +1113,10 @@ module are not guaranteed to be provided.
 
 TODO
 
-### `global` module
+### Module `global`
 
 TODO see #99
+
+### Module `solidify`
+
+TODO see #98
