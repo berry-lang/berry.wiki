@@ -483,7 +483,7 @@ retained (until the closure is destroyed).
 If multiple closures bind the same free variable, all closures will
 always share this free variable. E.g:
 
-``` berry
+``` python
 def func(i) # The outer function
     return [# Return a closure list
         def () # The closure #1
@@ -502,7 +502,7 @@ The function `func` in this example returns two closures through a list,
 and these two closures share free variables `i`. If we call these
 closures:
 
-``` berry
+``` python
 f = func(0)
 f[0]() # closure 1 log: 0
 f[1]() # closure 2 log: 1
@@ -520,7 +520,7 @@ Similarly, before the local variables of the outer function are
 destroyed, modifying the value of the free variable will also affect the
 closure:
 
-``` berry
+``` python
 def func()
     i = 0
     def foo()
@@ -536,7 +536,7 @@ free variable of the closure `foo`) from `0` to `1` before the outer
 function `func` returns, then we call the closure afterwards The value
 of the free variable `i` when the package `foo` is also `1`:
 
-``` berry
+``` python
 func()() # 1
 ```
 
@@ -546,7 +546,7 @@ When constructing a closure in the loop body, you may not want the free
 variables of the closure to change with the loop variables. Let’s first
 look at an example of creating a closure in a loop `while`:
 
-``` berry
+``` python
 def func()
     l = [] i = 0
     while i <= 2
@@ -563,7 +563,7 @@ in a `list`. Obviously, when the loop ends, the value of the variable
 references using this variable. If we execute the closure returned by
 `func` we will get the same result:
 
-``` berry
+``` python
 res = func()
 res[0]() # 3
 res[1]() # 3
@@ -574,7 +574,7 @@ If we want each closure to refer to different free variables, we can
 define another layer of functions, and then bind the current loop
 variables with the function parameters:
 
-``` berry
+``` python
 def func()
     l = [] i = 0
     while i <= 2
@@ -590,7 +590,7 @@ end
 To help understand this seemingly incomprehensible code, we focus on the
 code from lines 4 to 6:
 
-``` berry
+``` python
 def (n)
     return def ()
         print(n)
@@ -605,7 +605,7 @@ also what we need to close The free variables of the package, so that
 the free variables bound to the closure constructed during each loop are
 different. Now we will get the desired output:
 
-``` berry
+``` python
 res = func()
 res[0]() # 0
 res[1]() # 1
@@ -616,7 +616,7 @@ There are some ways to solve the problem of loop variables as free
 variables. A slightly simpler way is to define a temporary variable in
 the loop body:
 
-``` berry
+``` python
 def func()
     l = [] i = 0
     while i <= 2
@@ -632,7 +632,7 @@ Here `temp` is a temporary variable. The scope of this variable is in
 the loop body, so it will be redefined every time it loops. We can also
 use the `for` statement to solve the problem:
 
-``` berry
+``` python
 def func()
     l = []
     for i: 0 .. 2
