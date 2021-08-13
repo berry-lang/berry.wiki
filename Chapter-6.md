@@ -27,7 +27,7 @@ class person
         self.age = age
     end
     def tostring()
-        return'name: '+ str(self.name) +', age:' + str(self.age)
+        return 'name: '+ str(self.name) + ', age:' + str(self.age)
     end
     def isadult()
         return self.age >= self.majority
