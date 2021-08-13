@@ -1,4 +1,4 @@
-# FFI
+# 8. FFI
 
 **Foreign Function Interface** (FFI) is an interface for interaction
 between different languages. Berry provides a set of FFI to realize the
@@ -9,14 +9,14 @@ amount of RAM used, FFI also provides a mechanism for generating a fixed
 hash table during C compilation. This mechanism must use external tools
 to generate C code.
 
-## Basics
+## 8.1 Basics
 
 The most important interactive function in FFI should be the function of
 calling Berry code and C function mutually. In order to realize that two
 languages call each other’s functions, we must first understand the
 parameter passing mechanism of the Berry function.
 
-### Virtual Machine
+### 8.1.1 Virtual Machine
 
 Unlike compiled languages, Berry language cannot run directly on a
 physical machine, but in a specific software environment, which is
@@ -63,7 +63,7 @@ calling the FFI function `be_pcall` or `be_call`. You can also use the
 REPL through the `be_repl` function. The interface of the REPL will be
 described in the relevant chapters.
 
-### Virtual Stack
+### 8.1.2 Virtual Stack
 
 Berry uses a virtual stack and native functions written in C to pass
 values. Each element in the stack is a Berry value. When Berry code
@@ -113,7 +113,8 @@ of the distance from the element to the top of the stack. If an index
 value *i**n**d**e**x* is valid, then the element it refers to should be
 between the bottom of the stack and the top of the stack, which means
 that the expression
-1 ≤ abs(*i**n**d**e**x*) ≤ *t**o**p* − *b**a**s**e* + 1 is satisfied.
+
+1 ≤ abs(*index*) ≤ *top* − *base* + 1 is satisfied.
 
 For convenience, we stipulate that the stack bottom pointer `base` is
 used as a reference, and its absolute index 1, and the previous value of
