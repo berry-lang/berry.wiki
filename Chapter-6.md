@@ -310,6 +310,8 @@ other.
 
 The built-in function `super` is used to access base class objects.
 
+TODO: explain how `super()` works with inheritance and added parameters to `super()`. See #108
+
 [1] This design is to ensure that the class can be statically
 constructed in the C language when the interpreter is implemented and
 the `const` property can be used Modified to save RAM
