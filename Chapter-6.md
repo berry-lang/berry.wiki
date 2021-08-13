@@ -20,6 +20,7 @@ declaring a class:
 
 ``` python
 class person
+    static majority = 18
     var name, age
     def init(name, age)
         self.name = name
@@ -27,6 +28,9 @@ class person
     end
     def tostring()
         return'name: '+ str(self.name) +', age:' + str(self.age)
+    end
+    def isadult()
+        return self.age >= self.majority
     end
 end
 ```
@@ -94,6 +98,10 @@ It can be seen that the `self` parameter of the method and the name of
 the use instance (`object` in the example) both represent the same
 object, and they are both instance references. Use `self` to access the
 members or attributes of the instance in the method.
+
+### Class Variables `static`
+
+TODO
 
 ### Constructor and Destructor
 
