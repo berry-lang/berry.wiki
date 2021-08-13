@@ -61,7 +61,7 @@ function object to this variable.
 The following example defines a function named `add`. The function of
 this function is to sum two numbers and return.
 
-``` berry
+``` python
 def add(a, b)
     return a + b
 end
@@ -96,7 +96,7 @@ definition of an anonymous function is essentially an expression, which
 is called **Function literal**. In order to use anonymous functions, we
 can bind the function literal value to a variable:
 
-``` berry
+``` python
 add = def (a, b)
     return a + b
 end
@@ -115,7 +115,7 @@ Take the `add` function as an example. To call this function, you need
 to provide two values, and you can get the sum of the two numbers by
 calling the function:
 
-``` berry
+``` python
 res = add(5, 3)
 print(res) # 8
 ```
@@ -139,7 +139,7 @@ following example defines a function `square` and binds this function to
 a variable `f`, and then calls the function `square` through the
 variable `f`. This usage is similar to function pointers in C language.
 
-``` berry
+``` python
 def square(n)
     return n * n
 end
@@ -153,7 +153,7 @@ variables (refer to section
 and cannot be modified, so reassigning the variable corresponding to the
 function name will not make the function lose:
 
-``` berry
+``` python
 f = square
 square = nil
 print(f(5)) # 25
@@ -170,7 +170,7 @@ The call of the function must be in the scope of the function variable,
 so it usually cannot be called before the function is defined. In order
 to solve this problem, you can use this method to compromise:
 
-``` berry
+``` python
 var func1
 def func2(x)
     return func1(x)
@@ -201,7 +201,7 @@ example, the recursive definition of factorial is
 0! = 1, *n*! = *n* ⋅ (*n*−1)!, we can write the recursive function for
 calculating factorial according to the definition:
 
-``` berry
+``` python
 def fact(n)
     if n == 0
         return 1
@@ -215,7 +215,7 @@ calculating the factorial of 5 is:
 5! = 5 × 4 × 3 × 2 × 1 = 120
 The result of calling the `fact` function is also 120:
 
-``` berry
+``` python
 print(fact(5)) # 120
 ```
 
@@ -234,7 +234,7 @@ called by it. Indirect recursion usually requires the use of forward
 function call techniques. Take the functions `is_odd` and `is_even` for
 calculating odd and even numbers as examples:
 
-``` berry
+``` python
 var is_odd
 def is_even(n)
     if n == 0
@@ -259,7 +259,7 @@ variable `is_odd` is defined on line 1.
 If an anonymous function will only be called once, the easiest way is to
 call it when it is defined, for example:
 
-``` berry
+``` python
 res = def (a, b) return a + b end (1, 2) # 3
 ```
 
@@ -269,7 +269,7 @@ that will only be called in one place.
 
 You can also bind an anonymous function to a variable and call it:
 
-``` berry
+``` python
 add = def (a, b) return a + b end
 res = add(1, 2) # 3
 ```
@@ -297,7 +297,7 @@ such as instance, modifying them in the called function will also modify
 the object in the calling function. The following example demonstrates
 this feature:
 
-``` berry
+``` python
 var l = [], i = 0
 def func(a, b)
     a.push(1)
@@ -355,7 +355,7 @@ When using a separate keyword `return` as the return statement of a
 function, it is easy to cause ambiguity. At this time, it is recommended
 to add a semicolon after `return` to prevent errors:
 
-``` berry
+``` python
 def func()
     return;
     x = 1
@@ -388,7 +388,7 @@ runtime concept, so closures are also dynamically generated at runtime.
 Each closure binds the function prototype to the environment when it is
 generated, for example, in the following example:
 
-``` berry
+``` python
 def func(i) # The outer function
     def foo() # The inner function (closure)
         print(i)
@@ -404,7 +404,7 @@ containing the free variable `i`. When the variable `foo` leaves the
 scope, the closure will be destroyed. Usually, the inner function will
 be the return value of the outer function, for example:
 
-``` berry
+``` python
 def func(i) # The outer function
     return def () # Return a closure (anonymous function)
         print(i)
@@ -423,7 +423,7 @@ same as the closure, and can only be accessed by the closure. The
 returned function or closure will not be executed automatically, so we
 need to call the closure returned by the function `func`:
 
-``` berry
+``` python
 f = func(0)
 f()
 ```
