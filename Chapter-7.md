@@ -448,6 +448,8 @@ l.resize(2) # Reduce, l == [1, 2]
 
 Returns an iterator for traversing the current `list` container.
 
+TODO add `find()` method from #83
+
 ### `map` Class
 
 `map` Class is a built-in class type used to provide an unordered
