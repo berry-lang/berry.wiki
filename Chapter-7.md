@@ -1,6 +1,6 @@
-# Libraries and Modules
+# 7. Libraries and Modules
 
-## Basic library
+## 7.1 Basic library
 
 There are some functions and classes that can be used directly in the
 standard library. They provide basic services for Berry programs, so
@@ -11,11 +11,11 @@ same name as the functions or classes in the base library. Doing so will
 make it impossible to reference the functions and classes in the base
 library.
 
-### Built-in function
+### 7.1.1 Built-in function
 
 ##### usage
 
-``` berry
+``` python
 print(...)
 ```
 
@@ -30,7 +30,7 @@ otherwise it will print the address of the instance.
 
 ##### example
 
-``` berry
+``` python
 print('Hello World!') # Hello World!
 print([1, 2, '3']) # [1, 2, '3']
 print(print) # <function: 0x561092293780>
@@ -38,7 +38,7 @@ print(print) # <function: 0x561092293780>
 
 ##### usage
 
-``` berry
+``` python
 input()
 input(prompt)
 ```
