@@ -1115,4 +1115,4 @@ TODO
 
 ### `global` module
 
-TODO 
+TODO see #99
