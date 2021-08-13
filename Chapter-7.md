@@ -1112,3 +1112,7 @@ interpreter. If it runs on other platforms, the functions in the OS
 module are not guaranteed to be provided.
 
 TODO
+
+### `global` module
+
+TODO 
