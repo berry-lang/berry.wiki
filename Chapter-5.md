@@ -651,9 +651,12 @@ previous method.
 **Lambda expression** is a special anonymous function. Lambda expression
 is composed of parameter list and function body, but the form is
 different from general function:
-$$\\begin{gathered}
-    \\texttt{/}\\ args\\ \\texttt{->}\\ expr\\end{gathered}$$
-**a****r****g****s** is the parameter list, the number of parameters can
+
+``` ebnf
+´/´ args ´->´ expr ´end’
+```
+
+**args** is the parameter list, the number of parameters can
 be zero or more, and multiple parameters are separated by commas or
 spaces (cannot be mixed at the same time); **expr** is the
 return expression, the lambda expression will return the expression
