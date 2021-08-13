@@ -251,6 +251,10 @@ number of iterations is *n* + 1. A common construct to iterate through eleme
 for i: 0..size(l)-1
 ```
 
+#### Bytes
+
+TODO see #87 and #118
+
 ## 2.2 Variables
 
 A variable is a storage space with a name, and the data or information
