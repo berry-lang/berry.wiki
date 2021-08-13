@@ -34,7 +34,7 @@ depends on the specific implementation, and usually consists of a 32-bit
 signed integer on a 32-bit platform. Integer is an arithmetic type and
 supports all arithmetic operations. Pay attention to the value range of
 integers when using this type. The typical value range of 32-bit signed
-integers is between  − 2147483648 and 2147483647.
+integers is between  −2147483648 and 2147483647.
 
 #### Real Number Type
 
