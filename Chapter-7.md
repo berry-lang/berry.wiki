@@ -13,13 +13,13 @@ library.
 
 ### 7.1.1 Built-in function
 
-**Usage**
+#### `print`function
 
 ``` python
 print(...)
 ```
 
-##### Description
+**Description**
 
 This function prints the input parameters to the standard output device.
 The function can accept any type and any number of parameters. All types
@@ -28,7 +28,7 @@ check whether the instance has a `tostring()` method, and if there is,
 print the return value of the instance calling the `tostring()` method,
 otherwise it will print the address of the instance.
 
-##### example
+**Example**
 
 ``` python
 print('Hello World!') # Hello World!
@@ -36,7 +36,7 @@ print([1, 2, '3']) # [1, 2, '3']
 print(print) # <function: 0x561092293780>
 ```
 
-**Usage**
+#### `input` function
 
 ``` python
 input()
