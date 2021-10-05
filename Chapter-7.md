@@ -82,7 +82,7 @@ Nil|`’nil’`|Integer|`’int’`
 Real|`’real’`|Boolean|`’bool’`  
 Function|`’function’`|Class|`’class’`  
 String|`’string’`|Instance|`’instance’`
-internal pointer|`’ptr’`|
+native pointer|`’ptr’`|
 
 
 ``` python
