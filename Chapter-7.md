@@ -29,8 +29,6 @@ check whether the instance has a `tostring()` method, and if there is,
 print the return value of the instance calling the `tostring()` method,
 otherwise it will print the address of the instance.
 
-**Example**
-
 ``` python
 print('Hello World!') # Hello World!
 print([1, 2, '3']) # [1, 2, '3']
@@ -53,8 +51,6 @@ as an input prompt, and the `prompt` parameter must be of string type.
 After calling the `input` function, characters will be read from the
 keyboard buffer until a newline character is encountered.
 
-**Example**
-
 ``` berry
 input('please enter a string:') # please enter a string:
 ```
@@ -62,10 +58,8 @@ input('please enter a string:') # please enter a string:
 `input` The function does not return until the “Enter” key is pressed,
 so the program "stuck" is not an error.
 
-<span id="section::baselib_type"
-label="section::baselib_type">\[section::baselib_type\]</span>
-
-**Usage**
+#### `type` function
+**Example**
 
 ``` berry
 type(value)
@@ -75,15 +69,12 @@ type(value)
 
 -   *return value*: A string describing the parameter type.
 
-##### Description
+**Description**
 
 This function receives a parameter of any type and returns the type of
 the parameter. The return value is a string describing the type of the
-parameter. Table
-<a href="#tab::type_return_list" data-reference-type="ref" data-reference="tab::type_return_list">[tab::type_return_list]</a>
+parameter. Table below
 shows the return values corresponding to the main parameter types:
-
-<div class="tabular">
 
 cc!width 1ptcc **Parameter Type** & **return value** & **Parameter
 Type** & **return value**  
@@ -92,66 +83,61 @@ Real & `’real’` & Boolean & `’bool’`
 Function & `’function’` & Class & `’class’`  
 String & `’string’` & Instance & `’instance’`  
 
-</div>
-
-##### Example
-
-``` berry
+``` python
 type(0) #'int'
 type(0.5) #'real'
 type('hello') #'string'
 type(print) #'function'
 ```
 
-##### usage
+#### `classname` function
+**Example**
 
 ``` berry
 classname(object)
 ```
 
-##### Description
+**Description**
 
 This function returns the class name (string) of the parameter.
 Therefore the parameter must be a class or instance, and other types of
 parameters will return `nil`.
 
-##### Example
-
-``` berry
+``` python
 classname(list) #'list'
 classname(list()) #'list'
 classname({}) #'map'
 classname(0) # nil
 ```
 
-##### usage
+#### `classof` function
+**Example**
 
-``` berry
+``` python
 classof(object)
 ```
 
-##### Description
+**Description**
 
 Returns the class of an instance object. The parameter `object` must be
 an instance. If the function is successfully called, it will return the
 class to which the instance belongs, otherwise it will return `nil`.
 
-##### Example
-
-``` berry
+``` python
 classof(list) # nil
 classof(list()) # <class: list>
 classof({}) # <class: map>
 classof(0) # nil
 ```
 
-##### usage
+#### `str` function
+**Example**
 
 ``` berry
 str(value)
 ```
 
-##### Description
+**Description**
 
 This function converts the parameters into strings and returns. `str`
 Functions can accept any type of parameters and convert them. When the
@@ -160,9 +146,7 @@ parameter type is an instance, it will check whether the instance has a
 used, otherwise the address of the instance will be converted into a
 string.
 
-##### Example
-
-``` berry
+``` python
 str(0) # '0'
 str(nil) #'nil'
 str(list) #'list'
