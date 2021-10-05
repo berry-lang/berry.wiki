@@ -13,7 +13,7 @@ library.
 
 ### 7.1.1 Built-in function
 
-#### `print`function
+#### `print` function
 
 ``` python
 print(...)
