@@ -74,8 +74,8 @@ reclaimed by the garbage collector.
 
 ![Virtual_Stack](https://user-images.githubusercontent.com/49731213/135971121-059e665c-7f65-4a6a-bbe4-da9acf4cf8b5.png)
 
-The virtual stack used by Berry is shown in Figure
-<a href="#fig::virtual_stack" data-reference-type="ref" data-reference="fig::virtual_stack">[fig::virtual_stack]</a>.
+The virtual stack used by Berry is shown in Figure above.
+
 The virtual stack grows from left to right. When Berry code calls a
 native function, it will get an initial stack. The position of the first
 value of the stack is called **base**, and the last position is called
@@ -99,18 +99,17 @@ any position. There are two ways to index elements in the stack: one is
 based on the bottom of the stack **Absolute index**, the absolute index
 value is a positive integer starting from 1; the other is based on the
 top of the stack **Relative index**, The relative index value is a
-negative integer starting from  − 1. Take Figure
-<a href="#fig::virtual_stack" data-reference-type="ref" data-reference="fig::virtual_stack">[fig::virtual_stack]</a>
+negative integer starting from  − 1. Take Figure above
 as an example, the index value 1, 2…8 is an absolute index, and the
 absolute index of an element is the distance from the element to the
 bottom of the stack. The index value  − 1,  − 2… − 8 is a relative
 index, and the relative index value of an element is the negative number
 of the distance from the element to the top of the stack. If an index
-value *i**n**d**e**x* is valid, then the element it refers to should be
+value _index_ is valid, then the element it refers to should be
 between the bottom of the stack and the top of the stack, which means
 that the expression
 
-1 ≤ abs(*index*) ≤ *top* − *base* + 1 is satisfied.
+`1 ≤ abs(*index*) ≤ *top* − *base* + 1` is satisfied.
 
 For convenience, we stipulate that the stack bottom pointer `base` is
 used as a reference, and its absolute index 1, and the previous value of
