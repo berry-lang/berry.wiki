@@ -81,7 +81,9 @@ Parameter Type|return value|Parameter Type|return value
 Nil|`’nil’`|Integer|`’int’`  
 Real|`’real’`|Boolean|`’bool’`  
 Function|`’function’`|Class|`’class’`  
-String|`’string’`|Instance|`’instance’`  
+String|`’string’`|Instance|`’instance’`
+internal pointer|`’ptr’`|
+
 
 ``` python
 type(0) #'int'
