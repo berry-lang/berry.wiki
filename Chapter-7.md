@@ -76,12 +76,12 @@ the parameter. The return value is a string describing the type of the
 parameter. Table below
 shows the return values corresponding to the main parameter types:
 
-cc!width 1ptcc **Parameter Type** & **return value** & **Parameter
-Type** & **return value**  
-Nil & `’nil’` & Integer & `’int’`  
-Real & `’real’` & Boolean & `’bool’`  
-Function & `’function’` & Class & `’class’`  
-String & `’string’` & Instance & `’instance’`  
+Parameter Type|return value|Parameter Type|return value
+:---|:---|:---|:---
+Nil|`’nil’`|Integer|`’int’`  
+Real|`’real’`|Boolean|`’bool’`  
+Function|`’function’`|Class|`’class’`  
+String|`’string’`|Instance|`’instance’`  
 
 ``` python
 type(0) #'int'
