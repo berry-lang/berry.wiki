@@ -13,7 +13,7 @@ library.
 
 ### 7.1.1 Built-in function
 
-##### usage
+**Usage**
 
 ``` python
 print(...)
@@ -36,14 +36,14 @@ print([1, 2, '3']) # [1, 2, '3']
 print(print) # <function: 0x561092293780>
 ```
 
-##### usage
+**Usage**
 
 ``` python
 input()
 input(prompt)
 ```
 
-##### Description
+**Description**
 
 `input` The function is used to input a line of character string from
 the standard input device. This function can use the `prompt` parameter
@@ -51,7 +51,7 @@ as an input prompt, and the `prompt` parameter must be of string type.
 After calling the `input` function, characters will be read from the
 keyboard buffer until a newline character is encountered.
 
-##### example
+**Example**
 
 ``` berry
 input('please enter a string:') # please enter a string:
@@ -63,7 +63,7 @@ so the program "stuck" is not an error.
 <span id="section::baselib_type"
 label="section::baselib_type">\[section::baselib_type\]</span>
 
-##### usage
+**Usage**
 
 ``` berry
 type(value)
