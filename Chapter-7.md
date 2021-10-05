@@ -14,6 +14,7 @@ library.
 ### 7.1.1 Built-in function
 
 #### `print` function
+**Example**
 
 ``` python
 print(...)
@@ -37,6 +38,7 @@ print(print) # <function: 0x561092293780>
 ```
 
 #### `input` function
+**Example**
 
 ``` python
 input()
