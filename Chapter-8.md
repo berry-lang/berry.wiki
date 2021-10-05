@@ -72,11 +72,7 @@ the parameters onto the stack. This virtual stack can also be used in C
 code to store data, and the value stored in the stack will not be
 reclaimed by the garbage collector.
 
-<div class="wrapfigure">
-
-r0.5
-
-</div>
+![Virtual_Stack](https://user-images.githubusercontent.com/49731213/135971121-059e665c-7f65-4a6a-bbe4-da9acf4cf8b5.png)
 
 The virtual stack used by Berry is shown in Figure
 <a href="#fig::virtual_stack" data-reference-type="ref" data-reference="fig::virtual_stack">[fig::virtual_stack]</a>.
