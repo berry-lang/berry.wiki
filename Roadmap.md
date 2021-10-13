@@ -14,7 +14,7 @@
 * [x] Bitwise operation.
 * [x] Compound assignment statement.
 * [x] Built-in scope.
-* [ ] Variable arguments function.
+* [x] Variable arguments function.
 * [x] Native function: `classof(obj)`.
 * [ ] ~~Native function: `copy(obj)`~~.
 * [ ] Auto release call stack.
