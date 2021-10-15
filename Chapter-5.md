@@ -354,11 +354,16 @@ acts like `print()` but converts all arguments to uppercase.
 
 ``` python
 def print_u(*a)      # take arbitrary number of arguments, args is a list
+    import string
     for i:0..size(a)-1
-        a[i] = string.toupper(a[i])
+        if type(a[i]) == 'string'
+            a[i] = string.toupper(a[i])
+        end
     end
     call(print, a)   # call print with all arguments
 end
+
+print_u("a",1,"Foo","Bar")  # prints: A 1 FOO BAR
 ```
 
 ### Functions and local variables
