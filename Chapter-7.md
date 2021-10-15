@@ -339,6 +339,8 @@ the `list` class: executing `list()` will get an empty `list` instance,
 and `list(expr, expr, ...)` will return an instance with several
 elements.
 
+#### `list` method (Constructor)
+
 Initialize the `list` container. This method can accept 0 to multiple
 parameters. The `list` instance generated when multiple parameters are
 passed will have these parameters as elements, and the arrangement order
