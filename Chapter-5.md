@@ -164,7 +164,7 @@ reassigning `square`. Only after the function object is no longer bound
 to any variable will it be lost, and the resources occupied by this type
 of function object will be recycled by the system.
 
-#### forward call
+#### Forward call
 
 The call of the function must be in the scope of the function variable,
 so it usually cannot be called before the function is defined. In order
@@ -309,6 +309,57 @@ print(l, i) # [1] 0
 
 It can be seen that the value of variable `l` has changed after calling
 function `func`, but the value of variable `i` has not changed.
+
+### Function with variable number of arguments (vararg)
+
+You can define a function to take any arbitrary number of arguments and iterate on them.
+For example `print()` takes any number of arguments and prints each of them separated
+by spaces. You need to define the last argument as a capture-all-arguments using `*`
+before its name.
+
+All arguments following the formal arguments are grouped at runtime in a `list` instance.
+If no arguments are captured, the list is empty.
+
+Example:
+``` python
+def f(a, b, *c) return size(c) end
+f(1,2) # returns 0, c is []
+f(1,2,3) # returns 1, c is [3]
+f(1,2,3,4) # returns 2, c is [3,4]
+```
+
+### Calling a function with dynamic number of arguments
+
+Berry syntax allows only to call with a fixed number of arguments.
+Use the `call(f, [args])` function to pass any arbitrary number or arguments.
+
+You can statically add any number of arguments to `call()`. If the last argument
+is a `list`, it is automatically expanded to discrete arguments.
+
+Example:
+
+``` python
+def f(a,b) return nil end
+
+call(f,1)        # calls f(1)
+call(f,1,2)      # calls f(1,2)
+call(f,1,2,3)    # calls f(1,2,3), last arg is ignored by f
+call(f,1,[2,3])  # calls f(1,2,3), last arg is ignored by f
+call(f,[1,2])    # calls f(1,2)
+call(f,[])       # calls f()
+```
+
+You can combine `call` and vararg. For example let's create a function that
+acts like `print()` but converts all arguments to uppercase.
+
+``` python
+def print_u(*a)      # take arbitrary number of arguments, args is a list
+    for i:0..size(a)-1
+        a[i] = string.toupper(a[i])
+    end
+    call(print, a)   # call print with all arguments
+end
+```
 
 ### Functions and local variables
 
