@@ -347,6 +347,8 @@ passed will have these parameters as elements, and the arrangement order
 of the elements is consistent with the arrangement order of the
 parameters.
 
+#### `tostring` method
+
 Serialize the `list` instance to a string and return it. For example,
 the result of executing `[1, [], 1.5].tostring()` is `’[1, [], 1.5]’`.
 If the `list` container refers to itself, the corresponding position
@@ -358,12 +360,16 @@ l[0] = l
 print(l) # [[...], 2]
 ```
 
+#### `push` method
+
 Append an element to the end of the `list` container. The prototype of
 this method is `push(value)`, the parameter `value` is the value to be
 appended, and the appended value is stored at the end of the `list`
 container. The append operation increases the number of elements in the
 `list` container by 1. You can append any type of value to the `list`
 instance.
+
+#### `insert` method
 
 Insert an element at the specified position of the `list` container. The
 prototype of this method is `insert(index, value)`, the parameter
@@ -385,12 +391,16 @@ insertion position is positive, index backward from the head of the
 `list` container, otherwise index forward from the end of the `list`
 container.
 
+#### `remove` method
+
 Remove an element from the container. The prototype of this method is
 `remove(index)`, and the parameter `index` is the position of the
 element to be removed. After the element is removed, the element behind
 the removed element will move forward by one element, and the number of
 elements in the container will be reduced by 1. Like the `insert`
 method, the `remove` method can also use positive or negative indexes.
+
+#### `item` method
 
 Get an element in the `list` container. The prototype of this method is
 `item(index)`, the parameter `index` is the index of the element to be
@@ -417,6 +427,8 @@ position. `list` The container supports multiple indexing methods:
     the index exceeds the index range of the indexed `list`, the return
     value `list` will use `nil` to fill the position beyond the index.
 
+#### `setitem` method
+
 Set the value of the specified position in the container. The prototype
 of this method is `setitem(index, value)`, `index` is the position of
 the element to be written, and `value` is the value to be written.
@@ -424,8 +436,12 @@ the element to be written, and `value` is the value to be written.
 positions outside the index range of the container will cause `setitem`
 to fail to execute.
 
-Returns `list` the number of elements in the container, which is the
+#### `size` method
+
+Returns the number of elements in the container, which is the
 length of the container. The prototype of this method is `size()`.
+
+#### `resize` method
 
 Reset `list` the length of the container. The prototype of this method
 is `resize(count)`, and the parameter `count` is the new length of the
@@ -440,9 +456,18 @@ l.resize(5) # Expansion, l == [1, 2, 3, nil, nil]
 l.resize(2) # Reduce, l == [1, 2]
 ```
 
+#### `iter` method
+
 Returns an iterator for traversing the current `list` container.
 
-TODO add `find()` method from #83
+#### `find` method
+
+Similar to `item` or `list[idx]`. The only difference is if the index is out of range, `find`
+return `nil` instead or raising an exception.
+
+#### `reverse` method
+
+Changes the list in-place and reverses the order of elements. Also returns the resulting list.
 
 ### `map` Class
 
