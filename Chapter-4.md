@@ -126,13 +126,8 @@ control statements. In this case, we can use the `do` statement to
 encapsulate the block. `do` The statement has no control function. `do`
 The sentence has the form
 
-<div class="algorithm">
-
 `do`  **block** `end`
-
-</div>
-
-  
+ 
 Among them **block** is the block we need. This
 statement uses a pair of `do` and `end` keywords to contain blocks. `do`
 The statement has no control function, nor does it generate any runtime
@@ -156,15 +151,11 @@ selects the branch of the program according to the true or false of a
 certain judgment condition. The statement can also include `else` branch
 or `elif` branch. The simple `if` statement form without branches is
 
-<div class="algorithm">
-
 `if` **condition**
-  **block**   `end`
-
-</div>
-
+    **block**
+`end`
   
-**conditionn** is a conditional
+**condition** is a conditional
 expression. When the value of
 **condition* is `true`,
 **block** in the second line will be executed, otherwise
@@ -191,9 +182,9 @@ condition is met and not met, use the `if` statement with the `else`
 branch. `if else` The form of the sentence is
 
 `if` **condition**
-  **block**  
+    **block**  
 `else`  
-**block**  
+    **block**  
 `end`
 
 Different from the simple `if` statement, the `if else` statement will
@@ -243,17 +234,13 @@ an improvement, Berry provides the `elif` branch to optimize the above
 writing. Using the `elif` branch is equivalent to the above code, in the
 form
 
-<div class="algorithm">
-
 `if` **condition**  
-**block**  
+    **block**  
 `elif` **condition**  
-**block**  
+    **block**  
 `else`  
-**block**  
+    **block**  
 `end`
-
-</div>
 
 `elif` The branch must be used after the `if` branch and before the
 branch, and the `elif` branch can be used multiple times in succession.
@@ -306,13 +293,9 @@ uses a judgment condition. When the condition is true, the loop body is
 executed repeatedly, otherwise the loop is ended. The pattern of the
 statement is
 
-<div class="algorithm">
-
 `while` **condition**
-  **block**   `end`
-
-</div>
-
+    **block**
+`end`
   
 When the program runs to the `while` statement, it will check whether
 the expression **condition** is true or
@@ -337,7 +320,7 @@ length of the array, for example:
 ``` python
 i = 0
 l = ['a','b','c']
-while i <l.size()
+while i < l.size()
     print(l[i])
     i = i + 1
 end
@@ -355,13 +338,9 @@ ends when the number of loops reaches the length of the array.
 Berry’s **`for` statement** is used to traverse the elements in the
 container, and its form is
 
-<div class="algorithm">
-
-`for ` **varaible** `:`
-**expression**  
-**block**   `end`
-
-</div>
+`for ` **variable** `:` **expression**  
+    **block**
+`end`
 
 **expression** The value of the
 expression must be an iterable container or function, such as the
@@ -369,9 +348,9 @@ expression must be an iterable container or function, such as the
 container, and obtains an element in the container every time through
 the call to the iterator.
 
-**varaible** is called an iteration
+**variable** is called an iteration
 variable, which is always defined in the statement `for`. Therefore
-**varaible** must be a variable name and not
+**variable** must be a variable name and not
 an expression. The container element obtained from the iterator in each
 loop will be assigned to the iteration variable. This process occurs
 before the first statement in **block**.
@@ -384,7 +363,7 @@ iterators, which means that the elements in the container cannot be
 modified through the iteration variables in the `for` statement.
 
 The scope of the iteration variable
-**varaible** is limited to the loop body
+**variable** is limited to the loop body
 **block**, and the variable will not have any
 relationship with the variable with the same name outside the scope. To
 illustrate this point, let’s use an example to illustrate. In this
@@ -440,7 +419,7 @@ try
         var i = it()
         print(i)
     end
-except'stop_iteration'
+except 'stop_iteration'
     # do nothing
 end
 ```
@@ -576,15 +555,16 @@ mathematical calculations. These modules cannot be used directly, but
 must be imported with the `import` statement. There are two ways to
 import a module:
 
-`import` **name**   `import` **name** `as`
-**varaible**
+`import` **name**
+
+`import` **name** `as` **variable**
 
   
 **name** For the name of the module to be imported, when
 using the first writing method to import the module, the imported module
 can be called directly by using the module name. The second way of
 writing is to import a module named **name** and modify the
-module name when calling it to **varaible**.
+module name when calling it to **variable**.
 For example, a module named `math`, we use the first method to import
 and use:
 
@@ -624,7 +604,8 @@ will pass a value to indicate the type of exception so that it can be
 identified by a specific exception handler. Here is how to use the
 `raise` statement:
 
-`raise `**exception**  
+`raise `**exception**
+
 `raise `**exception**`, `**message**
 
   
@@ -680,27 +661,23 @@ Standard exception list
 
 ### Catch exceptions
 
-Use the `excpet` statement to catch exceptions. It must be paired with
+Use the `except` statement to catch exceptions. It must be paired with
 the `try` statement, that is, a `try` statement block must be followed
 by one or more `except` statement blocks. `try-except` The basic form of
 the sentence is
 
-<div class="algorithm">
-
-`try`   **block**  
-`excpet` **...**   **block**   `end`
-
-</div>
+`try` **block**  
+`except` **...**   **block**   `end`
 
   
 The `except` branch can have the following forms
 
-`excpet ..`
-  `excpet ` **exceptions**  
-`excpet ` **exceptions**` as ` **variable**  
-`excpet ` **exceptions**` as ` **variable** `, ` **message**  
-`excpet .. as ` **variable**  
-`excpet .. as ` **variable** `, ` **message**  
+`except ..`
+`except ` **exceptions**  
+`except ` **exceptions**` as ` **variable**  
+`except ` **exceptions**` as ` **variable** `, ` **message**  
+`except .. as ` **variable**  
+`except .. as ` **variable** `, ` **message**  
 
 The most basic `except` statement does not use parameters, this `except`
 branch will catch all exceptions; **Catch exception list**
