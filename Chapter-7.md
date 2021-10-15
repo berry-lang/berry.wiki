@@ -51,7 +51,7 @@ as an input prompt, and the `prompt` parameter must be of string type.
 After calling the `input` function, characters will be read from the
 keyboard buffer until a newline character is encountered.
 
-``` berry
+``` python
 input('please enter a string:') # please enter a string:
 ```
 
@@ -61,7 +61,7 @@ so the program "stuck" is not an error.
 #### `type` function
 **Example**
 
-``` berry
+``` python
 type(value)
 ```
 
@@ -95,7 +95,7 @@ type(print) #'function'
 #### `classname` function
 **Example**
 
-``` berry
+``` python
 classname(object)
 ```
 
@@ -135,7 +135,7 @@ classof(0) # nil
 #### `str` function
 **Example**
 
-``` berry
+``` python
 str(value)
 ```
 
@@ -155,13 +155,13 @@ str(list) #'list'
 str([0, 1, 2]) #'[0, 1, 2]'
 ```
 
-##### usage
+##### `number` function
 
-``` berry
+``` python
 number(value)
 ```
 
-##### Description
+**Description**
 
 This function converts the input string or number into a numeric type
 and returns. If the input parameter is an integer or real number, it
@@ -170,44 +170,44 @@ character string to a numeric value in decimal format. The integer or
 real number will be automatically judged during the conversion. Other
 types return `nil`.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 number(5) # 5
 number('45.6') # 45.6
 number('50') # 50
 number(list) # nil
 ```
 
-##### usage
+##### `int` function
 
-``` berry
+``` python
 int(value)
 ```
 
-##### Description
+**Description**
 
 This function converts the input string or number into an integer and
 returns it. If the input parameter is an integer, return directly, if it
 is a real number, discard the decimal part. If it is a string, try to
 convert the string to an integer in decimal. Other types return `nil`.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 int(5) # 5
 int(45.6) # 45
 int('50') # 50
 int(list) # nil
 ```
 
-##### usage
+##### `real` function
 
-``` berry
+``` python
 real(value)
 ```
 
-##### Description
+**Description**
 
 This function converts the input string or number into a real number and
 returns. If the input parameter is a real number, it will return
@@ -215,64 +215,68 @@ directly, if it is an integer, it will be converted to a real number. If
 it is a string, try to convert the string to a real number in decimal.
 Other types return `nil`.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 real(5) # 5, type(real(5)) →'real'
 real(45.6) # 45.6
 real('50.5') # 50.5
 real(list) # nil
 ```
 
-##### usage
+##### `size` function
 
-``` berry
-length(value)
+``` python
+size(value)
 ```
 
-##### Description
+**Description**
 
-This function returns the length of the input string. If the input
+This function returns the size of the input string. If the input
 parameter is not a string, 0 is returned. The length of the string is
 calculated in bytes.
+This function also works for `list` and `map` instances and returns
+the number of elements.
 
-##### Example
+**Example**
 
-``` berry
-length(10) # 0
-length('s') # 1
-length('string') # 6
+``` python
+size(10) # 0
+size('s') # 1
+size('string') # 6
+size([1,2]) # 2
+size({"a":1}) # 1
 ```
 
-##### usage
+##### `super` function
 
-``` berry
+``` python
 super(object)
 ```
 
-##### Description
+**Description**
 
 This function returns the parent object of the instance. When you
 instantiate a derived class, it will also instantiate its base class.
 The `super` function is required to access the instance of the base
 class (that is, the parent object).
 
-##### Example
+**Example**
 
-``` berry
+``` python
 class mylist: list end
 l = mylist() # classname(l) -->'mylist'
 sl = super(l) # classname(sl) -->'list'
 ```
 
-##### usage
+##### `assert` function
 
-``` berry
+``` python
 assert(expression)
 assert(expression, message)
 ```
 
-##### Description
+**Description**
 
 This function is used to implement the assertion function. `assert` The
 function accepts a parameter. When the value of the parameter is `false`
@@ -285,9 +289,9 @@ the text information given in `message` will be output when an assertion
 error occurs, otherwise the default “`Assert Failed`” message will be
 output.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 assert(false) # assert failed!
 assert(nil) # assert failed!
 assert() # assert failed!
@@ -296,15 +300,15 @@ assert(false,'user assert message.') # user assert message.
 assert(true) # pass
 ```
 
-##### usage
+##### `compile` function
 
-``` berry
+``` python
 compile(string)
-compile(string,'string')
-compile(filename,'file')
+compile(string, 'string')
+compile(filename, 'file')
 ```
 
-##### Description
+**Description**
 
 This function compiles the Berry source code into a function. The source
 code can be a string or a text file. `compile` The first parameter of
@@ -316,9 +320,9 @@ parameter as the source code. When the second parameter is `’file’`, the
 parameter. If the compilation is successful, `compile` will return the
 compiled function, otherwise it will return `nil`.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 compile('print(\'Hello World!\')')() # Hello World!
 compile('test.be','file')
 ```
@@ -346,7 +350,7 @@ the result of executing `[1, [], 1.5].tostring()` is `’[1, [], 1.5]’`.
 If the `list` container refers to itself, the corresponding position
 will use an ellipsis instead of the specific value:
 
-``` berry
+``` python
 l = [1, 2]
 l[0] = l
 print(l) # [[...], 2]
@@ -428,7 +432,7 @@ the new element will be initialized to `nil`. Using `reszie` to reduce
 the length of the container will discard some elements at the end of the
 container. E.g:
 
-``` berry
+``` python
 l = [1, 2, 3]
 l.resize(5) # Expansion, l == [1, 2, 3, nil, nil]
 l.resize(2) # Reduce, l == [1, 2]
@@ -459,7 +463,7 @@ to literal writing. For example, the result of executing
 itself, the corresponding position will use an ellipsis instead of the
 specific value:
 
-``` berry
+``` python
 m = {'map': nil,'text':'hello'}
 m['map'] = m
 print(m) # {'text':'hello','map': {...}}
@@ -509,11 +513,11 @@ multiply Berry objects and serialize a Berry object into JSON text.
 
 ##### usage
 
-``` berry
+``` python
 load(text)
 ```
 
-##### Description
+**Description**
 
 This function is used to convert the input JSON text into a Berry object
 and return it. The conversion rules are shown in Table
@@ -535,9 +539,9 @@ JSON type to Berry type conversion rules
 
 </div>
 
-##### Example
+**Example**
 
-``` berry
+``` python
 import json
 json.load('0') # 0
 json.load('[{"name": "liu", "age": 13}, 10.0]') # [{'name':'liu','age': 13}, 10]
@@ -545,11 +549,11 @@ json.load('[{"name": "liu", "age": 13}, 10.0]') # [{'name':'liu','age': 13}, 10]
 
 ##### usage
 
-``` berry
+``` python
 dump(object, ['format'])
 ```
 
-##### Description
+**Description**
 
 This function is used to serialize the Berry object into JSON text. The
 conversion rules for serialization are shown in Table
@@ -571,9 +575,9 @@ Berry type to JSON type conversion rules
 
 </div>
 
-##### Example
+**Example**
 
-``` berry
+``` python
 import json
 json.dump('string') #'"string"'
 json.dump('string') #'"string"'
@@ -600,44 +604,44 @@ use the math module, first use the `import math` statement to import.
 All examples in this section assume that the module has been imported
 correctly.
 
-##### Description
+**Description**
 
 The approximate value of Pi *π*, a real number type, approximately equal
 to 3.141592654.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.pi # 3.14159
 ```
 
 ##### usage
 
-``` berry
+``` python
 abs(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the absolute value of the parameter, which can be
 an integer or a real number. If there are no parameters, the function
 returns `0`, if there are multiple parameters, only the first parameter
 is processed. `abs` The return type of the function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.abs(-1) # 1
 math.abs(1.5) # 1.5
 ```
 
 ##### usage
 
-``` berry
+``` python
 ceil(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the rounded up value of the parameter, that is,
 the smallest integer value greater than or equal to the parameter. The
@@ -646,20 +650,20 @@ parameters, the function returns `0`, if there are multiple parameters,
 only the first parameter is processed. `ceil` The return type of the
 function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.ceil(-1.2) # -1
 math.ceil(1.5) # 2
 ```
 
 ##### usage
 
-``` berry
+``` python
 floor(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the rounded down value of the parameter, which is
 not greater than the maximum integer value of the parameter. The
@@ -668,20 +672,20 @@ parameters, the function returns `0`, if there are multiple parameters,
 only the first parameter is processed. `floor` The return type of the
 function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.floor(-1.2) # -2
 math.floor(1.5) # 1
 ```
 
 ##### usage
 
-``` berry
+``` python
 sin(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the sine function value of the parameter. The
 parameter can be an integer or a real number, and the unit is radians.
@@ -689,20 +693,20 @@ If there are no parameters, the function returns `0`, if there are
 multiple parameters, only the first parameter is processed. `sin` The
 return type of the function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.sin(1) # 0.841471
 math.sin(math.pi * 0.5) # 1
 ```
 
 ##### usage
 
-``` berry
+``` python
 cos(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the value of the cosine function of the parameter.
 The parameter can be an integer or a real number in radians. If there
@@ -710,20 +714,20 @@ are no parameters, the function returns `0`, if there are multiple
 parameters, only the first parameter is processed. `cos` The return type
 of the function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.cos(1) # 0.540302
 math.cos(math.pi) # -1
 ```
 
 ##### usage
 
-``` berry
+``` python
 tan(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the value of the tangent function of the
 parameter. The parameter can be an integer or a real number, in radians.
@@ -731,20 +735,20 @@ If there are no parameters, the function returns `0`, if there are
 multiple parameters, only the first parameter is processed. `tan` The
 return type of the function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.tan(1) # 1.55741
 math.tan(math.pi / 4) # 1
 ```
 
 ##### usage
 
-``` berry
+``` python
 asin(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the arc sine function value of the parameter. The
 parameter can be an integer or a real number. The value range is
@@ -753,20 +757,20 @@ are multiple parameters, only the first parameter is processed. `asin`
 The return type of the function is a real number and the unit is
 radians.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.asin(1) # 1.5708
 math.asin(0.5) * 180 / math.pi # 30
 ```
 
 ##### usage
 
-``` berry
+``` python
 acos(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the arc cosine function value of the parameter.
 The parameter can be an integer or a real number. The value range is
@@ -775,20 +779,20 @@ are multiple parameters, only the first parameter is processed. `acos`
 The return type of the function is a real number and the unit is
 radians.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.acos(1) # 0
 math.acos(0) # 1.5708
 ```
 
 ##### usage
 
-``` berry
+``` python
 atan(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the arctangent function value of the parameter.
 The parameter can be an integer or a real number. The value range is
@@ -797,76 +801,76 @@ there are multiple parameters, only the first parameter is processed.
 `atan` The return type of the function is a real number and the unit is
 radians.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.atan(1) * 180 / math.pi # 45
 ```
 
 ##### usage
 
-``` berry
+``` python
 sinh(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the hyperbolic sine function value of the
 parameter. If there are no parameters, the function returns `0`, if
 there are multiple parameters, only the first parameter is processed.
 `sinh` The return type of the function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.sinh(1) # 1.1752
 ```
 
 ##### usage
 
-``` berry
+``` python
 cosh(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the hyperbolic cosine function value of the
 parameter. If there are no parameters, the function returns `0`, if
 there are multiple parameters, only the first parameter is processed.
 `cosh` The return type of the function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.cosh(1) # 1.54308
 ```
 
 ##### usage
 
-``` berry
+``` python
 tanh(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the hyperbolic tangent function value of the
 parameter. If there are no parameters, the function returns `0`, if
 there are multiple parameters, only the first parameter is processed.
 `tanh` The return type of the function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.tanh(1) # 0.761594
 ```
 
 ##### usage
 
-``` berry
+``` python
 sqrt(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the square root of the argument. The parameter of
 this function cannot be negative. If there are no parameters, the
@@ -874,19 +878,19 @@ function returns `0`, if there are multiple parameters, only the first
 parameter is processed. `sqrt` The return type of the function is a real
 number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.sqrt(2) # 1.41421
 ```
 
 ##### usage
 
-``` berry
+``` python
 exp(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the value of the parameter’s exponential function
 based on the natural constant *e*. If there are no parameters, the
@@ -894,19 +898,19 @@ function returns `0`, if there are multiple parameters, only the first
 parameter is processed. `exp` The return type of the function is a real
 number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.exp(1) # 2.71828
 ```
 
 ##### usage
 
-``` berry
+``` python
 log(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the natural logarithm of the argument. The
 parameter must be a positive number. If there are no parameters, the
@@ -914,19 +918,19 @@ function returns `0`, if there are multiple parameters, only the first
 parameter is processed. `log` The return type of the function is a real
 number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.log(2.718282) # 1
 ```
 
 ##### usage
 
-``` berry
+``` python
 log10(value)
 ```
 
-##### Description
+**Description**
 
 This function returns the logarithm of the parameter to the base 10. The
 parameter must be a positive number. If there are no parameters, the
@@ -934,19 +938,19 @@ function returns `0`, if there are multiple parameters, only the first
 parameter is processed. `log10` The return type of the function is a
 real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.log10(10) # 1
 ```
 
 ##### usage
 
-``` berry
+``` python
 deg(value)
 ```
 
-##### Description
+**Description**
 
 This function is used to convert radians to angles. The unit of the
 parameter is radians. If there are no parameters, the function returns
@@ -954,19 +958,19 @@ parameter is radians. If there are no parameters, the function returns
 processed. `deg` The return type of the function is a real number and
 the unit is an angle.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.deg(math.pi) # 180
 ```
 
 ##### usage
 
-``` berry
+``` python
 rad(value)
 ```
 
-##### Description
+**Description**
 
 This function is used to convert angles to radians. The unit of the
 parameter is angle. If there are no parameters, the function returns
@@ -974,19 +978,19 @@ parameter is angle. If there are no parameters, the function returns
 processed. `rad` The return type of the function is a real number and
 the unit is radians.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.rad(180) # 3.14159
 ```
 
 ##### usage
 
-``` berry
+``` python
 pow(x, y)
 ```
 
-##### Description
+**Description**
 
 The return value of this function is the result of the expression
 *x*<sup>*y*</sup>, which is the parameter `x` to the `y` power. If the
@@ -994,42 +998,42 @@ parameters are not complete, the function returns `0`, if there are
 extra parameters, only the first two parameters are processed. `pow` The
 return type of the function is a real number.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.pow(2, 3) # 8
 ```
 
 ##### usage
 
-``` berry
+``` python
 srand(value)
 ```
 
-##### Description
+**Description**
 
 This function is used to set the seed of the random number generator.
 The type of the parameter should be an integer.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.srand(2)
 ```
 
 ##### usage
 
-``` berry
+``` python
 rand()
 ```
 
-##### Description
+**Description**
 
 This function is used to get a random integer.
 
-##### Example
+**Example**
 
-``` berry
+``` python
 math.rand()
 ```
 
@@ -1039,22 +1043,22 @@ This module is used to provide time-related functions.
 
 ##### prototype
 
-``` berry
+``` python
 time()
 ```
 
-##### Description
+**Description**
 
 Returns the current timestamp. The timestamp is the time elapsed since
 Unix Epoch (1st January 1970 00:00:00 UTC), in seconds.
 
 ##### prototype
 
-``` berry
+``` python
 dump(ts)
 ```
 
-##### Description
+**Description**
 
 The input timestamp `ts` is converted into a time `map`, and the
 key-value correspondence is shown in Table
@@ -1074,11 +1078,11 @@ key-value correspondence is shown in Table
 
 ##### prototype
 
-``` berry
+``` python
 clock()
 ```
 
-##### Description
+**Description**
 
 This function returns the elapsed time from the start of execution of
 the interpreter to when the function is called in seconds. The return
