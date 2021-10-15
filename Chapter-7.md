@@ -481,8 +481,12 @@ to separate multiple key-value pairs. For example, `{0: 1, 2: 3}` has
 two key-value pairs (0,1) and (2,3). You can also get an empty `map`
 instance by calling the `map` class.
 
+#### `map` method (Constructor)
+
 Initialize the `map` container, this method does not accept parameters.
 Executing `map()` will get an empty `map` instance.
+
+#### `tostring` method
 
 Serialize `map` as a string and return. The serialized string is similar
 to literal writing. For example, the result of executing
@@ -496,26 +500,36 @@ m['map'] = m
 print(m) # {'text':'hello','map': {...}}
 ```
 
+#### `insert` method
+
 Insert a key-value pair in the `map` container. The prototype of this
 method is `insert(key, value)`, the parameter `key` is the key to be
 inserted, and `value` is the value to be inserted. If the key `map` to
 be inserted exists in the container, the original key-value pair will be
 updated.
 
+#### `remove` method
+
 Remove a key-value pair from the `map` container. The prototype of this
 method is `remove(key)`, and the parameter `key` is the key of the
 key-value pair to be deleted.
+
+#### `item` method
 
 Get a value in the `map` container. The prototype of this method is
 `item(key)`, the parameter `key` is the key of the value to be obtained,
 and the return value of the method is the value corresponding to the
 key.
 
+#### `setitem` method
+
 Set the value corresponding to the specified key in the container. The
 prototype of this method is `setitem(key, value)`, `key` is the key of
 the key-value pair to be written, and `value` is the value to be
 written. If there is no key-value pair with the key `key` in the
 container, the `setitem` method will fail.
+
+#### `size` method
 
 Return `map` The number of key-value pairs of the container, which is
 the length of the container. The prototype of this method is `size()`.
@@ -526,6 +540,14 @@ the length of the container. The prototype of this method is `size()`.
 the binary operator `..` to construct an instance of `range`. The left
 and right operands of the operator are required to be integers. For
 example, `0..10` means the integer interval \[0,10\] ∩ ℤ.
+
+There are typically two ways to traverse a list:
+
+``` python
+l = [1,2,3,4]
+for e:l print(e) end # 1/2/3/4
+for i:0..size(l)-1 print(l[i]) end # 1/2/3/4
+```
 
 ## Expansion Module
 
@@ -538,7 +560,7 @@ provide support for JSON data. The JSON module only contains two
 functions `load` and `dump`, which are used to parse JSON strings and
 multiply Berry objects and serialize a Berry object into JSON text.
 
-##### usage
+#### `load` function
 
 ``` python
 load(text)
@@ -552,8 +574,6 @@ and return it. The conversion rules are shown in Table
 If there is a syntax error in the JSON text, the function will return
 `nil`.
 
-<div id="tab::json2berry_rule">
-
 | **JSON type** |   **Berry type**    |
 |:-------------:|:-------------------:|
 |    `null`     |        `nil`        |
@@ -564,8 +584,6 @@ If there is a syntax error in the JSON text, the function will return
 
 JSON type to Berry type conversion rules
 
-</div>
-
 **Example**
 
 ``` python
@@ -574,7 +592,7 @@ json.load('0') # 0
 json.load('[{"name": "liu", "age": 13}, 10.0]') # [{'name':'liu','age': 13}, 10]
 ```
 
-##### usage
+#### `dump` function
 
 ``` python
 dump(object, ['format'])
@@ -585,8 +603,6 @@ dump(object, ['format'])
 This function is used to serialize the Berry object into JSON text. The
 conversion rules for serialization are shown in Table
 <a href="#tab::berry2json_rule" data-reference-type="ref" data-reference="tab::berry2json_rule">1.2</a>.
-
-<div id="tab::berry2json_rule">
 
 | **Berry type** | **JSON type** |
 |:--------------:|:-------------:|
@@ -599,8 +615,6 @@ conversion rules for serialization are shown in Table
 |     other      |   `string`    |
 
 Berry type to JSON type conversion rules
-
-</div>
 
 **Example**
 
@@ -631,7 +645,7 @@ use the math module, first use the `import math` statement to import.
 All examples in this section assume that the module has been imported
 correctly.
 
-**Description**
+#### `pi` constant
 
 The approximate value of Pi *π*, a real number type, approximately equal
 to 3.141592654.
@@ -642,7 +656,7 @@ to 3.141592654.
 math.pi # 3.14159
 ```
 
-##### usage
+#### `abs` function
 
 ``` python
 abs(value)
@@ -662,7 +676,7 @@ math.abs(-1) # 1
 math.abs(1.5) # 1.5
 ```
 
-##### usage
+#### `ceil` function
 
 ``` python
 ceil(value)
@@ -684,7 +698,7 @@ math.ceil(-1.2) # -1
 math.ceil(1.5) # 2
 ```
 
-##### usage
+#### `floor` function
 
 ``` python
 floor(value)
@@ -706,7 +720,7 @@ math.floor(-1.2) # -2
 math.floor(1.5) # 1
 ```
 
-##### usage
+#### `sin` function
 
 ``` python
 sin(value)
@@ -727,7 +741,7 @@ math.sin(1) # 0.841471
 math.sin(math.pi * 0.5) # 1
 ```
 
-##### usage
+#### `cos` function
 
 ``` python
 cos(value)
@@ -748,7 +762,7 @@ math.cos(1) # 0.540302
 math.cos(math.pi) # -1
 ```
 
-##### usage
+#### `tan` function
 
 ``` python
 tan(value)
@@ -769,7 +783,7 @@ math.tan(1) # 1.55741
 math.tan(math.pi / 4) # 1
 ```
 
-##### usage
+#### `asin` function
 
 ``` python
 asin(value)
@@ -791,7 +805,7 @@ math.asin(1) # 1.5708
 math.asin(0.5) * 180 / math.pi # 30
 ```
 
-##### usage
+#### `acos` function
 
 ``` python
 acos(value)
@@ -813,7 +827,7 @@ math.acos(1) # 0
 math.acos(0) # 1.5708
 ```
 
-##### usage
+#### `atan` function
 
 ``` python
 atan(value)
@@ -834,7 +848,7 @@ radians.
 math.atan(1) * 180 / math.pi # 45
 ```
 
-##### usage
+#### `sinh` function
 
 ``` python
 sinh(value)
@@ -853,7 +867,7 @@ there are multiple parameters, only the first parameter is processed.
 math.sinh(1) # 1.1752
 ```
 
-##### usage
+#### `cosh` function
 
 ``` python
 cosh(value)
@@ -872,7 +886,7 @@ there are multiple parameters, only the first parameter is processed.
 math.cosh(1) # 1.54308
 ```
 
-##### usage
+#### `tanh` function
 
 ``` python
 tanh(value)
@@ -891,7 +905,7 @@ there are multiple parameters, only the first parameter is processed.
 math.tanh(1) # 0.761594
 ```
 
-##### usage
+#### `sqrt` function
 
 ``` python
 sqrt(value)
@@ -911,7 +925,7 @@ number.
 math.sqrt(2) # 1.41421
 ```
 
-##### usage
+#### `exp` function
 
 ``` python
 exp(value)
@@ -931,7 +945,7 @@ number.
 math.exp(1) # 2.71828
 ```
 
-##### usage
+#### `log` function
 
 ``` python
 log(value)
@@ -951,7 +965,7 @@ number.
 math.log(2.718282) # 1
 ```
 
-##### usage
+#### `log10` function
 
 ``` python
 log10(value)
@@ -971,7 +985,7 @@ real number.
 math.log10(10) # 1
 ```
 
-##### usage
+#### `deg` function
 
 ``` python
 deg(value)
@@ -991,7 +1005,7 @@ the unit is an angle.
 math.deg(math.pi) # 180
 ```
 
-##### usage
+#### `rad` function
 
 ``` python
 rad(value)
@@ -1011,7 +1025,7 @@ the unit is radians.
 math.rad(180) # 3.14159
 ```
 
-##### usage
+#### `pow` function
 
 ``` python
 pow(x, y)
@@ -1031,7 +1045,7 @@ return type of the function is a real number.
 math.pow(2, 3) # 8
 ```
 
-##### usage
+#### `srand` function
 
 ``` python
 srand(value)
@@ -1048,7 +1062,7 @@ The type of the parameter should be an integer.
 math.srand(2)
 ```
 
-##### usage
+#### `rand` function
 
 ``` python
 rand()
@@ -1068,7 +1082,7 @@ math.rand()
 
 This module is used to provide time-related functions.
 
-##### prototype
+#### `time` function
 
 ``` python
 time()
@@ -1079,7 +1093,7 @@ time()
 Returns the current timestamp. The timestamp is the time elapsed since
 Unix Epoch (1st January 1970 00:00:00 UTC), in seconds.
 
-##### prototype
+#### `dump` function
 
 ``` python
 dump(ts)
@@ -1088,10 +1102,7 @@ dump(ts)
 **Description**
 
 The input timestamp `ts` is converted into a time `map`, and the
-key-value correspondence is shown in Table
-<a href="#tab::time_dump_map" data-reference-type="ref" data-reference="tab::time_dump_map">1.3</a>.
-
-<div id="tab::time_dump_map">
+key-value correspondence is shown in Table below:
 
 |   **key**   |    **value**     |  **key**  |   **value**   | **key** |   **value**    |
 |:-----------:|:----------------:|:---------:|:-------------:|:-------:|:--------------:|
@@ -1101,9 +1112,7 @@ key-value correspondence is shown in Table
 
 `time.dump` The key-value relationship of the function return value
 
-</div>
-
-##### prototype
+#### `clock` function
 
 ``` python
 clock()
