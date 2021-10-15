@@ -355,7 +355,7 @@ acts like `print()` but converts all arguments to uppercase.
 Full example:
 
 ``` python
-def print_upper(*a)      # take arbitrary number of arguments, args is a list
+def print_upper(*a)  # take arbitrary number of arguments, args is a list
     import string
     for i:0..size(a)-1
         if type(a[i]) == 'string'
@@ -371,8 +371,7 @@ print_upper("a",1,"Foo","Bar")  # prints: A 1 FOO BAR
 ### Functions and local variables
 
 The function body itself is a scope, so the variables defined in the
-function are all local variables (refer to section
-<a href="#section::scope_life" data-reference-type="ref" data-reference="section::scope_life">[section::scope_life]</a>).
+function are all local variables.
 Unlike directly nested blocks, every time a function is called, space is
 allocated for local variables. The space for local variables is
 allocated on the stack, and the allocation information is determined at
