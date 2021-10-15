@@ -352,8 +352,10 @@ call(f,[])       # calls f()
 You can combine `call` and vararg. For example let's create a function that
 acts like `print()` but converts all arguments to uppercase.
 
+Full example:
+
 ``` python
-def print_u(*a)      # take arbitrary number of arguments, args is a list
+def print_upper(*a)      # take arbitrary number of arguments, args is a list
     import string
     for i:0..size(a)-1
         if type(a[i]) == 'string'
@@ -363,7 +365,7 @@ def print_u(*a)      # take arbitrary number of arguments, args is a list
     call(print, a)   # call print with all arguments
 end
 
-print_u("a",1,"Foo","Bar")  # prints: A 1 FOO BAR
+print_upper("a",1,"Foo","Bar")  # prints: A 1 FOO BAR
 ```
 
 ### Functions and local variables
