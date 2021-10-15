@@ -29,7 +29,7 @@ form sentences, but they have no meaning. For example, expression `1+2`
 is a sentence written alone, but it has no effect. The following
 routines give examples of expression statements and function statements:
 
-``` berry
+``` python
 a = 1 # Assignment statement
 print(a) # Call statement
 ```
@@ -42,7 +42,7 @@ function.
 Cross-line expressions are written in the same way as single-line
 expressions, and no special line continuation symbols are required. E.g:
 
-``` berry
+``` python
 a = 1 +
     func() # Wrap line
 ```
@@ -51,7 +51,7 @@ You can also write multiple expression statements on one line, and
 various types of statements can be written on one line. This example
 puts two expression statements on the same line:
 
-``` berry
+``` python
 b = 1 c = 2 # Multiple statements
 ```
 
@@ -60,7 +60,7 @@ interpreter may mistakenly think it is one statement. This problem is
 caused by the ambiguity in the process of grammatical analysis. Take
 this code as an example:
 
-``` berry
+``` python
 a = c
 (b) = 1 # Be regarded as a function call
 ```
@@ -72,7 +72,7 @@ the interpreter incorrectly parses `c` and `(b)` into function calls. To
 avoid ambiguity, we can add a semicolon at the end of the statement to
 clearly separate the statement:
 
-``` berry
+``` python
 a = c; (b) = 1;
 ```
 
@@ -83,7 +83,7 @@ on the left side of the assignment operator, but only simple expressions
 composed of variable names, domain operation expressions, and subscript
 operation expressions:
 
-``` berry
+``` python
 a = c b = 1
 ```
 
@@ -101,7 +101,7 @@ and its sub-blocks. There are many places where blocks are used, such as
 statements will contain a block through a pair of keywords. For example,
 the block used in the `if` statement:
 
-``` berry
+``` python
 if isOpen
     close()
     print('the device was closed')
@@ -133,7 +133,7 @@ The sentence has the form
 </div>
 
   
-Among them **b****l****o****c****k** is the block we need. This
+Among them **block** is the block we need. This
 statement uses a pair of `do` and `end` keywords to contain blocks. `do`
 The statement has no control function, nor does it generate any runtime
 instructions.
@@ -158,25 +158,25 @@ or `elif` branch. The simple `if` statement form without branches is
 
 <div class="algorithm">
 
-`if` **c****o****n****d****i****t****i****o****n**
-  **b****l****o****c****k**   `end`
+`if` **condition**
+  **block**   `end`
 
 </div>
 
   
-**c****o****n****d****i****t****i****o****n** is a conditional
+**conditionn** is a conditional
 expression. When the value of
-**c****o****n****d****i****t****i****o****n** is `true`,
-**b****l****o****c****k** in the second line will be executed, otherwise
-the **b****l****o****c****k** will be skipped and the statement
+**condition* is `true`,
+**block** in the second line will be executed, otherwise
+the **block** will be skipped and the statement
 following `end` will be executed. In the case of
-**b****l****o****c****k** being executed, after the last statement in
+**block** being executed, after the last statement in
 the block is executed, it will leave the `if` statement and start
 executing the statement following `end`.
 
 Here is an example to illustrate the usage of the `if` statement:
 
-``` berry
+``` python
 if 8 % 2 == 0
     print('this number is even')
 end
@@ -190,31 +190,27 @@ If you want to have a corresponding branch for execution when the
 condition is met and not met, use the `if` statement with the `else`
 branch. `if else` The form of the sentence is
 
-<div class="algorithm">
-
-`if` **c****o****n****d****i****t****i****o****n**
-  **b****l****o****c****k**  
+`if` **condition**
+  **block**  
 `else`  
-**b****l****o****c****k**  
+**block**  
 `end`
 
-</div>
-
 Different from the simple `if` statement, the `if else` statement will
-execute **b****l****o****c****k** under the `else` branch when the value
-of **c****o****n****d****i****t****i****o****n** is `false`. No matter
-which branch is executed under **b****l****o****c****k**, after the last
+execute **block** under the `else` branch when the value
+of **condition** is `false`. No matter
+which branch is executed under **block**, after the last
 statement in the block is executed, the `if else` statement will pop
 out, that is, the statement after `end` will be executed. In other
 words, no matter whether the value of
-**c****o****n****d****i****t****i****o****n** is `true` or `false`, one
-**b****l****o****c****k** will be executed.
+**condition** is `true` or `false`, one
+**block** will be executed.
 
 Continue to use the judgment of parity as an example, this time change
 the demand to output corresponding information according to the parity
 of the input number. The code to achieve this requirement is:
 
-``` berry
+``` python
 if x % 2 == 0
     print('this number is even')
 else
@@ -231,7 +227,7 @@ This is a very common requirement because many conditions need to be
 judged consecutively. For this kind of demand, use the `if else`
 statement to write:
 
-``` berry
+``` python
 if expr
     block
 else
@@ -249,27 +245,27 @@ form
 
 <div class="algorithm">
 
-`if` **c****o****n****d****i****t****i****o****n**  
-**b****l****o****c****k**  
-`elif` **c****o****n****d****i****t****i****o****n**  
-**b****l****o****c****k**  
+`if` **condition**  
+**block**  
+`elif` **condition**  
+**block**  
 `else`  
-**b****l****o****c****k**  
+**block**  
 `end`
 
 </div>
 
 `elif` The branch must be used after the `if` branch and before the
 branch, and the `elif` branch can be used multiple times in succession.
-If the **c****o****n****d****i****t****i****o****n** corresponding to
-the `elif` branch is satisfied, the **b****l****o****c****k** under the
+If the **condition** corresponding to
+the `elif` branch is satisfied, the **block** under the
 branch will be executed. `elif` Branching is suitable for situations
 that require multiple conditions to be judged in sequence.
 
 We use a piece of code that judges positive, negative, and 0 to
 demonstrate the `elif` branch:
 
-``` berry
+``` python
 if x> 0
     print('positive')
 elif x == 0
@@ -312,24 +308,24 @@ statement is
 
 <div class="algorithm">
 
-`while` **c****o****n****d****i****t****i****o****n**
-  **b****l****o****c****k**   `end`
+`while` **condition**
+  **block**   `end`
 
 </div>
 
   
 When the program runs to the `while` statement, it will check whether
-the expression **c****o****n****d****i****t****i****o****n** is true or
-false. If it is true, execute the loop body **b****l****o****c****k**,
+the expression **condition** is true or
+false. If it is true, execute the loop body **block**,
 otherwise end the loop. After executing the last statement in
-**b****l****o****c****k**, the program will jump to the beginning of the
+**block**, the program will jump to the beginning of the
 statement `while` and start the next round of detection. If the
-**c****o****n****d****i****t****i****o****n** expression is false when
-it is first evaluated, the loop body **b****l****o****c****k** will not
+**condition** expression is false when
+it is first evaluated, the loop body **block** will not
 be executed at all (same as the
-**c****o****n****d****i****t****i****o****n** expression of the `if`
+**condition** expression of the `if`
 statement is false).Generally speaking, the value of
-**c****o****n****d****i****t****i****o****n** expression should be able
+**condition** expression should be able
 to change during the loop, rather than a constant or a variable modified
 outside the loop, which will cause the loop to not execute or fail to
 terminate. A loop that never ends is called an endless loop. Usually we
@@ -338,7 +334,7 @@ terminate. For example, when using the `while` loop to access all
 elements in the array, we hope that the number of loop executions is the
 length of the array, for example:
 
-``` berry
+``` python
 i = 0
 l = ['a','b','c']
 while i <l.size()
@@ -361,24 +357,24 @@ container, and its form is
 
 <div class="algorithm">
 
-`for ` **v****a****r****a****i****b****l****e** `:`
-**e****x****p****r****e****s****s****i****o****n**  
-**b****l****o****c****k**   `end`
+`for ` **varaible** `:`
+**expression**  
+**block**   `end`
 
 </div>
 
-**e****x****p****r****e****s****s****i****o****n** The value of the
+**expression** The value of the
 expression must be an iterable container or function, such as the
 `range` class. `for` The statement obtains an iterator from the
 container, and obtains an element in the container every time through
 the call to the iterator.
 
-**v****a****r****a****i****b****l****e** is called an iteration
+**varaible** is called an iteration
 variable, which is always defined in the statement `for`. Therefore
-**v****a****r****a****i****b****l****e** must be a variable name and not
+**varaible** must be a variable name and not
 an expression. The container element obtained from the iterator in each
 loop will be assigned to the iteration variable. This process occurs
-before the first statement in **b****l****o****c****k**.
+before the first statement in **block**.
 
 The `for` statement will check whether there are any unvisited elements
 in the iterator for iteration. If there are, the next iteration will
@@ -388,15 +384,15 @@ iterators, which means that the elements in the container cannot be
 modified through the iteration variables in the `for` statement.
 
 The scope of the iteration variable
-**v****a****r****a****i****b****l****e** is limited to the loop body
-**b****l****o****c****k**, and the variable will not have any
+**varaible** is limited to the loop body
+**block**, and the variable will not have any
 relationship with the variable with the same name outside the scope. To
 illustrate this point, let’s use an example to illustrate. In this
 example, we use the `for` statement to access all the elements in the
 `rang` instance and print them out. Of course, we also use this example
 to demonstrate the scope of loop variables.
 
-``` berry
+``` python
 i = "Hi, I'm fine." # Outer variable
 for i: 0 .. 2
     print(i) # Iteration variable
@@ -428,7 +424,7 @@ implementation mechanism. When using the `for` statement, the
 interpreter hides a lot of implementation details. In fact, for such
 code:
 
-``` berry
+``` python
 for i: 0 .. 2
     print(i)
 end
@@ -437,7 +433,7 @@ end
 Will be translated into the following equivalent code by the
 interpreter:
 
-``` berry
+``` python
 var it = __iterator__(0 .. 2)
 try
     while true
@@ -475,7 +471,7 @@ simply call some methods of the container or iterator and then return
 the return value of these methods. Therefore, the equivalent writing of
 the `for` statement can also be simplified into this form:
 
-``` berry
+``` python
 do
     var it = (0 .. 2).iter()
     while (it.hasnext())
@@ -511,7 +507,7 @@ continue from the position of the first statement after the iteration
 statement. In order to illustrate the execution flow of the `break`
 statement, we use an example to demonstrate:
 
-``` berry
+``` python
 while true
     print('before break')
     break
@@ -544,7 +540,7 @@ longer be executed, but a new round of iteration will start. Here we use
 a `for` statement to demonstrate the function of the `continue`
 statement:
 
-``` berry
+``` python
 for i: 0 .. 5
     if i >= 2
         continue
@@ -580,23 +576,19 @@ mathematical calculations. These modules cannot be used directly, but
 must be imported with the `import` statement. There are two ways to
 import a module:
 
-<div class="algorithm">
-
-`import` **n****a****m****e**   `import` **n****a****m****e** `as`
-**v****a****r****a****i****b****l****e**
-
-</div>
+`import` **name**   `import` **name** `as`
+**varaible**
 
   
-**n****a****m****e** For the name of the module to be imported, when
+**name** For the name of the module to be imported, when
 using the first writing method to import the module, the imported module
 can be called directly by using the module name. The second way of
-writing is to import a module named **n****a****m****e** and modify the
-module name when calling it to **v****a****r****a****i****b****l****e**.
+writing is to import a module named **name** and modify the
+module name when calling it to **varaible**.
 For example, a module named `math`, we use the first method to import
 and use:
 
-``` berry
+``` python
 import math
 math.sin(0)
 ```
@@ -607,7 +599,7 @@ relatively long and it is not convenient to write, you can use the
 to call the function `setled` of the module, we can import the module
 `hardware` into the variable named `hw` and use:
 
-``` berry
+``` python
 import hardware as hw
 hw.setled(true)
 ```
@@ -632,24 +624,20 @@ will pass a value to indicate the type of exception so that it can be
 identified by a specific exception handler. Here is how to use the
 `raise` statement:
 
-<div class="algorithm">
-
-`raise `**e****x****c****e****p****t****i****o****n**  
-`raise `**e****x****c****e****p****t****i****o****n**`, `**m****e****s****s****a****g****e**
-
-</div>
+`raise `**exception**  
+`raise `**exception**`, `**message**
 
   
 The value of the expression
-**e****x****c****e****p****t****i****o****n** is the thrown
-**Outliers**; the optional **m****e****s****s****a****g****e**
+**exception** is the thrown
+**Outliers**; the optional **message**
 expression is usually a string describing the exception information, and
 this expression is called **Abnormal parameter**. Berry allows any value
 to be used as an abnormal value, for example, a string can be used as an
 abnormal value:
 
-``` berry
-raise'my_error','an example of raise'
+``` python
+raise 'my_error','an example of raise'
 ```
 
 After the program executes to the `raise` statement, it will not
@@ -672,11 +660,8 @@ be handled or the exception exits.
 In Berry, you can use any value as an outlier, but we usually use short
 strings. Berry may also throw some exceptions internally. We call these
 exceptions **Standard exception**. All standard exception values are of
-string type. Table
-<a href="#tab::stdexpect_list" data-reference-type="ref" data-reference="tab::stdexpect_list">1.1</a>
-lists all standard exceptions.
+string type.
 
-<div id="tab::stdexpect_list">
 
 |      **Outliers**       | **Description**                | **Parameter Description**      |
 |:-----------------------:|:-------------------------------|:-------------------------------|
@@ -693,8 +678,6 @@ lists all standard exceptions.
 
 Standard exception list
 
-</div>
-
 ### Catch exceptions
 
 Use the `excpet` statement to catch exceptions. It must be paired with
@@ -704,34 +687,29 @@ the sentence is
 
 <div class="algorithm">
 
-`try`   **b****l****o****c****k**  
-`excpet` **.****.****.**   **b****l****o****c****k**   `end`
+`try`   **block**  
+`excpet` **...**   **block**   `end`
 
 </div>
 
   
 The `except` branch can have the following forms
 
-<div class="algorithm">
-
 `excpet ..`
-  `excpet `**e****x****c****e****p****t****i****o****n****s**  
-`excpet `**e****x****c****e****p****t****i****o****n****s**` as `**v****a****r****i****a****b****l****e**  
-`excpet `**e****x****c****e****p****t****i****o****n****s**` as `**v****a****r****i****a****b****l****e**`, `**m****e****s****s****a****g****e**  
-`excpet .. as `**v****a****r****i****a****b****l****e**  
-`excpet .. as `**v****a****r****i****a****b****l****e**`, `**m****e****s****s****a****g****e**  
+  `excpet ` **exceptions**  
+`excpet ` **exceptions**` as ` **variable**  
+`excpet ` **exceptions**` as ` **variable** `, ` **message**  
+`excpet .. as ` **variable**  
+`excpet .. as ` **variable** `, ` **message**  
 
-</div>
-
-  
 The most basic `except` statement does not use parameters, this `except`
 branch will catch all exceptions; **Catch exception list**
-**e****x****c****e****p****t****i****o****n****s** is a list of outliers
+**exceptions** is a list of outliers
 that can be matched by the corresponding `except` branch, used between
 multiple values in the list Separate by commas;
-**v****a****r****i****a****b****l****e** is **Abnormal variable**, if
+**variable** is **Abnormal variable**, if
 the branch catches an exception, the outlier will be bound to the
-variable; **m****e****s****s****a****g****e** is **Abnormal parameter
+variable; **message** is **Abnormal parameter
 variable**, if the branch catches an exception, the abnormal parameter
 value will be bound To the variable.
 
