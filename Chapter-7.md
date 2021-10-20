@@ -639,7 +639,7 @@ size(b)    # 5
 
 #### `tostring` method
 
-Shows a human readable form of the bytes array in hex. By default, it shows only the first 32 characters. You can request more characters by adding an int argument with the maximum number of bytes you want to convert.
+Shows a human readable form of the bytes array in hex. By default, it shows only the first 32 characters. You can request more characters by adding an int argument with the maximum number of bytes you want to convert. `tostring` is internally used when you print an object. `print(b)` is equivalent to `print(b.tostring())`. It is different from `asstring` which turns a bytes array to the equivalent low-level string object without any encoding.
 
 ``` python
 b = bytes("1122334455")
