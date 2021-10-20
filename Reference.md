@@ -15,10 +15,11 @@ August 5, 2020
 * [Chapter 5 — Function](Chapter-5)
 * [Chapter 6 — Object Oriented Function](Chapter-6)
 * [Chapter 7 — Libraries and Modules](Chapter-7)
-* [Chapter 8 — Language Interactive Interface](Chapter-8)
-* [Chapter 9 — Porting Guide](Chapter-9)
+* [Chapter 8 — Advanced features](Chapter-8)
+* [Chapter 9 — Language Interactive Interface](Chapter-9)
 * [Appendix A — Grammar Definition](Appendix-A)
 * [Appendix B — Compiler Interpreter](Appendix-B)
+* [Appendix C — Porting Guide](Appendix-C)
 
 # Preface
 
