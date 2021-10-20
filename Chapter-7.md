@@ -549,7 +549,7 @@ for e:l print(e) end # 1/2/3/4
 for i:0..size(l)-1 print(l[i]) end # 1/2/3/4
 ```
 
-## Expansion Module
+## Expansion Modules
 
 ### JSON Module
 
