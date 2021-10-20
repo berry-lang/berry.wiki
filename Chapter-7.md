@@ -549,6 +549,321 @@ for e:l print(e) end # 1/2/3/4
 for i:0..size(l)-1 print(l[i]) end # 1/2/3/4
 ```
 
+### `bytes` Class
+
+`bytes` object are represented as arrays of Hex bytes. `bytes` constructor takes a string of Hex and builds the in-memory buffer.
+
+Example:
+
+``` python
+b = bytes()
+print(b)   # bytes('')
+b = bytes("1155AA")  # sequence of bytes 0x11 0x55 0xAA
+size(b)  # 3 = 3 bytes
+b[0]     # 17 (0x11)
+b[0] = 16  # assign first byte
+print(b)   # bytes('1055AA')
+```
+
+#### `bytes` method (Constructor)
+
+Initialize a bytes array. There are several options.
+
+**Option 1: empty value**
+
+`bytes()` creates a new empty bytes array. `size(bytes()) == 0`.
+
+There is no limit in the size of a bytes array, except the available memory. An internal buffer is allocated and reallocated in case the previous one was too small. The initial buffer is 36 bytes, but you can pre-allocated a larger (or smaller) buffer if you know in advance the size needed.
+
+Similarly the buffer is automatically shrunk if it is used less than its needed size.
+
+``` python
+b = bytes(4096)   # pre-allocated 4096 bytes
+```
+
+**Option 2: initial value**
+
+If first argument is a `string` it is parsed as a list of Hex values. You can add an optional second argument to pre-allocate a bigger buffer.
+
+``` python
+b = bytes("BEEF0000")
+print(b)   # bytes('beef0000')
+b = bytes("112233", 128)   # pre-allocate 128 bytes internally
+print(b)   # bytes('112233')
+```
+
+**Option 3: fixed size**
+
+If the size provided is negative, the array size is fixed and cannot be lowered nor raised.
+
+``` python
+b = bytes(-8)
+print(b)   # bytes('0000000000000000')
+
+b = bytes("AA", -4)
+print(b)   # bytes('AA000000')
+
+b = bytes("1122334455", -4)
+attribute_error: bytes object size if fixed and cannot be resized
+```
+
+**Option 3: memory mapping**
+
+**Caution, use with gret care**
+
+In this mode, the bytes array is mapped to a specific region in memory. You must provide the base address as `comptr` and the size. Size is always fixed whether it is positive or negative. This feature is **dangerous** since you can access any memory location, causing a crash if the location is protected or invalid. Use with care.
+
+Example:
+
+``` python
+import introspect
+def f() return 0 end
+
+addr = introspect.toptr(f)
+print(addr)   # <ptr: 0x3ffeaf88>
+
+b = bytes(addr, 8)
+print(b)   # bytes('F8EAFE3F24000000')
+# this example shows the first 8 bytes of the function object in memory
+```
+
+#### `size` method
+
+Returns the number of bytes in the bytes array
+
+``` python
+b = bytes("1122334455")
+b.size()   # 5
+size(b)    # 5
+```
+
+#### `tostring` method
+
+Shows a human readable form of the bytes array in hex. By default, it shows only the first 32 characters. You can request more characters by adding an int argument with the maximum number of bytes you want to convert.
+
+``` python
+b = bytes("1122334455")
+b.tostring()   # 'bytes(\'1122334455\')'
+
+b = bytes()
+b.resize(64)   # resize to 64 bytes
+b.tostring()   # 'bytes(\'0000000000000000000000000000000000000000000000000000000000000000...\')'
+b.tostring(500) # 'bytes(\'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\')'
+```
+
+#### `clear` method
+
+Sets back the bytes array to empty
+
+``` python
+b = bytes("1122")
+b.clear()
+print(b)   # bytes()
+```
+
+#### `resize` method
+
+Shrink or expand the bytes array to match the specified size. If expanded, NULL (0x00) bytes are added at the end of the buffer.
+
+``` python
+b = bytes("11223344")
+b.resize(6)
+print(b)   # bytes('112233440000')
+b.resize(2)
+print(b)   # bytes('1122')
+```
+
+#### Concatenation `+` and `..` methods
+
+You can use `+` to concatenate two `bytes` list, creating a new `bytes` object.
+`..` changes the list in place and can be used to add an `int` (1 bytes) or a `bytes` object
+
+```
+b = bytes("1122")
+c = bytes("3344")
+d = b + c           # b and c are unchanged
+print(d)            # bytes('11223344')
+print(b)            # bytes('1122')
+print(c)            # bytes('3344')
+
+e = b..c            # now b is changed
+print(e)            # bytes('11223344')
+print(b)            # bytes('11223344')
+print(c)            # bytes('3344')
+```
+
+#### bytes access `[]` method
+
+You can access individual bytes as integers, to read and write. Values not in the range 0..255 are silently choped.
+
+``` python
+b = bytes("010203")
+print(b[0])         # 1
+
+# negative indices count from the end
+print(b[-1])        # 3
+
+# out of bounds generate an exception
+print(b[5])         # index_error: bytes index out of range
+
+b[0] = -1
+print(b)            # bytes('FF0203')
+
+b[1] = 256
+print(b)            # bytes('FF0003')
+```
+
+#### range access `[]` method
+
+You can use the `[]` accessor with a range to get an sub-list of `bytes`. If an index is negative, it is taken from the end of the array.
+
+This construct cannot be used a an _lvalue_, i.e. you can't splice like `b[1..2] = bytes("0011")  # not allowed`.
+
+``` python
+b = bytes("001122334455")
+print(b[1..2])      # bytes('1122')
+
+# remove first 2 bytes
+print(b[2..-1])     # bytes('22334455')
+
+# remove last 2 bytes
+print(b[0..-3])     # bytes('00112233')
+
+# overshooting is allowed
+print(b[4..10])     # bytes('4455')
+
+# inversed indices return an empty array
+print(b[5..4])      # bytes('')
+```
+
+The standard `item` and `setitem` methods are implemented, and transparently mapped to `[]` operator.
+
+#### `copy` method
+
+Creates a fresh new copy of the `bytes` object. A new memory buffer is allocated and data is duplicated.
+
+``` python
+b = bytes("1122")
+print(b)          # bytes('1122')
+
+c = b.copy()
+print(c)          # bytes('1122')
+
+b.clear()
+print(b)          # bytes('')
+print(c)          # bytes('1122')bytes('1122')
+```
+
+#### `get, geti` methods
+
+Read a 1/2/4 bytes value from any offset in the bytes array. The standard mode is little endian, if you specify a negative size it enables big endian. `get` returns unsigned values, while `geti` returns signed values.
+
+```
+b.get(<offset>, <size>) -> bytes object
+```
+
+If the offset is out of range, `0` is returned (no exception raised).
+
+Example:
+
+``` python
+b = bytes("010203040506")
+print(b.get(2,2))         # 1027 - 0x0403 read 2 bytes little endian
+print(b.get(2,-2))        #  772 - 0x0304 read 2 bytes big endian
+
+print(b.get(2,4))         # 100992003 - 0x06050403 - little endian
+print(b.get(2,-4))        #  50595078 - 0x03040506 - big endian
+
+b = bytes("FEFF")
+print(b.get(0, 2))        # 65534 - 0xFFFE
+print(b.geti(0, 2))       # -2 - 0xFFFE
+```
+
+#### `set, seti` methods
+
+Similar to `get` and `geti`, allows to set a 1/2/4 bytes value at any offset. `seti` uses signed integers, `set` unsigned (actually it does not make a difference).
+
+If the offset is out of range, no chane is done (no exception raised).
+
+```
+bytes.set(<offset>, <value>, <size>)
+```
+
+#### `add` method
+
+This methods adds value of 1/2/4 bytes (little endian or big endian) at the end of the buffer. If size is negative, the value is treated as big endian.
+
+```
+b.add(<value>, <size>)
+```
+
+Example:
+
+``` python
+b = bytes("0011")
+b.add(0x22, 1)
+print(b)             # bytes('001122')
+b.add(0x2233, 2)
+print(b)             # bytes('0011223322')
+b.add(0x22334455, 4)
+print(b)             # bytes('001122332255443322')
+b.add(0x00)
+print(b)             # bytes('00112233225544332200')
+b.clear()
+b.add(0x0102, -2)
+print(b)             # bytes('0102')
+b.add(0x01020304, -4)
+print(b)             # bytes('010201020304')
+```
+
+#### `asstring` method
+
+Converts a bytes buffer to a string. The buffer is converted as-is without any encoding considerations. If the buffer contains NULL characters, the string will be truncated.
+
+``` python
+b=bytes("3344")
+print(b.asstring())   # '3D'
+```
+
+#### `fromstring` method
+
+Converts a bytes buffer to a string. The buffer is converted as-is without any encoding considerations. If the buffer contains NULL characters, the string will be truncated.
+
+``` python
+b=bytes().fromstring("Hello")
+print(b)              # bytes('48656C6C6F')
+```
+
+#### bits manipulation `setbits, getbits` methods
+
+You can read and write at sub-byte level, specifying from which bit to which bit. The offset is in bits, not bytes. Add the number of bytes * 8.
+
+```
+b.setbits(<offset_bits>, <len_bits>, <value>)
+b.getbits(<offset_bits>, <len_bits>)
+```
+
+#### base64 encode `tob64` method
+
+Converts a bytes array to a base64 string.
+
+``` python
+b = bytes('deadbeef0011')
+s = b.tob64()
+print(s)               # 3q2+7wAR
+```
+
+#### base64 decode `fromb64` method
+
+Converts a base64 string into a bytes array.
+
+``` python
+s = '3q2+7wAR'
+b = bytes().fromb64(s)
+print(b)               # bytes('DEADBEEF0011')
+```
+
+
 ## Expansion Modules
 
 ### JSON Module
