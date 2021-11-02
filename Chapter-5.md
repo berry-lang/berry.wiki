@@ -48,11 +48,11 @@ of parentheses. We call the parameter when the function is defined as
 
   
 The function name **name** is an identifier;
-**argumentss** is the formal parameter
+**arguments** is the formal parameter
 list; **block** is the function body. If the function
 body is an empty statement, the function is called an "empty function".
 The function return value statement is contained in the function body.
-If there is no return statement in **b****l****o****c****k**, the
+If there is no return statement in **block**, the
 function will return `nil` by default. The function name is actually the
 variable name of the bound function object. If the name already exists
 in the current scope, defining the function is equivalent to binding the
@@ -91,7 +91,7 @@ definition expression has the form:
 
   
 It can be seen that compared with named functions, there is no function
-name in the definition of anonymous functions **n****a****m****e**. The
+name in the definition of anonymous functions **name**. The
 definition of an anonymous function is essentially an expression, which
 is called **Function literal**. In order to use anonymous functions, we
 can bind the function literal value to a variable:
@@ -134,7 +134,7 @@ statement and pass the return value to the calling function. The
 interpreter will destroy the environment of the called function after
 the called function returns, then restore the environment of the calling
 function and continue to execute the calling function. The return value
-of the function is also the result of the function call expression.The
+of the function is also the result of the function call expression. The
 following example defines a function `square` and binds this function to
 a variable `f`, and then calls the function `square` through the
 variable `f`. This usage is similar to function pointers in C language.
