@@ -465,12 +465,12 @@ the conditional operator is:
 $$\\begin{gathered}
     cond\\ \\bm{?}\\ expr1\\ \\bm{:}\\ expr2\\end{gathered}$$
 
-**c****o****n****d** is the expression used to judge the condition. The
+_**cond**_ is the expression used to judge the condition. The
 evaluation process of the conditional operator is: first find the value
-of **c****o****n****d**, if the condition is true, evaluate
-**e****x****p****r****1** and return the value, otherwise, the value of
-**e****x****p****r****2** \] Evaluate and return the value.
-**e****x****p****r****1** and **e****x****p****r****2** can have
+of _**cond**_, if the condition is true, evaluate
+_**expr1**_ and return the value, otherwise, the value of
+_**expr2**_ \] Evaluate and return the value.
+_**expr1**_ and _**expr2**_ can have
 different types, so the following is correct:
 
 ``` berry
@@ -480,15 +480,15 @@ result = scope <6?'bad': scope
 This expression first determines whether `scope` is less than `6`, if it
 is, it returns `bad`, otherwise it returns the value of `scope`.
 Regardless of the condition of the conditional expression, only one of
-**e****x****p****r****1** or **e****x****p****r****2** will be executed,
+_**expr1**_ or _**expr2**_ will be executed,
 similar to the short-circuit characteristic of logical AND and logical
 OR operations.
 
 #### Nested Condition Operators
 
 One conditional operator can be nested in another conditional operator,
-that is, the conditional expression can be used as **c****o****n****d**
-or **e****x****p****r** of another conditional expression. For example,
+that is, the conditional expression can be used as _**cond**_
+or _**expr**_ of another conditional expression. For example,
 use conditional expressions to divide scores into three levels:
 excellent, good, and bad:
 
