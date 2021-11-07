@@ -1444,8 +1444,90 @@ determined by the specific platform.
 
 The String module provides string processing functions.
 
-TODO
+To use the string module, first use the `import string` statement to import. All examples in this section assume that the module has been imported correctly.
 
+#### `count` function
+
+```
+string.count(s, sub[, begin[, end]])
+```
+Count the number of occurrences of the sub string in the string s. Search from the position between `begin` and `end` of `s` (default is 0 and size(s)).
+
+#### `split` function
+
+```
+string.split(s, pos)
+```
+Split the string s into two substrings at position `pos`, and returns the list of those strings.
+```
+string.split(s, sep[, num]) 
+```
+Splits the string s into substrings wherever sep occurs, and returns the list of those strings. Split at most num times (default is string.count(s, sep)).
+
+#### `find` function
+
+```
+string.find(s, sub[, begin[, end]])
+```
+
+Check whether the string s contains the substring sub. If the begin and end (default is 0 and size(s)) are specified, they will be searched in this range.
+
+#### `hex` function
+
+```
+hex(number)
+```
+Convert number to hexadecimal string.
+
+#### `byte` function
+
+```
+byte(s)
+```
+Get the code value of the first byte of the string s.
+
+#### `char` function
+
+```
+char(number)
+```
+Convert the number used as the code to a character.
+
+#### `format` function
+
+```
+string.format(fmt[, args])
+```
+Returns a formatted string. The pattern starting with '%' in the formatting template fmt will be replaced by the value of [args]: %[flags][fieldwidth][.precision]type
+
+Type | Description 
+---|---
+%d | Decimal integer
+%o | Octal integer
+%x |Hexadecimal integer lowercase
+%X |Hexadecimal integer uppercase
+%x | Octal integer lowercase
+%X | Octal integer uppercase
+%f | Floating-point in the form [-]nnnn.nnnn
+%e %E | Floating-point in exp. form [-]n.nnnn e [+\|-]nnn, uppercase if %E
+%g %G | Floating-point as %f if −4 < exp. ≤ precision, else as %e; uppercase if %G
+%c | Character having the code passed as integer
+%s | String with no embedded zeros
+%q | String between double quotes, with special characters escaped
+%% | The '%' character (escaped)
+
+Type | Description 
+---|---
+\- | Left-justifies, default is right-justify
+\+ | Prepends sign (applies to numbers)
+(space) | Prepends sign if negative, else space
+\# | Adds "0x" before %x, force decimal point; for %e, %f, leaves trailing zeros for %g
+
+Field width and precision | Description
+---|---
+n | Puts at least n characters, pad with blanks
+0n | Puts at least n characters, left-pad with zeros
+.n | Use at least n digits for integers, rounds to n decimals for floating-point or no more than n chars. for strings
 ### Module `os`
 
 The OS module provides system-related functions, such as file and
