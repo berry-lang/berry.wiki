@@ -68,6 +68,154 @@ syntax_error: stdin:4: strict: redefinition of 'a' from outer scope
 
 ## 7.2 Virtual members
 
+Virtual members allows you to dynamically and programmatically add members and methods to classes and modules. You are no more limited to the members declared at creation time.
+
+This feature is inspired from Python's `__getattr__()` / `__setattr__()`.
+The motivation comes from LVGL integration to Berry in Tasmota. The integration needs hundreds of constants in a module and thousands of methods mapped to C functions. Statically creation of attributes and methods does work but consumes a significant amount of code space.
+
+
+This proposed features allows to create two methods:
+
+Berry method|Description
+:---|:---
+`member`|`(name:string) -> any`<br>Should return the value of the specified `name`
+`setmember`|`(name:string, value:any) -> nil`<br>Should store the `value` to the virtual member with the specified `name`
+
+### implicit call of `member()`
+
+When the following code `a.b` is executed, the Berry VM does the following:
+
+ - Get the object named `a` (local or global), raise an exception if it doesn't exist
+ - Check if the oject `a` is of type `module`, `instance` or `class`. Raise an exception othrwise
+ - Check if object `a` has a member called `b`. If yes, return its value, if no proceed below
+ - If object `a` is of type `class`, raise an exception because virtual members do not work for static (class) methods
+ - Check if object `a` has a member called `member` and it is a `function`. If yes call it with parameter `"b"` as string. If no, raise an exception
+
+### implicit call of `setmember()`
+
+When the following code `a.b = 0` (mutator) is executed, the Berry VM does the following:
+
+ - Get the object named `a` (local or global), raise an exception if it doesn't exist
+ - Check if the oject `a` is of type `module`, `instance` or `class`. Raise an exception othrwise
+   - If `a` is of type `class`, check if member `b` exists. If yes, change its value. If no, raise an exception. (virtual members don't work for classes or static methods)
+   - If `a` is of type `instance`, check if member `b` exists. If yes, change its value. If no, proceed below
+     - Check if `a` has a member called `setmember`. If yes call it, if no raise an exception
+   - If `a` is of type `module`. If the module is not read-only, create of change the value (`setmember` is never called for a writable module). If the module is read-only, then `setmember` is called if it exists.
+
+### Exception handling
+
+To indicate that a member does not exist, `member()` shall return `nil`. Hence it is not possible to to have a virtual member with a value `nil`.
+
+You can also raise an exception in `member()` but be aware that Berry might try to call methods like `tostring()` that will land on your `member()` method if they don't exist as static methods.
+
+To indicate that a member is invalid, `setmember()` should raise an exception.
+
+Be aware that you may receive member names that are not valid Berry identifiers. The syntax `a.("<->")` will call `a.member("<->")` with a virtual member name that is not lexically valid, i.e. cannot be called in regular code, except by using indirect ways like `introspect` or `member()`.
+
+### Specificities for classes
+
+Access to members of class object do not trigger virtual members. Hence it is not possible to have virtual static methods.
+
+### Specificities for modules
+
+Modules do support reading static members with `member()`.
+
+When writing to a member, the behavior depends whether the module is writable (in memory) or read-only (in firmware).
+
+If the module is writable, the new members are added directly to the module and `setmember()` is never called.
+
+If the module is read-only, then `setmember()` is called whenever you try to change or create a member. It is then your responsibility to store teh values in a separate object like a global.
+
+### Example
+
+Example:
+
+```python
+class T
+    var a
+    def init()
+        self.a = 'a'
+    end
+
+    def member(name)
+        return "member "+name
+    end
+
+    def setmember(name, value)
+        print("Set '"+name+"': "+str(value))
+    end
+end
+t=T()
+```
+
+Now let's try it:
+
+``` ruby
+> t.a
+'a'
+> t.b
+'member b'
+> t.foo
+'member foo'
+> t.bar = 2
+Set 'bar': 2
+```
+
+This works for modules too:
+
+``` ruby
+m = module()
+m.a = 1
+m.member = def (name)
+    return "member "+name
+end
+m.setmember(name, value)
+    print("Set '"+name+"': "+str(value))
+end
+```
+
+Trying:
+```
+> m.a
+1
+> m.b
+'member b'
+> m.c = 3   # the allocation is valid so `setmember()` is not called
+> m.c
+3
+```
+
+More advanced example:
+
+``` ruby
+> class A
+    var i
+  
+    def member(n)
+      if n == 'ii' return self.i end
+      return nil     # we make it explicit here, but this line is optional
+    end
+
+    def setmember(n, v)
+      if n == 'ii' self.i = v end
+    end
+  end
+> a=A()
+
+> a.i      # returns nil
+> a.ii     # implicitly calls `a.member("ii")`
+attribute_error: the 'A' object has no attribute 'ii'
+stack traceback:
+	stdin:1: in function `main`
+# returns an exception since the member is nil (considered is non-existant)
+
+> a.ii = 42    # implicitly calls `a.setmember("ii", 42)`
+> a.ii         # inplicitly calls `a.member("ii")` and returns `42`
+42
+> a.i          # the concrete variable was changed too
+42
+```
+
 ## 7.3 How-to package a module
 
 ## 7.4 Solidification
