@@ -65,3 +65,12 @@ def f()
 end
 syntax_error: stdin:4: strict: redefinition of 'a' from outer scope
 ```
+
+## 7.2 Virtual members
+
+## 7.3 Howto package a module
+
+## 7.4 Solidification
+
+
+
