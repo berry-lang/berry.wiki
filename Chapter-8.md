@@ -333,7 +333,317 @@ stack traceback:
 	stdin:1: in function `main`
 ```
 
+
 ## 7.4 Solidification
 
+Solidification is the process of capturing compiled Berry structures and code (classes, modules, maps, lists...) and storing them into firmware. It reduces dramatically the use of memory, but has some limitations.
+
+### `solidify` module
+
+Solidification is handle by `solidify` module. This module is not compiled by default because of its size (~10kB). You need to compile with `#define BE_USE_SOLIDIFY_MODULE 1` directive.
+
+The module has a single member `dump(x)` that takes a single argument (the object to solidify) and output to `stdout` the solidified code.
+
+### Solidification of functions
+
+You can solidify a single function.
+
+Example:
+
+``` ruby
+> def f() return "hello" end
+> import solidify
+> solidify.dump(f)
+```
+
+``` C
+/********************************************************************
+** Solidified function: f
+********************************************************************/
+be_local_closure(f,   /* name */
+  be_nested_proto(
+    0,                          /* nstack */
+    0,                          /* argc */
+    0,                          /* varg */
+    0,                          /* has upvals */
+    NULL,                       /* no upvals */
+    0,                          /* has sup protos */
+    NULL,                       /* no sub protos */
+    1,                          /* has constants */
+    ( &(const bvalue[ 1]) {     /* constants */
+    /* K0   */  be_nested_str(hello),
+    }),
+    &be_const_str_f,
+    &be_const_str_solidified,
+    ( &(const binstruction[ 1]) {  /* code */
+      0x80060000,  //  0000  RET	1	K0
+    })
+  )
+);
+/*******************************************************************/
+```
+
+### Solidification of classes
+
+When you solidify a class, it embeds all the sub-elements. An `C` stub is also added to create the class and add it to the global scope.
+
+``` ruby
+>  class demo
+      var i
+      static foo = "bar"
+
+      def init()
+          self.i = 0
+      end
+
+      def say_hello()
+          print("Hello Berry!")
+      end
+  end
+> import solidify
+> solidify.dump(demo)
+```
+
+``` C
+
+/********************************************************************
+** Solidified function: init
+********************************************************************/
+be_local_closure(demo_init,   /* name */
+  be_nested_proto(
+    1,                          /* nstack */
+    1,                          /* argc */
+    0,                          /* varg */
+    0,                          /* has upvals */
+    NULL,                       /* no upvals */
+    0,                          /* has sup protos */
+    NULL,                       /* no sub protos */
+    1,                          /* has constants */
+    ( &(const bvalue[ 2]) {     /* constants */
+    /* K0   */  be_nested_str(i),
+    /* K1   */  be_const_int(0),
+    }),
+    &be_const_str_init,
+    &be_const_str_solidified,
+    ( &(const binstruction[ 2]) {  /* code */
+      0x90020101,  //  0000  SETMBR	R0	K0	K1
+      0x80000000,  //  0001  RET	0
+    })
+  )
+);
+/*******************************************************************/
 
 
+/********************************************************************
+** Solidified function: say_hello
+********************************************************************/
+be_local_closure(demo_say_hello,   /* name */
+  be_nested_proto(
+    3,                          /* nstack */
+    1,                          /* argc */
+    0,                          /* varg */
+    0,                          /* has upvals */
+    NULL,                       /* no upvals */
+    0,                          /* has sup protos */
+    NULL,                       /* no sub protos */
+    1,                          /* has constants */
+    ( &(const bvalue[ 1]) {     /* constants */
+    /* K0   */  be_nested_str(Hello_X20Berry_X21),
+    }),
+    &be_const_str_say_hello,
+    &be_const_str_solidified,
+    ( &(const binstruction[ 4]) {  /* code */
+      0x60040001,  //  0000  GETGBL	R1	G1
+      0x58080000,  //  0001  LDCONST	R2	K0
+      0x7C040200,  //  0002  CALL	R1	1
+      0x80000000,  //  0003  RET	0
+    })
+  )
+);
+/*******************************************************************/
+
+
+/********************************************************************
+** Solidified class: demo
+********************************************************************/
+be_local_class(demo,
+    1,
+    NULL,
+    be_nested_map(4,
+    ( (struct bmapnode*) &(const bmapnode[]) {
+        { be_const_key(i, -1), be_const_var(0) },
+        { be_const_key(say_hello, 2), be_const_closure(demo_say_hello_closure) },
+        { be_const_key(init, -1), be_const_closure(demo_init_closure) },
+        { be_const_key(foo, 1), be_nested_str(bar) },
+    })),
+    be_str_literal("demo")
+);
+/*******************************************************************/
+
+void be_load_demo_class(bvm *vm) {
+    be_pushntvclass(vm, &be_class_demo);
+    be_setglobal(vm, "demo");
+    be_pop(vm, 1);
+}
+```
+
+Sub-classes are also supported.
+
+``` ruby
+> class demo_sub : demo
+      var j
+
+      def init()
+          super(self).init()
+          self.j = 1
+      end
+  end
+> solidify.dump(demo_sub)
+```
+
+``` C
+
+/********************************************************************
+** Solidified function: init
+********************************************************************/
+be_local_closure(demo_sub_init,   /* name */
+  be_nested_proto(
+    3,                          /* nstack */
+    1,                          /* argc */
+    0,                          /* varg */
+    0,                          /* has upvals */
+    NULL,                       /* no upvals */
+    0,                          /* has sup protos */
+    NULL,                       /* no sub protos */
+    1,                          /* has constants */
+    ( &(const bvalue[ 3]) {     /* constants */
+    /* K0   */  be_nested_str(init),
+    /* K1   */  be_nested_str(j),
+    /* K2   */  be_const_int(1),
+    }),
+    &be_const_str_init,
+    &be_const_str_solidified,
+    ( &(const binstruction[ 7]) {  /* code */
+      0x60040003,  //  0000  GETGBL	R1	G3
+      0x5C080000,  //  0001  MOVE	R2	R0
+      0x7C040200,  //  0002  CALL	R1	1
+      0x8C040300,  //  0003  GETMET	R1	R1	K0
+      0x7C040200,  //  0004  CALL	R1	1
+      0x90020302,  //  0005  SETMBR	R0	K1	K2
+      0x80000000,  //  0006  RET	0
+    })
+  )
+);
+/*******************************************************************/
+
+
+/********************************************************************
+** Solidified class: demo_sub
+********************************************************************/
+extern const bclass be_class_demo;
+be_local_class(demo_sub,
+    1,
+    &be_class_demo,
+    be_nested_map(2,
+    ( (struct bmapnode*) &(const bmapnode[]) {
+        { be_const_key(init, -1), be_const_closure(demo_sub_init_closure) },
+        { be_const_key(j, 0), be_const_var(0) },
+    })),
+    be_str_literal("demo_sub")
+);
+/*******************************************************************/
+
+void be_load_demo_sub_class(bvm *vm) {
+    be_pushntvclass(vm, &be_class_demo_sub);
+    be_setglobal(vm, "demo_sub");
+    be_pop(vm, 1);
+}
+```
+
+### Solidification of modules
+
+When you solidify a module, it embeds all the sub-elements. It also works with embedded lists or maps.
+
+``` ruby
+> def say_hello() print("Hello Berry!") end
+> m = module("demo_module")
+> m.i = 0
+> m.s = "foo"
+> m.f = say_hello
+> m.l = [0,1,"a"]
+> m.m = {"a":"b", "2":3}
+> import solidify
+> solidify.dump(m)
+```
+
+``` C
+
+/********************************************************************
+** Solidified function: say_hello
+********************************************************************/
+be_local_closure(demo_module_say_hello,   /* name */
+  be_nested_proto(
+    2,                          /* nstack */
+    0,                          /* argc */
+    0,                          /* varg */
+    0,                          /* has upvals */
+    NULL,                       /* no upvals */
+    0,                          /* has sup protos */
+    NULL,                       /* no sub protos */
+    1,                          /* has constants */
+    ( &(const bvalue[ 1]) {     /* constants */
+    /* K0   */  be_nested_str(Hello_X20Berry_X21),
+    }),
+    &be_const_str_say_hello,
+    &be_const_str_solidified,
+    ( &(const binstruction[ 4]) {  /* code */
+      0x60000001,  //  0000  GETGBL	R0	G1
+      0x58040000,  //  0001  LDCONST	R1	K0
+      0x7C000200,  //  0002  CALL	R0	1
+      0x80000000,  //  0003  RET	0
+    })
+  )
+);
+/*******************************************************************/
+
+
+/********************************************************************
+** Solidified module: demo_module
+********************************************************************/
+be_local_module(demo_module,
+    "demo_module",
+    be_nested_map(5,
+    ( (struct bmapnode*) &(const bmapnode[]) {
+        { be_const_key(l, -1), be_const_simple_instance(be_nested_simple_instance(&be_class_list, {
+        be_const_list( *     be_nested_list(3,
+    ( (struct bvalue*) &(const bvalue[]) {
+        be_const_int(0),
+        be_const_int(1),
+        be_nested_str(a),
+    }))    ) } )) },
+        { be_const_key(m, 3), be_const_simple_instance(be_nested_simple_instance(&be_class_map, {
+        be_const_map( *     be_nested_map(2,
+    ( (struct bmapnode*) &(const bmapnode[]) {
+        { be_const_key(a, -1), be_nested_str(b) },
+        { be_const_key(2, -1), be_const_int(3) },
+    }))    ) } )) },
+        { be_const_key(i, 4), be_const_int(0) },
+        { be_const_key(f, -1), be_const_closure(demo_module_say_hello_closure) },
+        { be_const_key(s, -1), be_nested_str(foo) },
+    }))
+);
+BE_EXPORT_VARIABLE be_define_const_native_module(demo_module);
+/********************************************************************/
+```
+
+### Limitations of solidification
+
+Solidification works for many objects: `class`, `module`, `functions` and embedded constants or objects like `int`, `real`, `string`, `list` and `map`.
+
+Limitations:
+
+ - Upvals are not supported. You cannot solidify a closure that captures upvals from outer scope
+ - Capturing global variables requires to compile with `-g` "named globals" option (enabled by default on Tasmota)
+ - String constants are limited to 255 bytes, long strings (above 255 characters are not supported - because nobody ever had a need for)
+ - Solidified objects are read-only, this has some consequences on classes. You can solidify a class with its static members when it is created, but you cannot solidify a function that creates a class deriving from another class or with static members. The core reason is that setting the superclass or assigning the static members is implemented using mutating code on the new class - which cannot work on a read-only non-mutating class.
+ - Solidified code may be dependent on the size of `int` and `real` and may not be ported across MCUs with different sizes of types. You may need to re-solidify for each target.
