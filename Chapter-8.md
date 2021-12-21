@@ -86,7 +86,7 @@ Berry method|Description
 When the following code `a.b` is executed, the Berry VM does the following:
 
  - Get the object named `a` (local or global), raise an exception if it doesn't exist
- - Check if the oject `a` is of type `module`, `instance` or `class`. Raise an exception othrwise
+ - Check if the object `a` is of type `module`, `instance` or `class`. Raise an exception otherwise
  - Check if object `a` has a member called `b`. If yes, return its value, if no proceed below
  - If object `a` is of type `class`, raise an exception because virtual members do not work for static (class) methods
  - Check if object `a` has a member called `member` and it is a `function`. If yes call it with parameter `"b"` as string. If no, raise an exception
@@ -96,7 +96,7 @@ When the following code `a.b` is executed, the Berry VM does the following:
 When the following code `a.b = 0` (mutator) is executed, the Berry VM does the following:
 
  - Get the object named `a` (local or global), raise an exception if it doesn't exist
- - Check if the oject `a` is of type `module`, `instance` or `class`. Raise an exception othrwise
+ - Check if the object `a` is of type `module`, `instance` or `class`. Raise an exception otherwise
    - If `a` is of type `class`, check if member `b` exists. If yes, change its value. If no, raise an exception. (virtual members don't work for classes or static methods)
    - If `a` is of type `instance`, check if member `b` exists. If yes, change its value. If no, proceed below
      - Check if `a` has a member called `setmember`. If yes call it, if no raise an exception
@@ -124,7 +124,7 @@ When writing to a member, the behavior depends whether the module is writable (i
 
 If the module is writable, the new members are added directly to the module and `setmember()` is never called.
 
-If the module is read-only, then `setmember()` is called whenever you try to change or create a member. It is then your responsibility to store teh values in a separate object like a global.
+If the module is read-only, then `setmember()` is called whenever you try to change or create a member. It is then your responsibility to store the values in a separate object like a global.
 
 ### Example
 
@@ -210,7 +210,7 @@ stack traceback:
 # returns an exception since the member is nil (considered is non-existant)
 
 > a.ii = 42    # implicitly calls `a.setmember("ii", 42)`
-> a.ii         # inplicitly calls `a.member("ii")` and returns `42`
+> a.ii         # implicitly calls `a.member("ii")` and returns `42`
 42
 > a.i          # the concrete variable was changed too
 42
