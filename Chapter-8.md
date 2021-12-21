@@ -218,6 +218,121 @@ stack traceback:
 
 ## 7.3 How-to package a module
 
+This guide drives you through the different options of packaging code for reuse using Berry's `import` directive.
+
+### Behavior of `import`
+
+When you use `import <module> [as <name>]`, the following steps happen:
+
+ - There is a global cache of all modules already imported. If `<module>` was already imported, `import` returns the value in cache already returned by the first call to `import`. No other actions are taken.
+ - `import` searches for a module of name `<module>` in the following order:
+  1. in native modules embedded in the firmware at compile time
+  2. in file system, starting with current directory, then iterating in all directories from `sys.path`: look for file `<name>`, then `<name>.bec` (compiled bytecode), then `<name>.be`. If `BE_USE_SHARED_LIB` is enabled, it also looks for shared libraries like `<name>.so` or `<name>.dll` although this optional is generally not available on MCUs.
+ - The code loaded is executed. The code should finish with a `return` statement. The object returned is stored in the global cache and made available to caller (in local or global scope).
+ - If the returned object is a `module` and if the module as a `init` member, then an extra step is taken. The function `<module>.init(m)` is called passing as argument the module object itself. The value returned by `init()` replaces the value in the global cache. Note that the `init()` is called at most once during the first `import`.
+
+### Packaging a module
+
+Here is a simple example of a module:
+
+File `demo_module.be`:
+
+``` ruby
+# simple module
+# use `import demo_module`
+
+demo_module = module("demo_module")
+
+demo_module.foo = "bar"
+
+demo_module.say_hello = def ()
+    print("Hello Berry!")
+end
+
+return demo_module      # return the module as the output of import
+```
+
+Example of use:
+
+``` ruby
+> import demo_module
+
+> demo_module
+<module: demo_module>
+
+> demo_module.say_hello()
+Hello Berry!
+
+> demo_module.foo
+'bar'
+> demo_module.foo = "baz"     # the module is writable, although this is highly discouraged
+> demo_module.foo
+'baz'
+```
+
+### Package a singleton (monad)
+
+The problem of using modules is that they don't have instance variables to keep track of data. They are essentially designed for state-less libraries.
+
+Below you will find an elegant way of packaging a class singleton returned as an `import statement`.
+
+To do this, we use different tricks. First we declare the class for the singleton as an inner class of a function, this prevents from polluting the global namespace with this class. I.e. the class will not be accessible by other code.
+
+Second we declare a module `init()` function that creates the class, creates the instance and returns it.
+
+By this scheme, `import <module>` actually returns an instance of a hidden class.
+
+Example of `demo_monad.be`:
+
+``` ruby
+# simple monad
+# use `import demo_monad`
+
+demo_monad = module("demo_monad")
+
+# the module has a single member `init()` and delegates everything to the inner class
+demo_monad.init = def (m)
+    
+    # inncer class
+    class my_monad
+        var i
+
+        def init()
+            self.i = 0
+        end
+
+        def say_hello()
+            print("Hello Berry!")
+        end
+    end
+
+    # return a single instance for this class
+    return my_monad()
+end
+
+return demo_monad      # return the module as the output of import, which is eventually replaced by the return value of 'init()'
+```
+
+Example:
+
+``` ruby
+> import demo_monad
+> demo_monad
+<instance: my_monad()>     # it's an instance not a module
+
+> demo_monad.say_hello()
+Hello Berry!
+
+> demo_monad.i = 42        # you can use it like any instance
+> demo_monad.i
+42
+
+> demo_monad.j = 0         # there is strong member checking compared to modules
+attribute_error: class 'my_monad' cannot assign to attribute 'j'
+stack traceback:
+	stdin:1: in function `main`
+```
+
 ## 7.4 Solidification
 
 
