@@ -446,7 +446,7 @@ length of the container. The prototype of this method is `size()`.
 Reset `list` the length of the container. The prototype of this method
 is `resize(count)`, and the parameter `count` is the new length of the
 container. When using `resize` to increase the length of the container,
-the new element will be initialized to `nil`. Using `reszie` to reduce
+the new element will be initialized to `nil`. Using `resize` to reduce
 the length of the container will discard some elements at the end of the
 container. E.g:
 
@@ -531,8 +531,24 @@ container, the `setitem` method will fail.
 
 #### `size` method
 
-Return `map` The number of key-value pairs of the container, which is
+Return the number of key-value pairs of the `map` container, which is
 the length of the container. The prototype of this method is `size()`.
+
+#### `contains` method
+
+Returns boolean `true` if a matching key-value pair is found in the
+`map` container, otherwise `false`. The prototype of this method is
+`contains(key)`.
+
+#### `find` method
+
+Returns the value corresponding to the specified key in the container. The
+prototype of this method is `find(key)` or `find(key, defaultvalue)`,
+`key` is the key of the key-value pair to be accessed, and `defaultvalue`
+is the default value returned if the key is not found. If no default value
+is specified, `nil` is returned instead.
+
+
 
 ### `range` Class
 
@@ -609,7 +625,7 @@ attribute_error: bytes object size if fixed and cannot be resized
 
 **Option 3: memory mapping**
 
-**Caution, use with gret care**
+**Caution, use with great care**
 
 In this mode, the bytes array is mapped to a specific region in memory. You must provide the base address as `comptr` and the size. Size is always fixed whether it is positive or negative. This feature is **dangerous** since you can access any memory location, causing a crash if the location is protected or invalid. Use with care.
 
@@ -783,7 +799,7 @@ print(b.geti(0, 2))       # -2 - 0xFFFE
 
 Similar to `get` and `geti`, allows to set a 1/2/4 bytes value at any offset. `seti` uses signed integers, `set` unsigned (actually it does not make a difference).
 
-If the offset is out of range, no chane is done (no exception raised).
+If the offset is out of range, no change is done (no exception raised).
 
 ```
 bytes.set(<offset>, <value>, <size>)
