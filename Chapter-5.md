@@ -61,7 +61,7 @@ function object to this variable.
 The following example defines a function named `add`. The function of
 this function is to sum two numbers and return.
 
-``` python
+``` berry
 def add(a, b)
     return a + b
 end
@@ -96,7 +96,7 @@ definition of an anonymous function is essentially an expression, which
 is called **Function literal**. In order to use anonymous functions, we
 can bind the function literal value to a variable:
 
-``` python
+``` berry
 add = def (a, b)
     return a + b
 end
@@ -115,7 +115,7 @@ Take the `add` function as an example. To call this function, you need
 to provide two values, and you can get the sum of the two numbers by
 calling the function:
 
-``` python
+``` berry
 res = add(5, 3)
 print(res) # 8
 ```
@@ -139,7 +139,7 @@ following example defines a function `square` and binds this function to
 a variable `f`, and then calls the function `square` through the
 variable `f`. This usage is similar to function pointers in C language.
 
-``` python
+``` berry
 def square(n)
     return n * n
 end
@@ -153,7 +153,7 @@ variables (refer to section
 and cannot be modified, so reassigning the variable corresponding to the
 function name will not make the function lose:
 
-``` python
+``` berry
 f = square
 square = nil
 print(f(5)) # 25
@@ -170,7 +170,7 @@ The call of the function must be in the scope of the function variable,
 so it usually cannot be called before the function is defined. In order
 to solve this problem, you can use this method to compromise:
 
-``` python
+``` berry
 var func1
 def func2(x)
     return func1(x)
@@ -201,7 +201,7 @@ example, the recursive definition of factorial is
 0! = 1, *n*! = *n* ⋅ (*n*−1)!, we can write the recursive function for
 calculating factorial according to the definition:
 
-``` python
+``` berry
 def fact(n)
     if n == 0
         return 1
@@ -215,7 +215,7 @@ calculating the factorial of 5 is:
 5! = 5 × 4 × 3 × 2 × 1 = 120
 The result of calling the `fact` function is also 120:
 
-``` python
+``` berry
 print(fact(5)) # 120
 ```
 
@@ -234,7 +234,7 @@ called by it. Indirect recursion usually requires the use of forward
 function call techniques. Take the functions `is_odd` and `is_even` for
 calculating odd and even numbers as examples:
 
-``` python
+``` berry
 var is_odd
 def is_even(n)
     if n == 0
@@ -259,7 +259,7 @@ variable `is_odd` is defined on line 1.
 If an anonymous function will only be called once, the easiest way is to
 call it when it is defined, for example:
 
-``` python
+``` berry
 res = def (a, b) return a + b end (1, 2) # 3
 ```
 
@@ -269,7 +269,7 @@ that will only be called in one place.
 
 You can also bind an anonymous function to a variable and call it:
 
-``` python
+``` berry
 add = def (a, b) return a + b end
 res = add(1, 2) # 3
 ```
@@ -297,7 +297,7 @@ such as instance, modifying them in the called function will also modify
 the object in the calling function. The following example demonstrates
 this feature:
 
-``` python
+``` berry
 var l = [], i = 0
 def func(a, b)
     a.push(1)
@@ -321,7 +321,7 @@ All arguments following the formal arguments are grouped at runtime in a `list` 
 If no arguments are captured, the list is empty.
 
 Example:
-``` python
+``` berry
 def f(a, b, *c) return size(c) end
 f(1,2) # returns 0, c is []
 f(1,2,3) # returns 1, c is [3]
@@ -338,7 +338,7 @@ is a `list`, it is automatically expanded to discrete arguments.
 
 Example:
 
-``` python
+``` berry
 def f(a,b) return nil end
 
 call(f,1)        # calls f(1)
@@ -354,7 +354,7 @@ acts like `print()` but converts all arguments to uppercase.
 
 Full example:
 
-``` python
+``` berry
 def print_upper(*a)  # take arbitrary number of arguments, args is a list
     import string
     for i:0..size(a)-1
@@ -412,7 +412,7 @@ When using a separate keyword `return` as the return statement of a
 function, it is easy to cause ambiguity. At this time, it is recommended
 to add a semicolon after `return` to prevent errors:
 
-``` python
+``` berry
 def func()
     return;
     x = 1
@@ -445,7 +445,7 @@ runtime concept, so closures are also dynamically generated at runtime.
 Each closure binds the function prototype to the environment when it is
 generated, for example, in the following example:
 
-``` python
+``` berry
 def func(i) # The outer function
     def foo() # The inner function (closure)
         print(i)
@@ -461,7 +461,7 @@ containing the free variable `i`. When the variable `foo` leaves the
 scope, the closure will be destroyed. Usually, the inner function will
 be the return value of the outer function, for example:
 
-``` python
+``` berry
 def func(i) # The outer function
     return def () # Return a closure (anonymous function)
         print(i)
@@ -480,7 +480,7 @@ same as the closure, and can only be accessed by the closure. The
 returned function or closure will not be executed automatically, so we
 need to call the closure returned by the function `func`:
 
-``` python
+``` berry
 f = func(0)
 f()
 ```
@@ -540,7 +540,7 @@ retained (until the closure is destroyed).
 If multiple closures bind the same free variable, all closures will
 always share this free variable. E.g:
 
-``` python
+``` berry
 def func(i) # The outer function
     return [# Return a closure list
         def () # The closure #1
@@ -559,7 +559,7 @@ The function `func` in this example returns two closures through a list,
 and these two closures share free variables `i`. If we call these
 closures:
 
-``` python
+``` berry
 f = func(0)
 f[0]() # closure 1 log: 0
 f[1]() # closure 2 log: 1
@@ -577,7 +577,7 @@ Similarly, before the local variables of the outer function are
 destroyed, modifying the value of the free variable will also affect the
 closure:
 
-``` python
+``` berry
 def func()
     i = 0
     def foo()
@@ -593,7 +593,7 @@ free variable of the closure `foo`) from `0` to `1` before the outer
 function `func` returns, then we call the closure afterwards The value
 of the free variable `i` when the package `foo` is also `1`:
 
-``` python
+``` berry
 func()() # 1
 ```
 
@@ -603,7 +603,7 @@ When constructing a closure in the loop body, you may not want the free
 variables of the closure to change with the loop variables. Let’s first
 look at an example of creating a closure in a loop `while`:
 
-``` python
+``` berry
 def func()
     l = [] i = 0
     while i <= 2
@@ -620,7 +620,7 @@ in a `list`. Obviously, when the loop ends, the value of the variable
 references using this variable. If we execute the closure returned by
 `func` we will get the same result:
 
-``` python
+``` berry
 res = func()
 res[0]() # 3
 res[1]() # 3
@@ -631,7 +631,7 @@ If we want each closure to refer to different free variables, we can
 define another layer of functions, and then bind the current loop
 variables with the function parameters:
 
-``` python
+``` berry
 def func()
     l = [] i = 0
     while i <= 2
@@ -647,7 +647,7 @@ end
 To help understand this seemingly incomprehensible code, we focus on the
 code from lines 4 to 6:
 
-``` python
+``` berry
 def (n)
     return def ()
         print(n)
@@ -662,7 +662,7 @@ also what we need to close The free variables of the package, so that
 the free variables bound to the closure constructed during each loop are
 different. Now we will get the desired output:
 
-``` python
+``` berry
 res = func()
 res[0]() # 0
 res[1]() # 1
@@ -673,7 +673,7 @@ There are some ways to solve the problem of loop variables as free
 variables. A slightly simpler way is to define a temporary variable in
 the loop body:
 
-``` python
+``` berry
 def func()
     l = [] i = 0
     while i <= 2
@@ -689,7 +689,7 @@ Here `temp` is a temporary variable. The scope of this variable is in
 the loop body, so it will be redefined every time it loops. We can also
 use the `for` statement to solve the problem:
 
-``` python
+``` berry
 def func()
     l = []
     for i: 0 .. 2
@@ -721,7 +721,7 @@ value. Lambda expressions are suitable for implementing functions with
 very simple functions. For example, the lambda expression for judging
 the size of two numbers is:
 
-``` python
+``` berry
 / a b -> a < b
 ```
 
@@ -734,7 +734,7 @@ Like general functions, lambda expressions can form closures. Lambda
 expressions are called in the same way as ordinary functions. If you use
 the immediate calling method similar to anonymous functions:
 
-``` python
+``` berry
 lambda = / a b -> a < b
 result = lambda(1, 2) # normal calling
 result = (/ a b -> a < b)(1, 2) # direct calling
