@@ -266,7 +266,7 @@ number of iterations is *n* + 1. A common construct to iterate through eleme
 for i: 0..size(l)-1
 ```
 
-**Open range**: if you omit the last range, it is implicitly replaced with MAXINT.
+Open range: if you omit the last range, it is implicitly replaced with MAXINT.
 
 ``` berry
 > r = 10..
@@ -308,7 +308,7 @@ assign a value to a new variable name:
   
 **variable** is the name of the variable,
 and the variable name is an identifier (see section
-<a href="#section::identifier" data-reference-type="ref" data-reference="section::identifier">[section::identifier]</a>).
+identifier).
 **expression** is the expression to
 initialize the variable.
 
