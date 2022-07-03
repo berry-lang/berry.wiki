@@ -1544,6 +1544,7 @@ Field width and precision | Description
 n | Puts at least n characters, pad with blanks
 0n | Puts at least n characters, left-pad with zeros
 .n | Use at least n digits for integers, rounds to n decimals for floating-point or no more than n chars. for strings
+
 ### Module `os`
 
 The OS module provides system-related functions, such as file and
@@ -1558,6 +1559,14 @@ TODO
 
 TODO see #99
 
+### Module `introspect`
+
+TODO
+
 ### Module `solidify`
 
-TODO see #98
+This module allows to solidify Berry bytecode into flash. This allows
+to save RAM since the code is in Flash, makes it a good alternative
+to native C functions.
+
+See 8.4 Solidification
