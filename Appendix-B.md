@@ -9,7 +9,7 @@ the following command in the terminal to install the Berry interpreter:
 
 ``` sh
 apt install git gcc g++ make libreadline-dev
-git clone https://github.com/skiars/berry.git
+git clone https://github.com/berry-lang/berry
 cd berry
 make
 make install
