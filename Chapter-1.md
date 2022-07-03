@@ -14,7 +14,7 @@ is still a feature-rich scripting language.
 ### Get Interpreter
 
 Readers can go to the project’s GitHub page
-<https://github.com/skiars/berry> to get the source code of the Berry
+<https://github.com/berry-lang/berry> to get the source code of the Berry
 interpreter. Readers need to compile the Berry interpreter by
 themselves. The specific compilation method can be found in the
 README.md document in the root directory of the source code, which can
@@ -29,7 +29,7 @@ command [2] Clone the interpreter source code from the remote warehouse
 to the local:
 
 ``` bash
-git clone https://github.com/skiars/berry.git
+git clone https://github.com/berry-lang/berry
 ```
 
 Enter the berry directory and use the `make` command to compile the
@@ -62,8 +62,8 @@ Start the interpreter directly (enter `berry` in the terminal or command
 window without parameters, or double-click berry.exe in Windows) to
 enter the REPL mode, and you will see the following interface:
 
-``` python
-Berry 0.0.4 (build in Feb 1 2019, 13:14:04)
+``` berry
+Berry 1.0.0 (build in Feb 1 2022, 13:14:04)
 [GCC 8.1.0] on Windows (default)
 >
 ```
@@ -85,8 +85,8 @@ Take the classic “Hello World” program as an example. Enter
 `print(’Hello World’)` in the REPL and execute it. The results are as
 follows:
 
-``` python
-Berry 0.0.4 (build in Feb 1 2019, 13:14:04)
+``` berry
+Berry 1.0.0 (build in Feb 1 2022, 13:14:04)
 [GCC 8.1.0] on Windows (default)
 > print('Hello World')
 Hello World
@@ -99,7 +99,7 @@ function. In REPL, if the return value of the expression is not `nil`,
 the return value will be displayed. For example, entering the expression
 `1 + 2` will display the calculation result `3`:
 
-``` python
+``` berry
 > 1 + 2
 3
 ```
@@ -107,7 +107,7 @@ the return value will be displayed. For example, entering the expression
 Therefore, the simplest “Hello World” program under REPL is to directly
 enter the string `’Hello World’` and run:
 
-``` python
+``` berry
 > 'Hello World'
 Hello World
 ```
@@ -121,7 +121,7 @@ mathematical library, and then use the functions in the mathematical
 library. “`math.`” as a prefix, for example `sin` function should be
 written as `math.sin`:
 
-``` python
+``` berry
 > import math
 > math.pi
 3.14159
@@ -162,7 +162,7 @@ then enter the REPL mode.
 Before introducing Berry’s syntax, let’s take a look at a simple code
 (you can run this code in REPL mode):
 
-``` python
+``` berry
 def func(x) # a function example
     return x + 1.5
 end
@@ -198,7 +198,7 @@ the character “`#`’ until the end of the newline character. The quick
 note starts with the text “`#-`” and ends with the text “`-#`”. The
 following is an example of using annotations:
 
-``` python
+``` berry
 # This is a line comment
 #- This is a
    block comment
@@ -209,7 +209,7 @@ Similar to C language, quick comments do not support nesting. The
 following code will terminate the analysis of comments at the first
 “`-#`” text:
 
-``` python
+``` berry
 #- Some comments -# ... -#
 ```
 
@@ -225,7 +225,7 @@ denomination.
 Numerical literals include **Integer** (integer) literals and **Real
 number** (real) literals.
 
-``` python
+``` berry
 40 # Integer literal
 0x80 # Hexadecimal literal (integer)
 3.14 # Real literal
@@ -247,7 +247,7 @@ Boolean literals.
 A string is a piece of text, and its literal writing is to use a pair of
 `’` or `"` to surround the string text:
 
-``` python
+``` berry
 'this is a string'
 "this is a string"
 ```
@@ -274,7 +274,7 @@ achieve escape. The escape sequences specified by Berry are
 
 Escape sequences can be used in strings, for example
 
-``` python
+``` berry
 print('escape character LF\n\tnew line')
 ```
 
