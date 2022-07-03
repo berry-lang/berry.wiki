@@ -499,7 +499,7 @@ If the compilation is successful, `be_loadbuffer` will compile the
 source code into a Berry function and place it on the top of the virtual
 stack. If the compilation encounters an error, `be_loadbuffer` will
 return an error value of type `berrorcode` (Section
-<a href="#section::errorcode" data-reference-type="ref" data-reference="section::errorcode">[section::errorcode]</a>),
+errorcode,
 and if possible, will store the specific error message string at the top
 of the virtual stack.
 
@@ -539,7 +539,7 @@ manipulate files.
 If you use the file interface of the C standard library, you can use
 relative path or absolute path file names. If the file does not exist,
 `be_loadfile` will return a `BE_IO_ERROR` error (section
-<a href="#section::errorcode" data-reference-type="ref" data-reference="section::errorcode">[section::errorcode]</a>)
+errorcode)
 and push the error message onto the top of the stack. Other error
 messages are the same as the `be_loadbuffer` function. It is recommended
 to use the `be_loadfile` function to compile the source file, instead of
@@ -582,7 +582,7 @@ The parameter `vm` is the pointer of the virtual machine instance, and
 `index` is the index of the object to be operated. The `type` function
 in the Berry standard library is implemented by calling `be_typename`.
 Please refer to section
-<a href="#section::baselib_type" data-reference-type="ref" data-reference="section::baselib_type">[section::baselib_type]</a>
+baselib_type
 for the return string corresponding to the parameter type.
 
 This function is used to get the class name of an object or class. The
@@ -677,7 +677,7 @@ void be_newlist(bvm *vm);
 
 The parameter `vm` is the pointer of the virtual machine instance. After
 this function is successfully called, the new `list` value will be
-pushed onto the top of the stack.
+pushed onto the top of the stack. `list` value is an internal representation of a list, not to be confused with an instance of the `list` class.
 
 This function creates a new `map` value, and its function prototype is:
 
@@ -687,7 +687,7 @@ void be_newmap(bvm *vm);
 
 The parameter `vm` is the pointer of the virtual machine instance. After
 this function is successfully called, the new `map` value will be pushed
-onto the top of the stack.
+onto the top of the stack. `map` value is an internal representation of a list, not to be confused with an instance of the `map` class.
 
 This function pushes the global variable with the specified name onto
 the stack. Its function prototype is:
@@ -736,7 +736,7 @@ void be_getindex(bvm *vm, int index);
 
 The parameter `vm` is the pointer of the virtual machine instance, and
 the parameter `index` is the index of the object to be operated. This
-function is used to get an element from the `map` or `list` container,
+function is used to get an element from the `map` or `list` container (internal values, not instances of `map` or `list` classes),
 and the index of the element is stored at the top of the stack (relative
 index is  − 1). After calling this function, the value obtained from the
 container will be pushed onto the top of the stack. If there is no
@@ -1144,6 +1144,14 @@ The parameter `vm` is the pointer of the virtual machine instance, and
 `index` is the index of the value to be measured.
 
 This function returns whether the value indexed by the parameter `index`
+in the virtual stack is an instance or sub-instance of class `bytes`, if it is, it returns `1`,
+otherwise it returns `0`. The prototype of this function is:
+
+``` c
+int be_isbytes(bvm *vm, int index);
+```
+
+This function returns whether the value indexed by the parameter `index`
 in the virtual stack is of type `list`, if it is, it returns `1`,
 otherwise it returns `0`. The prototype of this function is:
 
@@ -1176,35 +1184,66 @@ int be_iscomptr(bvm *vm, int index);
 The parameter `vm` is the pointer of the virtual machine instance, and
 `index` is the index of the value to be measured.
 
+``` c
+bint be_toint(bvm *vm, int index);
+```
+
 Get the value of the index position of `index` from the virtual stack
 and return it as an integer type. This function does not check the
-correctness of the type.
+correctness of the type. If the value is an instance, the method `toint()` is called if it exists.
+
+``` c
+breal be_toreal(bvm *vm, int index);
+```
 
 Get the value of the index position of `index` from the virtual stack
 and return it as a floating-point number type. This function does not
 check the correctness of the type.
+
+``` c
+bint be_toindex(bvm *vm, int index);
+```
 
 Get the value of the index position of `index` from the virtual stack
 and return it as an integer type. This function does not check the
 correctness of the type. Unlike `be_toint`, the return value type of
 `be_toindex` is `int`, while the return value of the former is `bint`.
 
+``` c
+bbool be_tobool(bvm *vm, int index);
+```
+
 Get the value of the index position of `index` from the virtual stack
 and return it as a Boolean type. If the indexed value is not of Boolean
 type, it will be converted according to the rules in section
-<a href="#section::type_bool" data-reference-type="ref" data-reference="section::type_bool">[section::type_bool]</a>,
-and the conversion process will not cause the indexed value to change.
+type_bool,
+and the conversion process will not cause the indexed value to change. If the value is an instance, the method `tobool()` is called if it exists.
+
+``` c
+const char* be_tostring(bvm *vm, int index);
+```
 
 Get the value of the index position of `index` from the virtual stack
 and return it as a string type. If the indexed value is not a string
 type, the indexed value will be converted to a string, and the
 conversion process will replace the value at the indexed position in the
 virtual stack with the converted string. The string returned by this
-function always ends with `’\0’` characters.
+function always ends with `’\0’` characters. If the value is an instance, the method `tostring()` is called if it exists.
+
+``` c
+void* be_tocomptr(bvm* vm, int index);
+```
 
 Get the value of the index position of `index` from the virtual stack
 and return it as a general pointer type. This function does not check
 the correctness of the type.
+
+``` c
+const void* be_tobytes(bvm *vm, int index, size_t *len);
+```
+
+Get the value of the index position of `index` from the virtual stack
+and return it as a bytes buffer. The pointer of the buffer is returned, and the size is stored in `*len` (unless `len` is NULL). This function works only for instances of the `bytes` class, or returns `NULL`.
 
 ``` c
 void be_pushnil(bvm *vm);
@@ -1256,10 +1295,7 @@ Push the formatted string into the virtual stack. The parameter `format`
 is a formatted string, which contains the text to be pushed onto the
 stack, and the `format` parameter contains a label, which can be
 replaced by the value specified by the subsequent additional parameter
-and formatted as required. `format` The rule for tag attributes is <span
-class="sans-serif">%specifier</span>, and Table
-<a href="#tab::format_specifier" data-reference-type="ref" data-reference="tab::format_specifier">1.1</a>
-gives the meaning of each field. According to the label of the `format`
+and formatted as required. According to the label of the `format`
 string, a series of additional parameters may be required, and each
 additional parameter will replace the corresponding `%` label in the
 `format` parameter.
@@ -1332,6 +1368,18 @@ pointer `ptr` points to a certain C data area. Since the content pointed
 to by this pointer is not maintained by Berry’s garbage collector, users
 have to maintain the life cycle of the data themselves.
 
+``` c
+void* be_pushbytes(bvm *vm, const void *buf, size_t len);
+```
+
+Push a `bytes()` buffer starting at position `buf` and of size `len`.
+The buffer is copied into Berry allocated memory, you don't need to keep
+the buffer valid after this call.
+
+``` c
+bbool be_pushiter(bvm *vm, int index);
+```
+
 Push an iterator onto the top of the virtual stack.
 
 Push an error message onto the top of the stack. After executing the
@@ -1392,42 +1440,29 @@ are not used when compile-time construction is turned off).
 
 #### Use command
 
-`map_build` Tools are used to generate code for constant objects. The
+`coc` Tool is used to generate code for constant objects. The
 format of the command is
 
 ``` bash
-map_build dst_path src_path
+tools/coc/coc -o <dst_path> <src_path(s)> -c <include_path>
 ```
 
 The output path *dst_path* is used to store the generated code, and the
 source path *src_path* is a list of paths that need to be scanned for
-the source code (use spaces to separate multiple paths). Since
-*generate* is used as the generated code path in the source code of the
+the source code (use spaces to separate multiple paths).
+`include_path` contains a C header file scanned to detect compilation
+directives. `coc` tries to compile only the necessary constants.
+Since *generate* is used as the generated code path in the source code of the
 interpreter, *dst_path* must be *generate*. Taking the standard
 interpreter project as an example, the command to use the tool in
 `map_build` should be
 
 ``` bash
-map_build generate src default
+tools/coc/coc -o generate default src -c default/berry_conf.h
 ```
 
 The meaning of this command is: the output path is *generate*, and the
 source path is *src* and *default*.
-
-`str_build` The tool is used to generate code for the constant string
-table.
-
-``` bash
-str_build dst_path src_path
-```
-
-Unlike `map_build`, `str_build` also needs to scan the constant object
-code generated by the former to generate a complete constant string
-table, so the *generate* path must be included in the source path list.
-
-``` bash
-str_build generate src default generate
-```
 
 #### output path
 
