@@ -40,7 +40,11 @@ methods are declared with keyword `def`. Currently, Berry does not
 support initializing member variables at the time of definition, so the
 initialization of member variables should be done by the constructor.
 The properties of the class cannot be modified after the declaration is
-completed, so the class is a read-only object [1].
+completed, so the class is a read-only object.
+
+This design is to ensure that the class can be statically
+constructed in the C language when the interpreter is implemented and
+the `const` property can be used Modified to save RAM
 
 Berry’s class does not support access restrictions, and all properties
 of the class are visible to the outside. In native classes, you can use
@@ -87,11 +91,11 @@ This example defines a `Test` class, which has a `method` method, which
 returns its `self` parameter. The last two lines in the routine print
 the value of the instance `object` of the `Test` class and the return
 value of the method `method` respectively. The running result of this
-example is [2]
+example is:
 
 ```
-<instance: 00E880D4>
-<instance: 00E880D4>
+<instance: Test()>
+<instance: Test()>
 ```
 
 It can be seen that the `self` parameter of the method and the name of
@@ -421,12 +425,28 @@ Example:
 
 
 ``` berry
-> class A   def init() print(classname(self)) end end
-> class B:A def init() super(self).init() end end
-> class C:B def init() super(self).init() end end
-> c=C()
-C
->
+> class A
+      def init()
+          print("In A::init, self is of type", classname(self))
+      end
+  end
+> class B:A
+      def init()
+          print("In B::init, self is of type", classname(self))
+          super(self).init()
+      end
+  end
+> class C:B
+      def init()
+          print("In C::init, self is of type", classname(self))
+          super(self).init()
+      end
+  end
+> c = C()
+In C::init, self is of type C
+In B::init, self is of type C
+In A::init, self is of type C
+> 
 ```
 
 Explanation:
@@ -436,12 +456,5 @@ Explanation:
 - in `B:init()` `self` is `instance<C>`, `super(self).init()` refers to the super class of `B` (current method) i.e. `A`, so `A:init()` is called with `instance<C>` argument
 - in `A:init()` `self` is `instance<C>`, print and return
 
-
-
-[1] This design is to ensure that the class can be statically
-constructed in the C language when the interpreter is implemented and
-the `const` property can be used Modified to save RAM
-
-[2] Because the instance objects are dynamically allocated and their
-memory addresses are random, the result of the reader running this code
-may be different from here.
+Note: for backwards compatibility, super can take a second argument `super(instance, class)` to specify the class where to resolve the method.
+This feature should not be used anymore as it is error-prone.
