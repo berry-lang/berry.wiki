@@ -1302,15 +1302,15 @@ additional parameter will replace the corresponding `%` label in the
 
 <div id="tab::format_specifier">
 
-| **<span class="sans-serif">specifier</span>** | **Description**                                                           |     |
-|:---------------------------------------------:|:--------------------------------------------------------------------------|:----|
-|                      `d`                      | Format as decimal signed integer (positive numbers do not output sign)    |     |
-|                      `f`                      | Single or double precision floating point number formatted as a decimal   |     |
-|                      `g`                      | Single or double precision floating point number formatted as exponential |     |
-|                      `s`                      | Format as string                                                          |     |
-|                      `c`                      | Format as a single character                                              |     |
-|                      `p`                      | Format as pointer address                                                 |     |
-|                      `%`                      | Escaped as `%` Character (no parameter)                                   |     |
+| **<span class="sans-serif">specifier</span>** | **Description**                                                           |
+|:---------------------------------------------:|:--------------------------------------------------------------------------|
+|                      `d`                      | Format as decimal signed integer (positive numbers do not output sign)    |
+|                      `f`                      | Single or double precision floating point number formatted as a decimal   |
+|                      `g`                      | Single or double precision floating point number formatted as exponential |
+|                      `s`                      | Format as string                                                          |
+|                      `c`                      | Format as a single character                                              |
+|                      `p`                      | Format as pointer address                                                 |
+|                      `%`                      | Escaped as `%` Character (no parameter)                                   |
 
 `format` Label parameter description
 
