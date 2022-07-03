@@ -20,7 +20,7 @@ declaring a class:
 
 ``` berry
 class person
-    static majority = 18
+    static var majority = 18
     var name, age
     def init(name, age)
         self.name = name
@@ -105,7 +105,40 @@ TODO from #99
 
 ### Class Variables `static`
 
-TODO
+Variables or functions can be declared `static`.
+Static variables have the same value for all instances of the same class.
+They are declare as `static a = 1` or `static var a = 1`.
+Static variables are initialized right after the creation of the class.
+
+### Class Methods `static`
+
+Methods can be declared `static` which means that they act like
+regular function and do not take `self` as first argument.
+Within static methods, there is no implicit `self` variable declared.
+Static methods can be called via the class or via an instance.
+
+``` berry
+> class static_demo
+      static def increment_static(i)
+          return i + 1
+      end
+      def increment_instance(i)
+          return i + 1
+      end
+  end
+> a = static_demo()
+> static_demo.increment_static(1)    # call via class
+2
+> a.increment_static(1)              # call via instance
+> 
+> static_demo.increment_instance(1)
+type_error: unsupported operand type(s) for +: 'nil' and 'int'
+stack traceback:
+   stdin:6: in function `increment_instance`
+   stdin:1: in function `main`
+> a.increment_instance(1)
+2
+```
 
 ### Constructor and Destructor
 
@@ -198,10 +231,10 @@ operator is
 </div>
 
   
-**o****p****e****r****a****t****o****r** is an overloaded binary
+**operator** is an overloaded binary
 operator. The left operand of the binary operator is the `self` object,
 and the right operand is the value of the parameter
-**o****t****h****e****r**. The overloaded function form of the unary
+**other**. The overloaded function form of the unary
 operator is
 
 <div class="algorithm">
@@ -215,7 +248,7 @@ operator is
 </div>
 
   
-**operatorr** is an overloaded unary
+**operator** is an overloaded unary
 operator. To distinguish it from the subtraction operator, the unary
 minus sign is written as `-*` when overloaded. Operator overloaded
 functions should have a return value, because the default `nil` return
