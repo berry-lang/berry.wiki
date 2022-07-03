@@ -18,7 +18,7 @@ starts with the keyword `class`. The member variables and methods of the
 class must be specified in the declaration. This is an example of
 declaring a class:
 
-``` python
+``` berry
 class person
     static majority = 18
     var name, age
@@ -72,7 +72,7 @@ existence of `self` parameters, the number of parameters of the method
 will be one more than the number of parameters defined in the
 declaration. Here we use a simple example to demonstrate:
 
-``` python
+``` berry
 class Test
     def method()
         return self
@@ -115,7 +115,7 @@ The constructor of the class is the `init` method. The constructor is
 called when the class is instantiated. Therefore, the constructor is
 generally used for member initialization, for example:
 
-``` python
+``` berry
 class Test
     var a
     def init()
@@ -128,7 +128,7 @@ The constructor in this example initializes the `a` member of the `Test`
 class to the string `’this is a test’`. If we instantiate the class, we
 can get the value of member `a`:
 
-``` python
+``` berry
 print(Test().a) # this is a test
 ```
 
@@ -149,7 +149,7 @@ file when it is destroyed.
 Berry only supports single inheritance, that is, a class can only have
 one base class, and the base class uses the operator `:` to declare:
 
-``` python
+``` berry
 class Test: Base
     ...
 end
@@ -223,7 +223,7 @@ value is usually not the expected result. Let’s take an integer class as
 an example to illustrate the use of operator overloading. First define
 the `integer` class:
 
-``` python
+``` berry
 class integer
     var value
     def init(v)
@@ -249,7 +249,7 @@ operators, and the `tostring` method is to make the instance use the
 `print` function to output the result. We can use a simple line of code
 to test the operator overloading function of the class:
 
-``` python
+``` berry
 integer(1) + integer(2) * -integer(3) # -5
 ```
 
@@ -287,7 +287,7 @@ classes. It is worth noting that the use of compound assignment
 operations on the instance will cause the variables of the bound
 instance to lose their reference to the instance.
 
-``` python
+``` berry
 class integer
     var value
     def init(x)
