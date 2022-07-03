@@ -1,6 +1,6 @@
-# 7. Advanced features
+# 8. Advanced features
 
-## 7.1 `strict` mode
+## 8.1 `strict` mode
 
 Berry allows full freedom from the developer. But after some experience in coding with Berry, you will find that there are common mistakes that are hard to find and that the compiler could help you catch. The `strict` mode does additional checks **at compile time** about some common mistakes.
 
@@ -66,7 +66,7 @@ end
 syntax_error: stdin:4: strict: redefinition of 'a' from outer scope
 ```
 
-## 7.2 Virtual members
+## 8.2 Virtual members
 
 Virtual members allows you to dynamically and programmatically add members and methods to classes and modules. You are no more limited to the members declared at creation time.
 
@@ -74,12 +74,58 @@ This feature is inspired from Python's `__getattr__()` / `__setattr__()`.
 The motivation comes from LVGL integration to Berry in Tasmota. The integration needs hundreds of constants in a module and thousands of methods mapped to C functions. Statically creation of attributes and methods does work but consumes a significant amount of code space.
 
 
-This proposed features allows to create two methods:
+This features allows to create two methods:
 
 Berry method|Description
 :---|:---
 `member`|`(name:string) -> any`<br>Should return the value of the specified `name`
 `setmember`|`(name:string, value:any) -> nil`<br>Should store the `value` to the virtual member with the specified `name`
+
+### module `undefined`
+
+The `member()` function must be able to distinguish between a member with
+a `nil` value and the member not existing. To avoid any ambiguity, the `member()` function can indicate that the member does not exist in two ways:
+
+- either raise an exception
+- or `import undefined` and return the `undefined` module. This is used as a marker for the VM to know that the attribute does not exist, while benefitting from consistent exceptions
+
+Example of a dynamic object to which you can add members, but would return an error if the member was not previously added.
+
+``` berry
+class dyn
+    var _attr
+    def init()
+        self._attr = {}
+    end
+    def setmember(name, value)
+        self._attr[name] = value
+    end
+    def member(name)
+        if self._attr.contains(name)
+            return self._attr[name]
+        else
+            import undefined
+            return undefined
+        end
+    end
+end
+```
+
+Exemple of usage:
+
+``` berry
+> a = dyn()
+> a.a
+attribute_error: the 'dyn' object has no attribute 'a'
+stack traceback:
+	stdin:1: in function `main`
+> a.a = 1
+> a.a
+1
+> a.a = nil
+> a.a
+>
+```
 
 ### implicit call of `member()`
 
@@ -90,6 +136,7 @@ When the following code `a.b` is executed, the Berry VM does the following:
  - Check if object `a` has a member called `b`. If yes, return its value, if no proceed below
  - If object `a` is of type `class`, raise an exception because virtual members do not work for static (class) methods
  - Check if object `a` has a member called `member` and it is a `function`. If yes call it with parameter `"b"` as string. If no, raise an exception
+ - Check the return value. If it is the module `undefined` raise an exception indicating that the member does not exist
 
 ### implicit call of `setmember()`
 
@@ -104,11 +151,11 @@ When the following code `a.b = 0` (mutator) is executed, the Berry VM does the f
 
 ### Exception handling
 
-To indicate that a member does not exist, `member()` shall return `nil`. Hence it is not possible to to have a virtual member with a value `nil`.
+To indicate that a member does not exist, `member()` shall return `undefined` after `import undefined`.
 
 You can also raise an exception in `member()` but be aware that Berry might try to call methods like `tostring()` that will land on your `member()` method if they don't exist as static methods.
 
-To indicate that a member is invalid, `setmember()` should raise an exception.
+To indicate that a member is invalid, `setmember()` should raise an exception or return `undefined`. Returning anything else like `nil` inficates that the assignment was succesful.
 
 Be aware that you may receive member names that are not valid Berry identifiers. The syntax `a.("<->")` will call `a.member("<->")` with a virtual member name that is not lexically valid, i.e. cannot be called in regular code, except by using indirect ways like `introspect` or `member()`.
 
@@ -150,7 +197,7 @@ t=T()
 
 Now let's try it:
 
-``` ruby
+``` berry
 > t.a
 'a'
 > t.b
@@ -163,7 +210,7 @@ Set 'bar': 2
 
 This works for modules too:
 
-``` ruby
+``` berry
 m = module()
 m.a = 1
 m.member = def (name)
@@ -187,7 +234,7 @@ Trying:
 
 More advanced example:
 
-``` ruby
+``` berry
 > class A
     var i
   
@@ -216,7 +263,7 @@ stack traceback:
 42
 ```
 
-## 7.3 How-to package a module
+## 8.3 How-to package a module
 
 This guide drives you through the different options of packaging code for reuse using Berry's `import` directive.
 
@@ -231,13 +278,15 @@ When you use `import <module> [as <name>]`, the following steps happen:
  - The code loaded is executed. The code should finish with a `return` statement. The object returned is stored in the global cache and made available to caller (in local or global scope).
  - If the returned object is a `module` and if the module as a `init` member, then an extra step is taken. The function `<module>.init(m)` is called passing as argument the module object itself. The value returned by `init()` replaces the value in the global cache. Note that the `init()` is called at most once during the first `import`.
 
+Note: an implicit `init(m)` function is always present in all modules, even if none was declared. This implicit function has no effect.
+
 ### Packaging a module
 
 Here is a simple example of a module:
 
 File `demo_module.be`:
 
-``` ruby
+``` berry
 # simple module
 # use `import demo_module`
 
@@ -254,7 +303,7 @@ return demo_module      # return the module as the output of import
 
 Example of use:
 
-``` ruby
+``` berry
 > import demo_module
 
 > demo_module
@@ -284,7 +333,7 @@ By this scheme, `import <module>` actually returns an instance of a hidden class
 
 Example of `demo_monad.be`:
 
-``` ruby
+``` berry
 # simple monad
 # use `import demo_monad`
 
@@ -315,7 +364,7 @@ return demo_monad      # return the module as the output of import, which is eve
 
 Example:
 
-``` ruby
+``` berry
 > import demo_monad
 > demo_monad
 <instance: my_monad()>     # it's an instance not a module
@@ -334,7 +383,7 @@ stack traceback:
 ```
 
 
-## 7.4 Solidification
+## 8.4 Solidification
 
 Solidification is the process of capturing compiled Berry structures and code (classes, modules, maps, lists...) and storing them into firmware. It reduces dramatically the use of memory, but has some limitations.
 
@@ -344,19 +393,25 @@ Solidification is handle by `solidify` module. This module is not compiled by de
 
 The module has a single member `dump(x)` that takes a single argument (the object to solidify) and output to `stdout` the solidified code.
 
+By default, solidify adds all string constants to the global pool. You can generate weak strings instead (eligible to pruning by the linker) by setting the second argument to `true`.
+
+By default `solidify.dump` outputs the solidified code to standard output. You can specify a file as third argument. The file needs to be open in writeable mode, and is not closed so that you can concatenate multiple objects.
+
+`solidify.dump(object:any, [, strings_weak:bool, file_out:file]) -> nil`
+
 ### Solidification of functions
 
 You can solidify a single function.
 
 Example:
 
-``` ruby
+``` berry
 > def f() return "hello" end
 > import solidify
 > solidify.dump(f)
 ```
 
-``` C
+``` c
 /********************************************************************
 ** Solidified function: f
 ********************************************************************/
@@ -383,11 +438,41 @@ be_local_closure(f,   /* name */
 /*******************************************************************/
 ```
 
+To compile using weak strings (i.e. strings that can be eliminated by the linker if the object is not included in the target executable), use `solidify.dump(f, true)`:
+
+``` c
+
+/********************************************************************
+** Solidified function: f
+********************************************************************/
+be_local_closure(f,   /* name */
+  be_nested_proto(
+    0,                          /* nstack */
+    0,                          /* argc */
+    0,                          /* varg */
+    0,                          /* has upvals */
+    NULL,                       /* no upvals */
+    0,                          /* has sup protos */
+    NULL,                       /* no sub protos */
+    1,                          /* has constants */
+    ( &(const bvalue[ 1]) {     /* constants */
+    /* K0   */  be_nested_str_weak(hello),
+    }),
+    be_str_weak(f),
+    &be_const_str_solidified,
+    ( &(const binstruction[ 1]) {  /* code */
+      0x80060000,  //  0000  RET	1	K0
+    })
+  )
+);
+/*******************************************************************/
+```
+
 ### Solidification of classes
 
 When you solidify a class, it embeds all the sub-elements. An `C` stub is also added to create the class and add it to the global scope.
 
-``` ruby
+``` berry
 >  class demo
       var i
       static foo = "bar"
@@ -413,7 +498,7 @@ be_local_closure(demo_init,   /* name */
   be_nested_proto(
     1,                          /* nstack */
     1,                          /* argc */
-    0,                          /* varg */
+    2,                          /* varg */
     0,                          /* has upvals */
     NULL,                       /* no upvals */
     0,                          /* has sup protos */
@@ -441,7 +526,7 @@ be_local_closure(demo_say_hello,   /* name */
   be_nested_proto(
     3,                          /* nstack */
     1,                          /* argc */
-    0,                          /* varg */
+    2,                          /* varg */
     0,                          /* has upvals */
     NULL,                       /* no upvals */
     0,                          /* has sup protos */
@@ -476,7 +561,7 @@ be_local_class(demo,
         { be_const_key(init, -1), be_const_closure(demo_init_closure) },
         { be_const_key(foo, 1), be_nested_str(bar) },
     })),
-    be_str_literal("demo")
+    (bstring*) &be_const_str_demo
 );
 /*******************************************************************/
 
@@ -489,7 +574,7 @@ void be_load_demo_class(bvm *vm) {
 
 Sub-classes are also supported.
 
-``` ruby
+``` berry
 > class demo_sub : demo
       var j
 
@@ -564,7 +649,7 @@ void be_load_demo_sub_class(bvm *vm) {
 
 When you solidify a module, it embeds all the sub-elements. It also works with embedded lists or maps.
 
-``` ruby
+``` berry
 > def say_hello() print("Hello Berry!") end
 > m = module("demo_module")
 > m.i = 0
@@ -577,7 +662,6 @@ When you solidify a module, it embeds all the sub-elements. It also works with e
 ```
 
 ``` C
-
 /********************************************************************
 ** Solidified function: say_hello
 ********************************************************************/
