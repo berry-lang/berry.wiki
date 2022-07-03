@@ -1620,7 +1620,7 @@ formats for member names:
 The value of a member can be of the following types:
 
 -   `var`: This symbol will be compiled into an integer object
-    (`be_const_int`), and the value of the integer object is
+    (`be_const_var`), and the value of the integer object is
     automatically incremented from `0`. `var` It is designed for the
     declaration of member variables in the class, and its automatic
     numbering feature is used to realize the serial number of member
@@ -1632,6 +1632,11 @@ The value of a member can be of the following types:
     corresponding to the member. `m_init` and `m_tostring` in the
     example are two native functions.
 
+-   `closure(symbol)`: Declare pre-compiled bytecode member functions or methods
+    of constant objects. The symbol will be compiled into a native function
+    value (`be_const_closure`), `symbol` is the name of the solidified function.
+    See `module solidify` to know how to solidify objects.
+
 -   `nil()`: This symbol will be compiled into an nil value
     (`be_const_nil`).
 
@@ -1642,9 +1647,9 @@ The value of a member can be of the following types:
     object (`be_const_real`), the value of the real number object is
     `value`.
 
--   `real(value)`: This symbol will be compiled into a real number
-    object (`be_const_int`), the value of the real number object is
-    `value`.
+-   `comptr(value)`: This symbol will be compiled into a pointer
+    object (`be_const_comptr`), the value of the pointer is
+    `value` and can be used to pass the address of a C global structure.
 
 -   `class(symbol)`: This symbol will be compiled into a class object
     (`be_const_class`). `symbol` is a pointer to this type of object,
@@ -1653,6 +1658,11 @@ The value of a member can be of the following types:
 -   `module(symbol)`: This symbol will be compiled into a module object
     (`be_const_module`). `symbol` is a pointer to the module object, and
     the pointer needs to point to a constant module object.
+    
+-   `ctype_func(symbol)`: This symbol will be compiled into a native function
+    (`be_const_ctype_func`). `symbol` is a pointer to the C mapping
+    definition. This feature is used by
+    [berry_mapping](https://github.com/berry-lang/berry_mapping)
 
 In order to use the `be_class_map` object, we need to include the
 corresponding header file in the C code to ensure that the object will
