@@ -1,6 +1,6 @@
 # 2. Types and Variables
 
-**Types of** is an attribute of data, which defines the meaning of the
+**Type** is an attribute of data, which defines the meaning of the
 data and the operations that can be performed on the data. Types can be
 divided into built-in types and user-defined types. Built-in types refer
 to some basic types built into the Berry language, among which types
@@ -13,7 +13,7 @@ types.
 
 ### 2.1.1 Simple Type
 
-#### Nil
+#### `nil`
 
 The Nil type is the null type, which means that the object has an
 invalid value, or it can be said that the object has no meaningful
@@ -35,6 +35,10 @@ signed integer on a 32-bit platform. Integer is an arithmetic type and
 supports all arithmetic operations. Pay attention to the value range of
 integers when using this type. The typical value range of 32-bit signed
 integers is between  −2147483648 and 2147483647.
+
+Any value can be converted to `int` using the `int()` function; however
+`int(nil) == nil`. If the argument is an instance and if it contains a
+member `toint()` it we be called and the return value converted to `int`.
 
 #### Real Number Type
 
@@ -67,18 +71,27 @@ This is also the reason that conditional check expressions such as `if`
 statements can use any type of parameters. The rules for converting
 various types to Boolean types are:
 
--   Nil: converted to `false`.
+-   `nil`: converted to `false`.
 
--   Integer: When the value is `0`, it is converted to `false`,
+-   **Integer**: when the value is `0`, it is converted to `false`,
     otherwise it is converted to `true`.
 
--   Real number: When the value is `0.0`, it is converted to `false`,
+-   **Real number**: when the value is `0.0`, it is converted to `false`,
     otherwise it is converted to `true`.
+    
+-   **String**: when the value is "" (empty string) it is concerted to `false`
+    otherwise it is converted to `true`.
+    
+-   **Comobj** and **Comptr**: when the internal pointer is `NULL` it is
+    converted to `false`, otherwise it is converted to `true`.
 
--   Example: When there is a method `tobool()`, the return value of the
-    method will be used, otherwise it will be converted to `true`.
+-   **Instance**: if the instance contains a method `tobool()`,
+    the return value of the method will be used,
+    otherwise it will be converted to `true`.
 
--   Other: Convert to `true`.
+-   All other types: convert to `true`.
+
+Any value can be converted to `bool` using `bool()` function.
 
 #### String
 
@@ -185,13 +198,13 @@ The literal initialization method of the List container is to use a list
 of objects surrounded by square brackets, and multiple objects are
 separated by commas, for example:
 
-``` python
+``` berry
 []
 ['string']
 [0, 1, 2,'list']
 ```
 
-Operation: `insert`, `push`, `item`, `setitem`.
+Operations: see chapter 7.
 
 #### Map
 
@@ -216,11 +229,13 @@ in curly braces to enclose a list of key-value pairs, separated by
 colons between keys and values, and separated by commas between
 key-value pairs. E.g:
 
-``` python
+``` berry
 {}
 {'str':'hello'}
 {'str':'hello','int': 45, 78: nil}
 ```
+
+Operations: see chapter 7.
 
 #### Range
 
@@ -247,13 +262,24 @@ bound, including boundary values. For example, the iteration result of
 Therefore, it should be noted that for a range of *x* .. (*x*+*n*), the
 number of iterations is *n* + 1. A common construct to iterate through elements of a list by item is:
 
-``` python
+``` berry
 for i: 0..size(l)-1
+```
+
+**Open range**: if you omit the last range, it is implicitly replaced with MAXINT.
+
+``` berry
+> r = 10..
+> r
+(10..9223372036854775807)
 ```
 
 #### Bytes
 
-TODO see #87 and #118
+Bytes object denote a bytes buffer which can be used to manipulate bytes
+buffers or to read/write some C memory areas or structures.
+
+See Chapter 7.
 
 ## 2.2 Variables
 
@@ -286,7 +312,7 @@ and the variable name is an identifier (see section
 **expression** is the expression to
 initialize the variable.
 
-``` python
+``` berry
 a = 1
 b ='str'
 ```
@@ -294,7 +320,7 @@ b ='str'
 However, this method of defining variables has some limitations. Take
 the following code as an example:
 
-``` python
+``` berry
 i = 0
 do
     i = 1
@@ -333,7 +359,7 @@ the same name in the outer scope.
 Now we change the previous example to use the `var` keyword to define
 variables:
 
-``` python
+``` berry
 i = 0
 do
     var i = 1
@@ -353,7 +379,7 @@ When using the `var` keyword to define a variable, you can also use a
 list of multiple variable names, separated by commas. You can also
 initialize one or more variables when defining variables:
 
-``` python
+``` berry
 var a = 0, b, c ='test'
 ```
 
@@ -364,17 +390,16 @@ entities (storage spaces), and variable names are bound to only one
 entity at each position. The entity bound by the variable name needs to
 be determined according to the position where the variable name appears.
 
-**Scope** (scope) refers to the code area where the name and the entity
+**Scope** refers to the code area where the name and the entity
 are uniquely bound. Outside the scope, the name may be bound to other
 entities, or not bound to any entity. The entity is only visible in the
 scope bound to the name, that is, the variable is only valid in its
-scope.A code block (see
-<a href="#section::block" data-reference-type="ref" data-reference="section::block">[section::block]</a>)
+scope.A code block (see block)
 is a scope. A variable is only available inside the block, and names in
 different blocks may bind different variable entities. The following
 example demonstrates the scope of variables:
 
-``` python
+``` berry
 var i = 0
 do
     var j ='str'
