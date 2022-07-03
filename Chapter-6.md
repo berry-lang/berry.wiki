@@ -101,7 +101,8 @@ members or attributes of the instance in the method.
 
 ### Synthetic methods
 
-TODO from #99
+You can declare synthetic dynamic members and methods using the 
+**Virtual members** as described in Chapter 8.2.
 
 ### Class Variables `static`
 
@@ -353,9 +354,89 @@ other.
 
 ### Access base class object
 
-The built-in function `super` is used to access base class objects.
+The built-in function `super` is used to access super class objects.
+It can be used on classes or instances.
 
-TODO: explain how `super()` works with inheritance and added parameters to `super()`. See #108
+Magic happens when you call a method from the superclass so that it
+behaves like you intuitively think it would.
+For example, the common pattern for `init()` is as follows:
+
+``` berry
+def init(<args>)
+    # do stuff before super init
+    super(self).init(<args>)
+    # do stuff after super init
+end
+```
+
+Note that classes always contains an implicit `init()` methods that
+does nothing, so you can always call init from super class even if
+no `init()` method was declared.
+
+Full example:
+
+``` berry
+class A
+    var val
+    def init(val)
+        # super(self).init(val)    # this would be valid but useless
+        self.val = val
+    end
+    def tostring()
+        return "val=" + str(self.val)
+    end
+end
+
+class B: A
+    var magic    # true if value is 42
+    def init(val)
+        super(self).init(val)     # call super init
+        self.magic = (val == 42)
+    end
+    def tostring()
+        if self.magic
+            return "magic!"
+        else
+            return super(self).tostring()
+        end
+    end
+end
+
+####### Example of usage
+
+> b1 = B(1)
+> b1
+val=1
+> b42 = B(42)
+> b42
+magic!
+```
+
+**Advanced features** When calling `super(self).<method>(<args>)` some magic happens. When the super-method is called, the `self` arguments refers to
+the lowest more specific class. However the `<method>` if searched not
+from the class of `self` (which is always the lowest), but from the
+super class of the class containing the method currently running.
+
+Example:
+
+
+``` berry
+> class A   def init() print(classname(self)) end end
+> class B:A def init() super(self).init() end end
+> class C:B def init() super(self).init() end end
+> c=C()
+C
+>
+```
+
+Explanation:
+
+- calling `C:init()` on `instance<C>`
+- in `C:init()` `self` is `instance<C>`, `super(self).init()` refers to the super class of `C` (current method) i.e. `B`, so `B:init()` is called with `instance<C>` argument
+- in `B:init()` `self` is `instance<C>`, `super(self).init()` refers to the super class of `B` (current method) i.e. `A`, so `A:init()` is called with `instance<C>` argument
+- in `A:init()` `self` is `instance<C>`, print and return
+
+
 
 [1] This design is to ensure that the class can be statically
 constructed in the C language when the interpreter is implemented and
