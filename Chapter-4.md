@@ -29,7 +29,7 @@ form sentences, but they have no meaning. For example, expression `1+2`
 is a sentence written alone, but it has no effect. The following
 routines give examples of expression statements and function statements:
 
-``` python
+``` berry
 a = 1 # Assignment statement
 print(a) # Call statement
 ```
@@ -42,7 +42,7 @@ function.
 Cross-line expressions are written in the same way as single-line
 expressions, and no special line continuation symbols are required. E.g:
 
-``` python
+``` berry
 a = 1 +
     func() # Wrap line
 ```
@@ -51,7 +51,7 @@ You can also write multiple expression statements on one line, and
 various types of statements can be written on one line. This example
 puts two expression statements on the same line:
 
-``` python
+``` berry
 b = 1 c = 2 # Multiple statements
 ```
 
@@ -60,7 +60,7 @@ interpreter may mistakenly think it is one statement. This problem is
 caused by the ambiguity in the process of grammatical analysis. Take
 this code as an example:
 
-``` python
+``` berry
 a = c
 (b) = 1 # Be regarded as a function call
 ```
@@ -72,7 +72,7 @@ the interpreter incorrectly parses `c` and `(b)` into function calls. To
 avoid ambiguity, we can add a semicolon at the end of the statement to
 clearly separate the statement:
 
-``` python
+``` berry
 a = c; (b) = 1;
 ```
 
@@ -83,7 +83,7 @@ on the left side of the assignment operator, but only simple expressions
 composed of variable names, domain operation expressions, and subscript
 operation expressions:
 
-``` python
+``` berry
 a = c b = 1
 ```
 
@@ -101,7 +101,7 @@ and its sub-blocks. There are many places where blocks are used, such as
 statements will contain a block through a pair of keywords. For example,
 the block used in the `if` statement:
 
-``` python
+``` berry
 if isOpen
     close()
     print('the device was closed')
@@ -167,7 +167,7 @@ executing the statement following `end`.
 
 Here is an example to illustrate the usage of the `if` statement:
 
-``` python
+``` berry
 if 8 % 2 == 0
     print('this number is even')
 end
@@ -201,7 +201,7 @@ Continue to use the judgment of parity as an example, this time change
 the demand to output corresponding information according to the parity
 of the input number. The code to achieve this requirement is:
 
-``` python
+``` berry
 if x % 2 == 0
     print('this number is even')
 else
@@ -218,7 +218,7 @@ This is a very common requirement because many conditions need to be
 judged consecutively. For this kind of demand, use the `if else`
 statement to write:
 
-``` python
+``` berry
 if expr
     block
 else
@@ -252,7 +252,7 @@ that require multiple conditions to be judged in sequence.
 We use a piece of code that judges positive, negative, and 0 to
 demonstrate the `elif` branch:
 
-``` python
+``` berry
 if x> 0
     print('positive')
 elif x == 0
@@ -317,7 +317,7 @@ terminate. For example, when using the `while` loop to access all
 elements in the array, we hope that the number of loop executions is the
 length of the array, for example:
 
-``` python
+``` berry
 i = 0
 l = ['a','b','c']
 while i < l.size()
@@ -371,7 +371,7 @@ example, we use the `for` statement to access all the elements in the
 `rang` instance and print them out. Of course, we also use this example
 to demonstrate the scope of loop variables.
 
-``` python
+``` berry
 i = "Hi, I'm fine." # Outer variable
 for i: 0 .. 2
     print(i) # Iteration variable
@@ -403,7 +403,7 @@ implementation mechanism. When using the `for` statement, the
 interpreter hides a lot of implementation details. In fact, for such
 code:
 
-``` python
+``` berry
 for i: 0 .. 2
     print(i)
 end
@@ -412,7 +412,7 @@ end
 Will be translated into the following equivalent code by the
 interpreter:
 
-``` python
+``` berry
 var it = __iterator__(0 .. 2)
 try
     while true
@@ -450,7 +450,7 @@ simply call some methods of the container or iterator and then return
 the return value of these methods. Therefore, the equivalent writing of
 the `for` statement can also be simplified into this form:
 
-``` python
+``` berry
 do
     var it = (0 .. 2).iter()
     while (it.hasnext())
@@ -486,7 +486,7 @@ continue from the position of the first statement after the iteration
 statement. In order to illustrate the execution flow of the `break`
 statement, we use an example to demonstrate:
 
-``` python
+``` berry
 while true
     print('before break')
     break
@@ -519,7 +519,7 @@ longer be executed, but a new round of iteration will start. Here we use
 a `for` statement to demonstrate the function of the `continue`
 statement:
 
-``` python
+``` berry
 for i: 0 .. 5
     if i >= 2
         continue
@@ -568,7 +568,7 @@ module name when calling it to **variable**.
 For example, a module named `math`, we use the first method to import
 and use:
 
-``` python
+``` berry
 import math
 math.sin(0)
 ```
@@ -579,14 +579,28 @@ relatively long and it is not convenient to write, you can use the
 to call the function `setled` of the module, we can import the module
 `hardware` into the variable named `hw` and use:
 
-``` python
+``` berry
 import hardware as hw
 hw.setled(true)
 ```
 
+To find modules, all paths in `sys.path()` are explored sequentially.
+If you want to add a specific path before the import (like reading from SD card)
+you can use the following helper function:
+
+``` berry
+def push_path(p)
+  import sys
+  var path = sys.path()
+  if path.find(p) == nil  # append only if it's not already there
+    path.push(p)
+  end
+end
+```
+
 ## Exception Handling
 
-**Exception handling** The mechanism allows the program to capture and
+The mechanism allows the program to capture and
 handle exceptions that occur during runtime. Berry supports an exception
 capture mechanism, which allows the exception capture and handling
 process to be separated. That is, part of the program is used to detect
@@ -597,16 +611,16 @@ First of all, the problematic program needs to throw an exception first.
 When these programs are in an exception handling block, a specific
 program will catch and handle the exception.
 
-### Throw an exception
+### Raise an exception
 
 Using the `raise` statement raises an exception. `raise` The statement
 will pass a value to indicate the type of exception so that it can be
 identified by a specific exception handler. Here is how to use the
 `raise` statement:
 
-`raise `**exception**
+`raise` **exception**
 
-`raise `**exception**`, `**message**
+`raise` **exception**`, `**message**
 
   
 The value of the expression
@@ -617,7 +631,7 @@ this expression is called **Abnormal parameter**. Berry allows any value
 to be used as an abnormal value, for example, a string can be used as an
 abnormal value:
 
-``` python
+``` berry
 raise 'my_error','an example of raise'
 ```
 
