@@ -191,6 +191,9 @@ This function converts the input string or number into an integer and
 returns it. If the input parameter is an integer, return directly, if it
 is a real number, discard the decimal part. If it is a string, try to
 convert the string to an integer in decimal. Other types return `nil`.
+When the parameter type is an instance, it will check whether the instance
+has a `toint()` method, if there is, the return value of the method will be
+used.
 
 **Example**
 
@@ -198,6 +201,7 @@ convert the string to an integer in decimal. Other types return `nil`.
 int(5) # 5
 int(45.6) # 45
 int('50') # 50
+int('0x10) # 16 - hex literal are valid
 int(list) # nil
 ```
 
@@ -222,6 +226,54 @@ real(5) # 5, type(real(5)) →'real'
 real(45.6) # 45.6
 real('50.5') # 50.5
 real(list) # nil
+```
+
+##### `bool` function
+
+``` python
+bool(value)
+```
+
+**Description**
+
+This function converts the input string or number into a boolean and
+returns it.
+
+The conversion follows the following rules:
+
+-   `nil`: converted to `false`.
+-   **Integer**: when the value is `0`, it is converted to `false`,
+    otherwise it is converted to `true`.
+-   **Real number**: when the value is `0.0`, it is converted to `false`,
+    otherwise it is converted to `true`.
+-   **String**: when the value is "" (empty string) it is concerted to `false`
+    otherwise it is converted to `true`.
+-   **Comobj** and **Comptr**: when the internal pointer is `NULL` it is
+    converted to `false`, otherwise it is converted to `true`.
+-   **Instance**: if the instance contains a method `tobool()`,
+    the return value of the method will be used,
+    otherwise it will be converted to `true`.
+-   All other types: convert to `true`.
+
+**Example**
+
+``` python
+bool() # false
+bool(nil) # false
+bool(false) # false
+bool(true) # true
+bool(0) # false
+bool(1) # true
+bool("") # false
+bool("a") # true
+bool(3.5) # true
+bool(list) # true
+bool([]) # true
+bool({}) # true
+# advanced
+import introspect
+bool(introspect.toptr(0)) # false
+bool(introspect.toptr(0x1000)) # true
 ```
 
 ##### `size` function
@@ -260,6 +312,9 @@ This function returns the parent object of the instance. When you
 instantiate a derived class, it will also instantiate its base class.
 The `super` function is required to access the instance of the base
 class (that is, the parent object).
+
+Please look at chapter 6 about magic behavior of `super(object)` when
+calling a super method.
 
 **Example**
 
@@ -360,6 +415,17 @@ l[0] = l
 print(l) # [[...], 2]
 ```
 
+#### `concat` method
+
+Converts each element of the list to strings, and concatenate
+using the provided string.
+
+``` python
+l = [1, 2, 3]
+l.concat()  # '123'
+l.concat(", ")  # '1, 2, 3'
+```
+
 #### `push` method
 
 Append an element to the end of the `list` container. The prototype of
@@ -408,8 +474,9 @@ obtained, and the return value of the method is the element at the index
 position. `list` The container supports multiple indexing methods:
 
 -   Integer index: The index value can be a positive integer or a
-    negative integer (the same as the index method in `insert`). At this
-    time, the return value of `item` is the element at the index
+    negative integer. If the index is negative, it is relative to
+    the end of the list; i.e. `-1` indicates the last element in the list.
+    The return value of `item` is the element at the index
     position. If the index position exceeds the number of elements in
     the container or is before the 0th element, the `item` method will
     return `nil`.
@@ -557,6 +624,8 @@ the binary operator `..` to construct an instance of `range`. The left
 and right operands of the operator are required to be integers. For
 example, `0..10` means the integer interval \[0,10\] ∩ ℤ.
 
+If you don't specify the high range, it is set to `MAXINT`. Example: `print(0..)  # (0..9223372036854775807)`
+
 There are typically two ways to traverse a list:
 
 ``` python
@@ -623,11 +692,13 @@ b = bytes("1122334455", -4)
 attribute_error: bytes object size if fixed and cannot be resized
 ```
 
-**Option 3: memory mapping**
+**Option 4: memory mapping**
 
 **Caution, use with great care**
 
 In this mode, the bytes array is mapped to a specific region in memory. You must provide the base address as `comptr` and the size. Size is always fixed whether it is positive or negative. This feature is **dangerous** since you can access any memory location, causing a crash if the location is protected or invalid. Use with care.
+
+In this case `b.ismapped()` returns `true` indicating a mapped memory buffer. In all other cases `b.ismapped()` returns `false`. This is typically used to know if Berry allocated the buffer or not, and if sub-elements need to be explicitly deallocated.
 
 Example:
 
@@ -665,6 +736,24 @@ b = bytes()
 b.resize(64)   # resize to 64 bytes
 b.tostring()   # 'bytes(\'0000000000000000000000000000000000000000000000000000000000000000...\')'
 b.tostring(500) # 'bytes(\'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\')'
+```
+
+#### `tohex` method
+
+Converts the bytes array in an hex string, similar to the one returned by `tostring()` but without decorators.
+
+``` python
+b = bytes("1122334455")
+b.tohex()   # '1122334455'
+```
+
+#### `fromhex` method
+
+Updates the content of the bytes array from a new hex string. This allows to load a new hex string without allocating a new bytes object.
+
+``` python
+b = bytes("1122334455")
+b.fromhex("AABBCC")  # bytes('AABBCC')
 ```
 
 #### `clear` method
@@ -879,6 +968,58 @@ b = bytes().fromb64(s)
 print(b)               # bytes('DEADBEEF0011')
 ```
 
+#### `getfloat` and `setfloat` methods
+
+Similar to `get/set`, allows to read or write a 32 bits float value.
+
+```
+b.getfloat(<offset>)
+b.getfloat(<offset>, <number>)
+```
+
+``` berry
+b = bytes("00000000")
+b.getfloat(0)	  # 0
+b.setfloat(0, -1.5)
+print(b)  # bytes('0000C0BF')
+b.getfloat(0)  # -1.5
+```
+
+#### `_buffer` method
+
+**Advanced feature**: returns the address of the buffer in memory, to be used with C code.
+
+``` berry
+b = bytes('1122')
+b._buffer()  # <ptr: 0x600000c283c0>
+```
+
+#### `_change_buffer` method
+
+**Advanced feature**: works only for mapped buffers (i.e. `b.ismapped() == true`), allows to remap the buffer to a new memory address. This allows to reuse the bytes() object without reallocating a new instance.
+
+``` berry
+# this example uses pointer allocation, use with great care
+b1 = bytes("11223344")
+b2 = bytes("AABBCCDD")
+b1._buffer()  # <ptr: 0x600000c2c390>
+b2._buffer()  # <ptr: 0x600000c24270>
+
+# now we create c as a mapped buffer of 4 bytes to the address of b1
+c = bytes(b1._buffer(), 4)
+print(c)  # bytes('11223344') -- mapped to b1
+c._buffer()   # <ptr: 0x600000c2c390>
+
+# let's change a byte to prove it
+c[0] = 254
+print(c)  # bytes('FE223344')
+print(b1) # bytes('FE223344') -- b1 was changed
+
+# reallocate c to map b2
+c._change_buffer(b2._buffer())
+print(c)  # bytes('AABBCCDD')
+c._buffer()  # <ptr: 0x600000c24270>
+```
 
 ## Expansion Modules
 
