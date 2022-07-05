@@ -1557,7 +1557,50 @@ TODO
 
 ### Module `global`
 
-TODO see #99
+Module `global` provides a way to access global variables via a module. The Berry compiler checks that a global exists when compiling code. However there are cases when globals are created dynamically by code and are not yet known at compile time. Using the module `global` gives complete freedom to access statically or dynamically global variables.
+
+Accessing a global is simplay made with `global.<name>` for reading and writing. You can also use the special syntax `global.(name)` if `name` is a variable containing the name of the global as string.
+
+Example:
+
+``` berry
+> import global
+> a = 1
+> global.a
+1
+>
+> b
+syntax_error: stdin:1: 'b' undeclared (first use in this function)
+> global.b = 2
+> b
+2
+> global.b
+2
+> var name = "b"
+> global.(name)
+2
+```
+
+Calling `global()` returns the list of all global names currently defined (builtins are not included).
+
+``` berry
+> import global
+> a = 1
+> global.b = 2
+> global()
+['_argv', 'b', 'global', 'a']
+```
+
+`global.contains(<name)> -> bool` provides an easy way to know if a global name is already defined.
+
+``` berry
+> import global
+> global.contains("g")
+false
+> g = 1
+> global.contains("g")
+true
+```
 
 ### Module `introspect`
 
