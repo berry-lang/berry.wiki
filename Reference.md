@@ -1,10 +1,10 @@
 # The Berry Script Language Reference Manual
 
-V0.1.3
+V1.0.0
 
-Guan Wenliang
+Guan Wenliang & Stephan Hadinger
 
-August 5, 2020
+July 5, 2022
 
 # Contents
 
