@@ -1604,7 +1604,22 @@ true
 
 ### Module `introspect`
 
-TODO
+Module `introspect` provides primitives to dynamically access variables or modules. Use with `import introspect`.
+
+`introspect.members(object: class or module or instance or nil) -> list` returns the list of names of members for the `class`, `instance` or `module`. Keep in mind that it does not include potential virtual members created via `member` and `setmember`.
+
+`introspect.members()` returns the list of global variables (not including builtins) and is equivalent to `global()`
+
+`introspect.get(object: class or instance or module, name:string) -> any` and `introspect.set(object: class or instance or module, name:string, value:any) -> nil` allows to read and write any member by name.
+
+`introspect.get(o, "a")` is equivalent ot `o.a`, `introspect.set(o, "a", 1)` is equivalent to `o.a = 1`. There is also an alternative syntax: `o.("a")` is equivalent to `o.a` and `o.("a) = 1` is equivalent to `o.a = 1`.
+
+`introspect.module(name:string) -> any` is equivalent to `import name` except that it does not create the global or local variable, but returns the module. This is the only way to load a module with a dynamic name, `import name` only takes a static name.
+
+`introspect.toptr(addr:int) -> comptr` converts an integer to a comptr pointer. `introspect.fromptr(addr:comptr) -> int` does the reverse and converts a pointer to an int. Warning: use with care. On platforms where `int` and `void*` don't have the same size, these functions will most certainly give unusable results.
+
+`introspect.ismethod(f:function) -> bool` checks if the provided function is a method of an instance (taking self as first argument), or a plain function. This is mainly use to prevent a common mistake of passing an instance method as callbakc, where you should use a closure capturing the instance like `/ -> self.do()`.
+
 
 ### Module `solidify`
 
