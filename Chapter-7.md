@@ -571,9 +571,9 @@ print(m) # {'text':'hello','map': {...}}
 
 Insert a key-value pair in the `map` container. The prototype of this
 method is `insert(key, value)`, the parameter `key` is the key to be
-inserted, and `value` is the value to be inserted. If the key `map` to
-be inserted exists in the container, the original key-value pair will be
-updated.
+inserted, and `value` is the value to be inserted. Returns boolean
+`true` when the key-value pair was inserted, or `false` when the
+insertion failed (e.g. the pair already exists).
 
 #### `remove` method
 
