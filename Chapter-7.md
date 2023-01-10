@@ -1650,6 +1650,20 @@ char(number)
 ```
 Convert the number used as the code to a character.
 
+#### `tolower` function
+
+```
+string.tolower(s)
+```
+Transforms the string s to lowercase, A-Z only
+
+#### `toupper` function
+
+```
+string.toupper(s)
+```
+Transforms the string s to uppercase, a-z only
+
 #### `format` function
 
 ```
