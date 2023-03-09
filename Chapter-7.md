@@ -932,7 +932,7 @@ print(b.asstring())   # '3D'
 
 #### `fromstring` method
 
-Converts a bytes buffer to a string. The buffer is converted as-is without any encoding considerations. If the buffer contains NULL characters, the string will be truncated.
+Updates a bytes buffer from a string. The string is converted as-is without any encoding considerations. If the string contains NULL characters, it will be truncated.
 
 ``` python
 b=bytes().fromstring("Hello")
