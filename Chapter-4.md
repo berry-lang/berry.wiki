@@ -687,10 +687,15 @@ the sentence is
 The `except` branch can have the following forms
 
 `except ..`
-`except ` **exceptions**  
+
+`except ` **exceptions**
+
 `except ` **exceptions**` as ` **variable**  
+
 `except ` **exceptions**` as ` **variable** `, ` **message**  
+
 `except .. as ` **variable**  
+
 `except .. as ` **variable** `, ` **message**  
 
 The most basic `except` statement does not use parameters, this `except`
