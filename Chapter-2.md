@@ -58,7 +58,7 @@ time, the integers are usually converted to real numbers.
 #### Boolean type
 
 The Boolean type (boolean) is used for logical operations. It has two
-values `true` and `false`, which represent the two true values (true and
+values `true` and `false`, which represent the two truth values (true and
 false) in logic and Boolean algebra. The Boolean type is mainly used for
 conditional judgment. The operands and return values of logical
 expressions and relational expressions are all boolean types, and
