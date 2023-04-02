@@ -131,8 +131,8 @@ can be directly used in expressions through the "literal" form of
 "anonymous functions".
 
 A function is a read-only object and cannot be modified once defined.
-You can compare whether two functions are equal (whether they are the
-same function), but the function type cannot be compared.**Native
+You can compare whether two functions are identical (whether they are the
+same function), but the function type cannot be compared. **Native
 function** (native function) and **Native closure** (native closure)
 refer to functions and closures implemented in C language. One of the
 main purposes of native functions and native closures is to provide
