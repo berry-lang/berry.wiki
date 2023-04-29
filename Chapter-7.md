@@ -1632,21 +1632,21 @@ Check whether the string s contains the substring sub. If the begin and end (def
 #### `hex` function
 
 ```
-hex(number)
+string.hex(number)
 ```
 Convert number to hexadecimal string.
 
 #### `byte` function
 
 ```
-byte(s)
+string.byte(s)
 ```
 Get the code value of the first byte of the string s.
 
 #### `char` function
 
 ```
-char(number)
+string.char(number)
 ```
 Convert the number used as the code to a character.
 
