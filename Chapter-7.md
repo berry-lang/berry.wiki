@@ -246,7 +246,11 @@ The conversion follows the following rules:
     otherwise it is converted to `true`.
 -   **Real number**: when the value is `0.0`, it is converted to `false`,
     otherwise it is converted to `true`.
--   **String**: when the value is "" (empty string) it is concerted to `false`
+-   **String**: when the value is "" (empty string) it is converted to `false`
+    otherwise it is converted to `true`.
+-   **List**: when the list is empty `[]` it is converted to `false`
+    otherwise it is converted to `true`.
+-   **Map**: when the map is empty `{}` it is converted to `false`
     otherwise it is converted to `true`.
 -   **Comobj** and **Comptr**: when the internal pointer is `NULL` it is
     converted to `false`, otherwise it is converted to `true`.
