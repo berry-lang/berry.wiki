@@ -1681,14 +1681,11 @@ Type | Description
 %o | Octal integer
 %x |Hexadecimal integer lowercase
 %X |Hexadecimal integer uppercase
-%x | Octal integer lowercase
-%X | Octal integer uppercase
 %f | Floating-point in the form [-]nnnn.nnnn
 %e %E | Floating-point in exp. form [-]n.nnnn e [+\|-]nnn, uppercase if %E
 %g %G | Floating-point as %f if −4 < exp. ≤ precision, else as %e; uppercase if %G
 %c | Character having the code passed as integer
 %s | String with no embedded zeros
-%q | String between double quotes, with special characters escaped
 %% | The '%' character (escaped)
 
 Type | Description 
