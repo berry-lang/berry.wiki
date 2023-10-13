@@ -619,6 +619,19 @@ prototype of this method is `find(key)` or `find(key, defaultvalue)`,
 is the default value returned if the key is not found. If no default value
 is specified, `nil` is returned instead.
 
+#### `keys` method
+
+Returns an iterator function over the keys of the `map` container, to
+produce one key each call, or raising `stop_iteration` if at end. This
+works well with a `for` loop. Example of usage:
+
+``` python
+m = {'map': nil,'text':'hello'}
+for k: m.keys()
+  print(k)
+end
+```
+
 
 
 ### `range` Class
