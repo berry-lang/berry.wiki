@@ -111,7 +111,7 @@ class dyn
 end
 ```
 
-Exemple of usage:
+Example of usage:
 
 ``` berry
 > a = dyn()
@@ -155,15 +155,15 @@ To indicate that a member does not exist, `member()` shall return `undefined` af
 
 You can also raise an exception in `member()` but be aware that Berry might try to call methods like `tostring()` that will land on your `member()` method if they don't exist as static methods.
 
-To indicate that a member is invalid, `setmember()` should raise an exception or return `undefined`. Returning anything else like `nil` inficates that the assignment was succesful.
+To indicate that a member is invalid, `setmember()` should raise an exception or return `undefined`. Returning anything else like `nil` indicates that the assignment was succesful.
 
 Be aware that you may receive member names that are not valid Berry identifiers. The syntax `a.("<->")` will call `a.member("<->")` with a virtual member name that is not lexically valid, i.e. cannot be called in regular code, except by using indirect ways like `introspect` or `member()`.
 
-### Specificities for classes
+### Specifics for classes
 
 Access to members of class object do not trigger virtual members. Hence it is not possible to have virtual static methods.
 
-### Specificities for modules
+### Specifics for modules
 
 Modules do support reading static members with `member()`.
 
@@ -254,7 +254,7 @@ More advanced example:
 attribute_error: the 'A' object has no attribute 'ii'
 stack traceback:
 	stdin:1: in function `main`
-# returns an exception since the member is nil (considered is non-existant)
+# returns an exception since the member is nil (considered is non-existent)
 
 > a.ii = 42    # implicitly calls `a.setmember("ii", 42)`
 > a.ii         # implicitly calls `a.member("ii")` and returns `42`
@@ -276,7 +276,7 @@ When you use `import <module> [as <name>]`, the following steps happen:
   1. in native modules embedded in the firmware at compile time
   2. in file system, starting with current directory, then iterating in all directories from `sys.path`: look for file `<name>`, then `<name>.bec` (compiled bytecode), then `<name>.be`. If `BE_USE_SHARED_LIB` is enabled, it also looks for shared libraries like `<name>.so` or `<name>.dll` although this optional is generally not available on MCUs.
  - The code loaded is executed. The code should finish with a `return` statement. The object returned is stored in the global cache and made available to caller (in local or global scope).
- - If the returned object is a `module` and if the module as a `init` member, then an extra step is taken. The function `<module>.init(m)` is called passing as argument the module object itself. The value returned by `init()` replaces the value in the global cache. Note that the `init()` is called at most once during the first `import`.
+ - If the returned object is a `module` and if the module has an `init` member, then an extra step is taken. The function `<module>.init(m)` is called passing as argument the module object itself. The value returned by `init()` replaces the value in the global cache. Note that the `init()` is called at most once during the first `import`.
 
 Note: an implicit `init(m)` function is always present in all modules, even if none was declared. This implicit function has no effect.
 
@@ -342,7 +342,7 @@ demo_monad = module("demo_monad")
 # the module has a single member `init()` and delegates everything to the inner class
 demo_monad.init = def (m)
     
-    # inncer class
+    # inner class
     class my_monad
         var i
 
@@ -395,7 +395,7 @@ The module has a single member `dump(x)` that takes a single argument (the objec
 
 By default, solidify adds all string constants to the global pool. You can generate weak strings instead (eligible to pruning by the linker) by setting the second argument to `true`.
 
-By default `solidify.dump` outputs the solidified code to standard output. You can specify a file as third argument. The file needs to be open in writeable mode, and is not closed so that you can concatenate multiple objects.
+By default `solidify.dump` outputs the solidified code to standard output. You can specify a file as third argument. The file needs to be open in writable mode, and is not closed so that you can concatenate multiple objects.
 
 `solidify.dump(object:any, [, strings_weak:bool, file_out:file]) -> nil`
 
