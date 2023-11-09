@@ -439,6 +439,16 @@ container. The append operation increases the number of elements in the
 `list` container by 1. You can append any type of value to the `list`
 instance.
 
+#### `pop` method
+
+Removes an element from the `list` container. The prototype of this
+method is `pop(index)`, the parameter `index` is the position from
+which a value is to be removed, or the end if no index is used. If the
+index is negative, the position is the size of the list plus the index,
+effectively counting from the end, with -1 being the last element.
+Remaining elements after the position are shifted to lower positions.
+The return value of the method is the removed element.
+
 #### `insert` method
 
 Insert an element at the specified position of the `list` container. The
