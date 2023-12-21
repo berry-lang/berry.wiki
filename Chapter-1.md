@@ -291,7 +291,9 @@ escape sequence can represent any character. Here are some examples of
 using the ASCII character set:
 
 ``` berry
-'\115' #-'M' -#'\x34' #- '4' -#'\064' #- '4' -#
+'\115' #-'M' -#
+'\x34' #- '4' -#
+'\064' #- '4' -#
 ```
 
 #### Nil literal value
