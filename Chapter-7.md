@@ -1799,6 +1799,7 @@ Module `introspect` provides primitives to dynamically access variables or modul
 
 `introspect.ismethod(f:function) -> bool` checks if the provided function is a method of an instance (taking self as first argument), or a plain function. This is mainly use to prevent a common mistake of passing an instance method as callbakc, where you should use a closure capturing the instance like `/ -> self.do()`.
 
+`introspect.name(obj:any) -> string or nil` returns the name of an object (function, class, module) if any or `nil`.
 
 ### Module `solidify`
 
