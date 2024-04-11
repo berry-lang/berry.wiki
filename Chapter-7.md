@@ -1656,6 +1656,20 @@ string.find(s, sub[, begin[, end]])
 
 Check whether the string s contains the substring sub. If the begin and end (default is 0 and size(s)) are specified, they will be searched in this range.
 
+#### `startswith` function
+
+```
+string.startswith(s, sub[, case_insensitive])
+```
+Check whether the string starts with the substring `sub`; case-insensitive if `case_insensitive` is `true`.
+
+#### `endswith` function
+
+```
+string.endswith(s, sub[, case_insensitive])
+```
+Check whether the string ends with the substring `sub`; case-insensitive if `case_insensitive` is `true`.
+
 #### `hex` function
 
 ```
@@ -1691,10 +1705,34 @@ string.toupper(s)
 ```
 Transforms the string s to uppercase, a-z only
 
+#### `tr` function
+
+```
+string.tr(s, chars, replacement)
+```
+
+Replaces any occurrence of character(s) from `chars` to corresponding replacements, or remove if replacement is empty (or shorter)
+
+#### `replace` function
+
+```
+string.replace(s, text1, text2)
+```
+
+Replaces each occurrence of `text1` with `text2` (for single characters, this is slower than `string.tr()`)
+
+#### `escape` function
+
+```
+string.escape(s[, berry_mode] )
+```
+Escapes the string with double quotes suitable for C, if `berry_mode` is `true` escape to single quotes suitable for Berry.
+
 #### `format` function
 
 ```
 string.format(fmt[, args])
+format(fmt[, args])
 ```
 Returns a formatted string. The pattern starting with '%' in the formatting template fmt will be replaced by the value of [args]: %[flags][fieldwidth][.precision]type
 
