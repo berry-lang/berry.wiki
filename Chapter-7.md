@@ -1738,7 +1738,8 @@ Returns a formatted string. The pattern starting with '%' in the formatting temp
 
 Type | Description 
 ---|---
-%d | Decimal integer
+%d %i | Decimal integer
+%u | Unsigned decimal integer
 %o | Octal integer
 %x |Hexadecimal integer lowercase
 %X |Hexadecimal integer uppercase
@@ -1746,7 +1747,8 @@ Type | Description
 %e %E | Floating-point in exp. form [-]n.nnnn e [+\|-]nnn, uppercase if %E
 %g %G | Floating-point as %f if −4 < exp. ≤ precision, else as %e; uppercase if %G
 %c | Character having the code passed as integer
-%s | String with no embedded zeros
+%s | String
+%q | Escaped string
 %% | The '%' character (escaped)
 
 Type | Description 
